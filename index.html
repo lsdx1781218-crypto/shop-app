@@ -9,125 +9,245 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>দোকান স্টক ও দাম</title>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --primary: #4f46e5; --bg: #f3f4f6; --card: #ffffff;
-      --text: #111827; --muted: #6b7280; --green: #16a34a;
-      --red: #dc2626; --border: #e5e7eb;
+      --primary: #4f46e5; --primary2: #7c3aed; --bg: #f1f5f9; --card: #ffffff;
+      --text: #0f172a; --muted: #64748b; --green: #16a34a;
+      --red: #dc2626; --border: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 135px; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 140px; }
 
     .header {
-      background: var(--primary); color: #fff; padding: 12px 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff; padding: 14px 16px 16px;
       display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      position: sticky; top: 0; z-index: 25; box-shadow: 0 4px 14px rgba(79,70,229,0.25);
     }
-    .header h1 { margin: 0; font-size: 16px; font-weight: 700; }
-    .header-sub { font-size: 11px; opacity: 0.85; }
+    .header h1 { margin: 0; font-size: 17px; font-weight: 800; }
+    .header-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
     .user-pill {
-      font-size: 11px; background: rgba(255,255,255,0.2); padding: 4px 9px;
-      border-radius: 14px; font-weight: 600; cursor: pointer;
+      font-size: 11px; background: rgba(255,255,255,0.22); padding: 5px 11px;
+      border-radius: 20px; font-weight: 700; cursor: pointer;
     }
     .icon-btn {
-      background: rgba(255,255,255,0.18); border: none; color: #fff;
-      padding: 6px 10px; border-radius: 8px; font-size: 15px; cursor: pointer;
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      width: 34px; height: 34px; border-radius: 10px; font-size: 16px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    .top-controls { background: #fff; padding: 12px 14px; border-bottom: 1px solid var(--border); }
-    .search-box { display: flex; gap: 8px; }
+    .dash-wrap { padding: 12px 12px 6px; }
+    .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .dash-card {
+      background: #fff; border-radius: 16px; padding: 11px 8px; text-align: center;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .dash-card.clickable { cursor: pointer; }
+    .dash-num { font-size: 18px; font-weight: 800; line-height: 1.2; }
+    .dash-lbl { font-size: 11px; font-weight: 600; color: var(--muted); margin-top: 3px; }
+    .dash-card.blue .dash-num { color: var(--primary); }
+    .dash-card.green .dash-num { color: var(--green); }
+    .dash-card.red .dash-num { color: var(--red); }
+    .dash-card.red.active { background: #fef2f2; border-color: #fca5a5; }
+
+    .top-controls {
+      background: #fff; margin: 6px 12px 8px; padding: 12px; border-radius: 18px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+    .search-box { display: flex; gap: 8px; margin-bottom: 10px; }
     .search-box input {
-      flex: 1; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 10px; font-size: 15px; outline: none;
+      flex: 1; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 25px; font-size: 14px; outline: none; background: #f8fafc;
     }
-    .search-box input:focus { border-color: var(--primary); }
+    .search-box input:focus { border-color: var(--primary); background: #fff; }
     .scan-main-btn {
-      background: var(--primary); color: #fff; border: none;
-      padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff; border: none; padding: 0 16px; border-radius: 25px;
+      font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
-    .stats-bar {
-      display: flex; justify-content: space-between; padding: 10px 16px 6px;
-      font-size: 13px; color: var(--muted); font-weight: 600;
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap; padding: 6px 14px; border-radius: 25px;
+      border: 1.5px solid var(--border); background: #f8fafc; font-size: 12px;
+      font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .section-title {
+      padding: 8px 16px 4px; font-size: 13px; font-weight: 800; color: var(--muted);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-crumb {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      margin: 0 12px 6px; background: #fff; border-radius: 14px; border: 1px solid var(--border);
+    }
+    .back-pill {
+      background: #eef2ff; color: var(--primary); border: none;
+      padding: 6px 13px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
-    .list { padding: 4px 12px; display: flex; flex-direction: column; gap: 10px; }
+    .list { padding: 4px 12px; display: flex; flex-direction: column; gap: 9px; }
+    .folder-card {
+      background: var(--card); border-radius: 16px; padding: 12px 14px;
+      border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(15,23,42,0.04);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .folder-card:active { border-color: var(--primary); transform: scale(0.99); }
+    .folder-left { display: flex; align-items: center; gap: 12px; }
+    .folder-ico {
+      width: 40px; height: 40px; border-radius: 12px; background: #eef2ff;
+      display: flex; align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+    }
+    .folder-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .folder-sub { font-size: 12px; color: var(--muted); }
+    .folder-arrow {
+      width: 28px; height: 28px; border-radius: 50%; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; color: var(--primary); font-weight: 700; flex-shrink: 0;
+    }
+
+    /* Serial Part Option Badges inside Model */
+    .serial-num {
+      font-size: 12px; font-weight: 800; color: var(--primary);
+      background: #eef2ff; width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center; margin-right: 4px;
+    }
+    .part-status-ok {
+      font-size: 11px; font-weight: 800; color: var(--green);
+      background: #dcfce7; padding: 4px 10px; border-radius: 12px; white-space: nowrap;
+    }
+    .part-status-empty {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      background: #f1f5f9; padding: 4px 10px; border-radius: 12px; white-space: nowrap;
+    }
+
     .card {
-      background: var(--card); border-radius: 12px; padding: 12px 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08); display: flex;
-      justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--card); border-radius: 16px; padding: 12px 14px;
+      border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(15,23,42,0.04);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .card-info { flex: 1; cursor: pointer; }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 5px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
     .badge {
-      font-size: 11px; padding: 2px 7px; border-radius: 6px;
-      background: #eef2ff; color: var(--primary); font-weight: 600;
+      font-size: 11px; padding: 2px 8px; border-radius: 10px;
+      background: #eef2ff; color: var(--primary); font-weight: 700;
     }
+    .badge.single { background: #ecfeff; color: #0e7490; }
     .badge.box { background: #fef3c7; color: #92400e; }
-    .badge.qual { background: #f3f4f6; color: #374151; }
-    .prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .badge.qual { background: #f1f5f9; color: #334155; }
+    .prices { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .sell-price { font-size: 16px; font-weight: 800; color: var(--green); }
-    .buy-price { font-size: 13px; color: var(--muted); }
+    .buy-price { font-size: 12px; color: var(--muted); font-weight: 600; }
     .upd-by { font-size: 11px; color: var(--muted); }
 
-    .stock-ctrl { display: flex; align-items: center; gap: 8px; }
+    .stock-ctrl { display: flex; align-items: center; gap: 7px; }
     .stock-btn {
       width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--border);
-      background: #f9fafb; font-size: 18px; font-weight: 700; cursor: pointer;
+      background: #f8fafc; font-size: 18px; font-weight: 700; cursor: pointer;
     }
-    .stock-num { font-size: 16px; font-weight: 700; min-width: 22px; text-align: center; }
+    .stock-num { font-size: 16px; font-weight: 800; min-width: 22px; text-align: center; }
     .stock-low { color: var(--red); }
 
-    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
-    .cat-card {
-      background: #fff; border-radius: 12px; padding: 16px 12px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08); text-align: center; cursor: pointer; position: relative;
+    .disp-pick-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 12px; border: 1px solid var(--border); border-radius: 14px;
+      margin-bottom: 8px; cursor: pointer; background: #fff;
     }
-    .cat-card .c-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-    .cat-card .c-count { font-size: 12px; color: var(--muted); }
-    .cat-del {
-      position: absolute; top: 6px; right: 6px; background: #fee2e2; color: var(--red);
-      border: none; border-radius: 6px; font-size: 11px; padding: 2px 6px; cursor: pointer;
+    .disp-pick-row:active { background: #eef2ff; border-color: var(--primary); }
+    .stock-pill {
+      padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      background: #dcfce7; color: var(--green); white-space: nowrap;
     }
+    .stock-pill.low { background: #fee2e2; color: var(--red); }
+
     .sub-header {
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 14px; background: #fff; border-bottom: 1px solid var(--border);
     }
+    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px; }
+    .cat-card {
+      background: #fff; border-radius: 20px; padding: 18px 12px;
+      border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(15,23,42,0.05);
+      text-align: center; cursor: pointer; position: relative;
+    }
+    .cat-ico-circle {
+      width: 48px; height: 48px; border-radius: 16px; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .cat-card .c-name { font-size: 14px; font-weight: 800; margin-bottom: 5px; }
+    .cat-card .c-count {
+      display: inline-block; font-size: 11px; color: var(--primary);
+      background: #eef2ff; padding: 3px 10px; border-radius: 12px; font-weight: 700;
+    }
+    .cat-del {
+      position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
+      border-radius: 50%; background: #fee2e2; color: #dc2626;
+      border: 1px solid #fecaca; font-size: 12px; font-weight: 800;
+      display: none; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+    .cat-grid.edit-mode .cat-del { display: flex; }
+
+    .prof-hero {
+      background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff;
+      margin: 12px; border-radius: 20px; padding: 18px;
+      box-shadow: 0 6px 16px rgba(79,70,229,0.25);
+    }
+    .prof-top { display: flex; align-items: center; gap: 14px; }
+    .prof-avatar {
+      width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 800; border: 2px solid rgba(255,255,255,0.5);
+    }
+    .prof-shop-bar {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.2);
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .hero-btn {
+      background: rgba(255,255,255,0.22); color: #fff; border: none;
+      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
 
     .section-card {
-      background: #fff; margin: 12px; border-radius: 14px; padding: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      background: #fff; margin: 12px; border-radius: 18px; padding: 16px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(15,23,42,0.04);
     }
-    .section-card h3 { margin: 0 0 12px; font-size: 16px; }
+    .section-card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 800; }
     .user-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 10px 0; border-bottom: 1px solid var(--border);
     }
     .user-row:last-child { border-bottom: none; }
+    .u-mini-av {
+      width: 36px; height: 36px; border-radius: 50%; background: #eef2ff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+    }
 
     .fab {
       position: fixed; bottom: 74px; right: 16px; z-index: 30;
-      background: var(--primary); color: #fff; border: none;
-      padding: 13px 18px; border-radius: 30px; font-size: 14px; font-weight: 700;
-      box-shadow: 0 4px 12px rgba(79,70,229,0.4); cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--primary2));
+      color: #fff; border: none; padding: 13px 20px; border-radius: 30px;
+      font-size: 14px; font-weight: 700; box-shadow: 0 6px 16px rgba(79,70,229,0.38); cursor: pointer;
     }
 
     .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 62px;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #fff; border-top: 1px solid var(--border);
-      display: flex; z-index: 40; box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+      display: flex; z-index: 40; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     .nav-item {
       flex: 1; border: none; background: none; display: flex;
       flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
+      gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); cursor: pointer;
     }
     .nav-item.active { color: var(--primary); }
-    .nav-item .ico { font-size: 20px; line-height: 1; }
+    .nav-item .ico { font-size: 21px; line-height: 1; }
 
     .fullscreen-overlay {
       display: none; position: fixed; inset: 0; background: var(--bg);
@@ -135,52 +255,63 @@
     }
     .fullscreen-overlay.open { display: flex; }
     .overlay-box {
-      background: #fff; width: 100%; max-width: 400px; border-radius: 18px;
-      padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      background: #fff; width: 100%; max-width: 400px; border-radius: 22px;
+      padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.12);
     }
-    .tab-switch { display: flex; gap: 6px; margin-bottom: 14px; background: #f3f4f6; padding: 4px; border-radius: 10px; }
+    .tab-switch { display: flex; gap: 6px; margin-bottom: 14px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
     .tab-switch button {
-      flex: 1; padding: 8px; border: none; border-radius: 8px;
-      background: transparent; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--muted);
+      flex: 1; padding: 9px 6px; border: none; border-radius: 9px;
+      background: transparent; font-weight: 700; font-size: 12px; cursor: pointer; color: var(--muted);
     }
-    .tab-switch button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .tab-switch button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
 
     .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55);
       z-index: 60; align-items: flex-end; justify-content: center;
     }
     .modal-bg.open { display: flex; }
     .modal-bg.center { align-items: center; padding: 16px; }
     .modal {
       background: #fff; width: 100%; max-width: 500px;
-      border-radius: 18px 18px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto;
+      border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto;
     }
-    .modal-bg.center .modal { border-radius: 16px; }
-    .modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; justify-content: space-between; }
-    .close-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .modal-bg.center .modal { border-radius: 20px; }
+    .modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .close-x {
+      width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9; border: none;
+      font-size: 18px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center;
+    }
 
     .form-group { margin-bottom: 10px; }
     .form-row { display: flex; gap: 8px; }
     .form-row > * { flex: 1; }
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
     input, select {
-      width: 100%; padding: 10px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 14px; background: #fff;
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-size: 14px; background: #fff;
     }
     .btn {
-      padding: 11px 14px; border-radius: 10px; border: none;
+      padding: 11px 14px; border-radius: 12px; border: none;
       font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .btn:disabled { opacity: 0.6; }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-danger { background: #fee2e2; color: var(--red); }
-    .btn-secondary { background: #f3f4f6; color: var(--text); }
+    .btn-secondary { background: #f1f5f9; color: var(--text); }
 
-    #reader { width: 100%; border-radius: 10px; overflow: hidden; margin-bottom: 10px; }
-    .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+    .quick-stock-box {
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 12px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .ocr-box {
+      background: #eef2ff; border: 1.5px dashed #818cf8; border-radius: 14px;
+      padding: 12px; text-align: center; margin-top: 10px;
+    }
+    #reader { width: 100%; border-radius: 12px; overflow: hidden; margin-bottom: 10px; }
+    .empty { text-align: center; padding: 36px 20px; color: var(--muted); font-size: 14px; }
     .toast {
-      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
-      background: #1f2937; color: #fff; padding: 10px 18px; border-radius: 25px;
+      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 25px;
       font-size: 13px; z-index: 120; display: none; max-width: 90%; text-align: center;
     }
   </style>
@@ -200,80 +331,105 @@
 
   <!-- TAB 1: HOME -->
   <div id="tab-home">
-    <div class="top-controls">
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="মডেল, ব্র্যান্ড, বক্স বা কোড খুঁজুন..." oninput="renderHomeList()" />
-        <button class="scan-main-btn" onclick="startScan('search')">📷 স্ক্যান</button>
+    <div class="dash-wrap">
+      <div class="dash-grid">
+        <div class="dash-card blue">
+          <div class="dash-num" id="dashTotalItems">০</div>
+          <div class="dash-lbl">📦 মোট আইটেম</div>
+        </div>
+        <div class="dash-card green">
+          <div class="dash-num" id="dashTotalStock">০</div>
+          <div class="dash-lbl">📊 মোট স্টক</div>
+        </div>
+        <div class="dash-card red clickable" id="dashLowCard" onclick="toggleLowFilter()">
+          <div class="dash-num" id="dashLowCount">০</div>
+          <div class="dash-lbl">⚠️ স্টক কম</div>
+        </div>
       </div>
     </div>
-    <div class="stats-bar">
-      <span id="totalCount">মোট: ০টি</span>
-      <span id="lowStockCount" style="color:var(--red); cursor:pointer;" onclick="toggleLowFilter()"></span>
+
+    <div class="top-controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="নাম, মডেল, বক্স বা কোড খুঁজুন..." oninput="renderHomeView()" />
+        <button class="scan-main-btn" onclick="startScan('search')">📷 স্ক্যান</button>
+      </div>
+      <div class="cats" id="homeCatPills"></div>
     </div>
-    <div class="list" id="productList"></div>
+
+    <div id="homeBreadcrumb" class="nav-crumb" style="display:none;">
+      <button class="back-pill" id="homeBackBtn" onclick="goHomeBack()">← ফিরে যান</button>
+      <strong id="homeCrumbTitle" style="font-size:15px;"></strong>
+    </div>
+
+    <div class="section-title" id="homeSectionLabel"></div>
+    <div class="list" id="homeContentList"></div>
   </div>
 
   <!-- TAB 2: CATEGORIES -->
   <div id="tab-cats" style="display:none;">
     <div id="catGridView">
       <div class="sub-header">
-        <strong style="font-size:15px;">সব ক্যাটাগরি</strong>
-        <button class="btn btn-secondary" onclick="addCategoryPrompt()" style="padding:7px 12px; font-size:13px;">+ নতুন ক্যাটাগরি</button>
+        <strong style="font-size:16px;">📂 সব ক্যাটাগরি</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="back-pill" id="catEditToggleBtn" onclick="toggleCatEdit()" style="background:#f1f5f9; color:#334155;">⚙️ এডিট</button>
+          <button class="back-pill" onclick="addCategoryPrompt()">+ নতুন</button>
+        </div>
       </div>
       <div class="cat-grid" id="catGrid"></div>
     </div>
 
     <div id="catItemsView" style="display:none;">
       <div class="sub-header">
-        <button class="btn btn-secondary" onclick="backToCats()" style="padding:6px 12px; font-size:13px;">← সব ক্যাটাগরি</button>
+        <button class="back-pill" onclick="backToCats()">← সব ক্যাটাগরি</button>
         <strong id="activeCatTitle" style="font-size:15px;"></strong>
       </div>
       <div class="list" id="catProductList" style="margin-top:10px;"></div>
     </div>
   </div>
 
-  <!-- TAB 3: PROFILE / SHOP / USERS -->
+  <!-- TAB 3: PROFILE -->
   <div id="tab-profile" style="display:none;">
-    <div class="section-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:12px; color:var(--muted);">বর্তমান ইউজার</div>
-          <div id="profName" style="font-size:18px; font-weight:700;"></div>
-          <span class="badge" id="profIdBadge" style="margin-top:4px; display:inline-block;"></span>
+    <div class="prof-hero">
+      <div class="prof-top">
+        <div class="prof-avatar" id="profAvatar">👤</div>
+        <div style="flex:1;">
+          <div style="font-size:11px; opacity:0.85;">বর্তমান ইউজার</div>
+          <div id="profName" style="font-size:20px; font-weight:800;"></div>
+          <div id="profIdBadge" style="font-size:12px; opacity:0.9;"></div>
         </div>
-        <button class="btn btn-danger" onclick="doLogout()">লগআউট</button>
+        <button class="hero-btn" onclick="doLogout()" style="background:#ef4444;">লগআউট</button>
       </div>
-      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:13px;">দোকান কোড: <b id="profShopCode"></b></span>
-        <button class="btn btn-secondary" onclick="openShopSwitch()" style="padding:6px 10px; font-size:12px;">দোকান বদলান</button>
+      <div class="prof-shop-bar">
+        <div style="font-size:12px;">
+          🏪 <b id="profShopName"></b><br>
+          <span style="opacity:0.85;">কোড: <b id="profShopCode"></b></span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="hero-btn" onclick="copyShopCode()">📋 কোড কপি</button>
+          <button class="hero-btn" onclick="openShopSwitch()">দোকান বদলান</button>
+        </div>
       </div>
     </div>
 
     <div class="section-card">
       <h3>🔑 অন্য আইডিতে লগইন</h3>
       <div class="form-row form-group">
-        <div>
-          <label>ইউজার আইডি</label>
-          <input type="text" id="loginId" placeholder="যেমন: user1" />
-        </div>
-        <div>
-          <label>পিন (PIN)</label>
-          <input type="password" id="loginPin" placeholder="পিন দিন" inputmode="numeric" />
-        </div>
+        <div><label>ইউজার আইডি</label><input type="text" id="loginId" placeholder="user1" /></div>
+        <div><label>পিন (PIN)</label><input type="password" id="loginPin" placeholder="পিন" inputmode="numeric" /></div>
       </div>
-      <button class="btn btn-primary" onclick="doLogin('loginId', 'loginPin')">লগইন / পরিবর্তন</button>
+      <button class="btn btn-primary" onclick="doLogin('loginId', 'loginPin')">লগইন / পরিবর্তন করুন</button>
     </div>
 
     <div class="section-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
         <h3 style="margin:0;">👥 দোকানের লোকজন</h3>
-        <button class="btn btn-secondary" onclick="openUserModal()" style="padding:6px 10px; font-size:12px;">+ নতুন লোক</button>
+        <button class="back-pill" onclick="openUserModal()">+ নতুন লোক</button>
       </div>
       <div id="usersList"></div>
     </div>
 
     <div class="section-card">
-      <h3>💾 ব্যাকআপ ও রিস্টোর</h3>
+      <h3>💾 ডাটা ব্যাকআপ ও রিস্টোর</h3>
       <button class="btn btn-primary" onclick="exportBackup()" style="margin-bottom:8px;">⬇️ ব্যাকআপ ডাউনলোড (.json)</button>
       <label class="btn btn-secondary" style="display:block; text-align:center;">
         ⬆️ ব্যাকআপ রিস্টোর (সব ফোনে যাবে)
@@ -288,74 +444,50 @@
     </div>
   </div>
 
-  <!-- SHOP SETUP / JOIN SCREEN -->
+  <!-- SHOP SETUP SCREEN -->
   <div class="fullscreen-overlay" id="shopSetupScreen">
     <div class="overlay-box">
       <h2 style="margin:0 0 6px; text-align:center;">🏪 দোকান সেটআপ</h2>
       <p style="margin:0 0 14px; text-align:center; font-size:12px; color:var(--muted);">
         দোকানের সবাই একই কোড দিলে সবার ফোনে লাইভ আপডেট হবে
       </p>
-
       <div class="tab-switch">
         <button id="swJoinBtn" class="active" onclick="switchSetupMode('join')">আগের দোকানে ঢুকুন</button>
         <button id="swCreateBtn" onclick="switchSetupMode('create')">নতুন দোকান খুলুন</button>
       </div>
-
       <div id="joinShopBox">
-        <div class="form-group">
-          <label>দোকান কোড (Shop ID)</label>
-          <input type="text" id="joinShopId" placeholder="যেমন: rakib_telecom" />
-        </div>
+        <div class="form-group"><label>দোকান কোড (Shop ID)</label><input type="text" id="joinShopId" placeholder="যেমন: rakib_telecom" /></div>
         <button class="btn btn-primary" id="joinBtn" onclick="joinShop()">দোকানে প্রবেশ করুন</button>
       </div>
-
       <div id="createShopBox" style="display:none;">
-        <div class="form-group">
-          <label>দোকানের নাম</label>
-          <input type="text" id="newShopName" placeholder="যেমন: রাকিব টেলিকম" />
-        </div>
-        <div class="form-group">
-          <label>দোকান কোড (ইংরেজি ছোট অক্ষর ও সংখ্যা)</label>
-          <input type="text" id="newShopId" placeholder="যেমন: rakib_telecom" />
-        </div>
+        <div class="form-group"><label>দোকানের নাম</label><input type="text" id="newShopName" placeholder="যেমন: রাকিব টেলিকম" /></div>
+        <div class="form-group"><label>দোকান কোড (ইংরেজি ছোট অক্ষর ও সংখ্যা)</label><input type="text" id="newShopId" placeholder="যেমন: rakib_telecom" /></div>
         <div class="form-row form-group">
-          <div>
-            <label>১ম ইউজার আইডি</label>
-            <input type="text" id="newShopUid" value="user1" />
-          </div>
-          <div>
-            <label>পিন (PIN)</label>
-            <input type="text" id="newShopPin" value="1234" inputmode="numeric" />
-          </div>
+          <div><label>১ম ইউজার আইডি</label><input type="text" id="newShopUid" value="user1" /></div>
+          <div><label>পিন (PIN)</label><input type="text" id="newShopPin" value="1234" inputmode="numeric" /></div>
         </div>
         <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); margin-bottom:12px; cursor:pointer;">
           <input type="checkbox" id="useStarterList" checked style="width:auto;" />
-          রেডিমেড ডিসপ্লে ও ব্যাটারির লিস্টসহ শুরু করুন
+          রেডিমেড ডিসপ্লে, ব্যাটারি, কেবল ও মাদারবোর্ড লিস্টসহ শুরু করুন
         </label>
         <button class="btn btn-primary" id="createBtn" onclick="createNewShop()">নতুন দোকান তৈরি করুন</button>
       </div>
     </div>
   </div>
 
-  <!-- USER LOCK SCREEN -->
+  <!-- LOCK SCREEN -->
   <div class="fullscreen-overlay" id="lockScreen">
     <div class="overlay-box">
       <h2 style="margin:0 0 6px; text-align:center;">🔒 ইউজার লগইন</h2>
       <p style="margin:0 0 16px; text-align:center; font-size:13px; color:var(--muted);" id="lockShopLabel"></p>
-      <div class="form-group">
-        <label>ইউজার আইডি</label>
-        <input type="text" id="lockId" placeholder="আইডি লিখুন (যেমন: user1)" />
-      </div>
-      <div class="form-group">
-        <label>পিন (PIN)</label>
-        <input type="password" id="lockPin" placeholder="পিন লিখুন" inputmode="numeric" />
-      </div>
+      <div class="form-group"><label>ইউজার আইডি</label><input type="text" id="lockId" placeholder="user1" /></div>
+      <div class="form-group"><label>পিন (PIN)</label><input type="password" id="lockPin" placeholder="পিন লিখুন" inputmode="numeric" /></div>
       <button class="btn btn-primary" onclick="doLogin('lockId', 'lockPin')">প্রবেশ করুন</button>
       <button class="btn btn-secondary" onclick="openShopSwitch()" style="width:100%; margin-top:8px;">অন্য দোকানে যান</button>
     </div>
   </div>
 
-  <button class="fab" id="fabAdd" onclick="openForm()">+ নতুন পার্টস</button>
+  <button class="fab" id="fabAdd" onclick="openForm()">+ নতুন যোগ করুন</button>
 
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
@@ -369,14 +501,20 @@
     </button>
   </nav>
 
-  <!-- Product Modal -->
+  <!-- ADD / EDIT PRODUCT MODAL -->
   <div class="modal-bg" id="formModal">
     <div class="modal">
       <h2>
-        <span id="formTitle">নতুন পার্টস</span>
+        <span id="formTitle">নতুন প্রোডাক্ট</span>
         <button class="close-x" onclick="closeModal('formModal')">&times;</button>
       </h2>
       <input type="hidden" id="editId" />
+
+      <div class="tab-switch">
+        <button id="typePartBtn" class="active" onclick="setItemType('part')">📱 মোবাইল পার্টস (মডেল সহ)</button>
+        <button id="typeSingleBtn" onclick="setItemType('single')">🔌 সিঙ্গেল প্রোডাক্ট (মডেল ছাড়া)</button>
+      </div>
+
       <div class="form-group">
         <label>বারকোড (স্ক্যান করুন অথবা খালি রাখুন)</label>
         <div class="form-row">
@@ -384,23 +522,36 @@
           <button class="btn btn-secondary" onclick="startScan('form')" style="flex:1;">📷</button>
         </div>
       </div>
-      <div class="form-group">
-        <label>ক্যাটাগরি</label>
-        <select id="fCategory"></select>
+
+      <div class="form-group"><label>ক্যাটাগরি</label><select id="fCategory"></select></div>
+
+      <div id="partFields">
+        <div class="form-row form-group">
+          <div><label>ব্র্যান্ড *</label><input type="text" id="fBrand" placeholder="Samsung / Xiaomi" /></div>
+          <div><label>মডেল *</label><input type="text" id="fModel" placeholder="A12 / Note 10" /></div>
+        </div>
+        <div class="form-group">
+          <label>কোয়ালিটি / গ্রেড</label>
+          <input type="text" id="fQuality" placeholder="Original / OLED / Incell" />
+        </div>
       </div>
-      <div class="form-row form-group">
-        <div><label>ব্র্যান্ড *</label><input type="text" id="fBrand" placeholder="Samsung / Xiaomi" /></div>
-        <div><label>মডেল *</label><input type="text" id="fModel" placeholder="A12 / Note 10" /></div>
+
+      <div id="singleFields" style="display:none;">
+        <div class="form-group">
+          <label>প্রোডাক্টের নাম *</label>
+          <input type="text" id="fSingleName" placeholder="যেমন: Type-C USB Cable / Mobile Cooler" />
+        </div>
       </div>
+
       <div class="form-row form-group">
-        <div><label>কোয়ালিটি</label><input type="text" id="fQuality" placeholder="Original / Incell" /></div>
-        <div><label>বক্স / ড্রয়ার নং</label><input type="text" id="fBox" placeholder="Box-2" /></div>
-      </div>
-      <div class="form-row form-group">
+        <div><label>বক্স / তাক নং</label><input type="text" id="fBox" placeholder="Box-2" /></div>
         <div><label>কেনা দাম (৳)</label><input type="number" id="fBuy" placeholder="0" /></div>
-        <div><label>বিক্রয় দাম (৳)</label><input type="number" id="fSell" placeholder="0" /></div>
-        <div><label>স্টক</label><input type="number" id="fStock" value="1" /></div>
       </div>
+      <div class="form-row form-group">
+        <div><label>বিক্রয় দাম (৳) *</label><input type="number" id="fSell" placeholder="0" /></div>
+        <div><label>স্টক (কয় পিস)</label><input type="number" id="fStock" value="1" /></div>
+      </div>
+
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" id="deleteBtn" onclick="deleteItem()" style="display:none; flex:1;">মুছুন</button>
         <button class="btn btn-primary" onclick="saveItem()" style="flex:2;">সেভ করুন</button>
@@ -427,19 +578,84 @@
   <!-- Scanner Modal -->
   <div class="modal-bg center" id="scanModal">
     <div class="modal">
-      <h2><span>বারকোড স্ক্যান করুন</span><button class="close-x" onclick="stopScanner()">&times;</button></h2>
+      <h2><span>📷 স্ক্যান করুন</span><button class="close-x" onclick="stopScanner()">&times;</button></h2>
       <div id="reader"></div>
+
+      <div class="ocr-box" id="ocrBox">
+        <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">
+          বারকোড না থাকলে গায়ের লেখা (মডেল) স্ক্যান করুন:
+        </div>
+        <label class="btn btn-primary" id="ocrBtnLabel" style="margin:0; display:block;">
+          📸 ব্যাটারি / ডিসপ্লের লেখা স্ক্যান করুন
+          <input type="file" accept="image/*" capture="environment" onchange="handleOcrPhoto(event)" style="display:none;" />
+        </label>
+        <div id="ocrStatus" style="font-size:12px; color:var(--muted); margin-top:6px; display:none;"></div>
+      </div>
+
+      <div class="form-row" style="margin-top:10px;">
+        <button class="btn btn-secondary" onclick="stopScanner().then(() => openCategoryPicker('display'))">
+          📱 সব ডিসপ্লে
+        </button>
+        <button class="btn btn-secondary" onclick="stopScanner().then(() => openCategoryPicker('battery'))">
+          🔋 সব ব্যাটারি
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Quick Modal -->
+  <!-- Unknown Barcode Choice Modal -->
+  <div class="modal-bg center" id="scanUnknownModal">
+    <div class="modal">
+      <h2><span>নতুন বারকোড পাওয়া গেছে</span><button class="close-x" onclick="closeModal('scanUnknownModal')">&times;</button></h2>
+      <p id="unknownCodeLabel" style="font-size:13px; color:var(--muted); margin-top:0;"></p>
+      <div class="form-row" style="margin-bottom:10px;">
+        <button class="btn btn-primary" id="btnPickDisplay">📱 ডিসপ্লে দেখুন</button>
+        <button class="btn btn-primary" id="btnPickBattery" style="background:var(--green);">🔋 ব্যাটারি দেখুন</button>
+      </div>
+      <button class="btn btn-secondary" id="btnAddNewScanned" style="width:100%;">
+        ➕ নতুন প্রোডাক্ট হিসেবে যোগ করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Display & Battery Models Selector Modal -->
+  <div class="modal-bg" id="displayPickerModal">
+    <div class="modal" style="min-height: 72vh;">
+      <h2>
+        <span id="dispPickerTitle">📱 সব মডেলের ডিসপ্লে</span>
+        <button class="close-x" onclick="closeModal('displayPickerModal')">&times;</button>
+      </h2>
+      <div id="dispPickerBarcodeBanner" style="display:none; background:#eef2ff; color:var(--primary); padding:8px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px;"></div>
+      <div class="form-group">
+        <input type="text" id="dispSearchInput" placeholder="মডেলের নাম লিখুন (যেমন: A12, Note 10, BN59)..." oninput="renderDisplayPickerList()" />
+      </div>
+      <div id="dispPickerList" style="max-height:52vh; overflow-y:auto;"></div>
+      <button class="btn btn-secondary" id="dispShowAllBtn" onclick="showAllInPicker()" style="width:100%; margin-top:8px; display:none;">
+        সব ডিসপ্লে ও ব্যাটারি দেখান
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick Scan Found Modal -->
   <div class="modal-bg center" id="quickModal">
     <div class="modal">
-      <h2><span id="qTitle">তথ্য</span><button class="close-x" onclick="closeModal('quickModal')">&times;</button></h2>
-      <div id="qBody" style="margin-bottom:14px; line-height:1.7;"></div>
+      <h2><span id="qTitle">প্রোডাক্ট তথ্য</span><button class="close-x" onclick="closeModal('quickModal')">&times;</button></h2>
+      <div id="qBody" style="line-height:1.7;"></div>
+      <div class="quick-stock-box">
+        <span style="font-weight:700; font-size:14px;">মজুদ আছে:</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="stock-btn" id="qMinusBtn">-</button>
+          <span id="qStockVal" style="font-size:20px; font-weight:800; color:var(--primary);">0</span>
+          <button class="stock-btn" id="qPlusBtn">+</button>
+        </div>
+      </div>
+      <button class="btn btn-secondary" id="qLinkBarcodeBtn" style="width:100%; margin-bottom:8px; display:none; background:#eef2ff; color:var(--primary);"></button>
+      <button class="btn btn-secondary" id="qBrowseDisplaysBtn" style="width:100%; margin-bottom:8px; display:none;">
+        📱/🔋 এই ক্যাটাগরির সব মডেল দেখুন
+      </button>
       <div class="form-row">
         <button class="btn btn-secondary" id="qEditBtn">এডিট</button>
-        <button class="btn btn-primary" id="qSellBtn">- ১ পিস কমান</button>
+        <button class="btn btn-primary" id="qSellBtn">- ১ পিস বিক্রি</button>
       </div>
     </div>
   </div>
@@ -456,23 +672,33 @@
       appId: "1:771046006616:web:56ece739bbed638ce3cf2d"
     };
 
-    const DEFAULT_CATS = ['Display', 'Battery', 'Charging Port', 'Camera', 'Speaker/Mic', 'Back Shell', 'Service Charge', 'Others'];
+    // Serial order of phone parts inside a model
+    const MODEL_SERIAL_CATS = ['Display', 'Cable / Ribbon', 'Battery', 'Motherboard', 'Charging Port', 'Camera', 'Speaker / Mic', 'Back Shell', 'Service Charge', 'Others'];
+    const DEFAULT_CATS = ['Display', 'Cable / Ribbon', 'Battery', 'Motherboard', 'Charging Port', 'Camera', 'Speaker / Mic', 'Back Shell', 'Accessories / Cable', 'Cooler / Tools', 'Service Charge', 'Others'];
+    const SINGLE_HINT_CATS = ['accessories', 'cooler', 'fan', 'tools', 'service', 'glue', 'charger'];
+
     const STARTER_ITEMS = [
-      { barcode: '', category: 'Display', brand: 'Samsung', model: 'A12 / A02s', quality: 'Original', box: 'A-1', buy: 950, sell: 1500, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Samsung', model: 'A14 4G/5G', quality: 'Original', box: 'A-2', buy: 1200, sell: 1800, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Xiaomi', model: 'Redmi Note 10', quality: 'OLED', box: 'B-1', buy: 1600, sell: 2400, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Xiaomi', model: 'Redmi Note 11', quality: 'Incell', box: 'B-2', buy: 1100, sell: 1700, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Vivo', model: 'Y20 / Y12s', quality: 'Original', box: 'C-1', buy: 900, sell: 1450, stock: 3 },
-      { barcode: '', category: 'Display', brand: 'Oppo', model: 'A16 / A54', quality: 'Original', box: 'C-2', buy: 950, sell: 1500, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Realme', model: 'C11 / C12 / C15', quality: 'Original', box: 'D-1', buy: 850, sell: 1400, stock: 3 },
-      { barcode: '', category: 'Display', brand: 'Realme', model: 'C35', quality: 'Original', box: 'D-2', buy: 1050, sell: 1650, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'Tecno', model: 'Spark 10 / 10C', quality: 'Original', box: 'E-1', buy: 950, sell: 1500, stock: 2 },
-      { barcode: '', category: 'Display', brand: 'iPhone', model: '11', quality: 'GX / Original', box: 'F-1', buy: 2200, sell: 3500, stock: 1 },
-      { barcode: '', category: 'Battery', brand: 'Xiaomi', model: 'Redmi Note 10 (BN59)', quality: 'Original', box: 'Bat-1', buy: 550, sell: 900, stock: 3 },
-      { barcode: '', category: 'Battery', brand: 'Samsung', model: 'A12 / M12', quality: 'Original', box: 'Bat-2', buy: 600, sell: 950, stock: 2 },
-      { barcode: '', category: 'Charging Port', brand: 'Universal', model: 'Type-C Logic Board', quality: 'Original', box: 'P-1', buy: 150, sell: 350, stock: 5 },
-      { barcode: '', category: 'Service Charge', brand: 'Mobile', model: 'Display Fitting Charge', quality: 'Service', box: '-', buy: 0, sell: 300, stock: 99 },
-      { barcode: '', category: 'Service Charge', brand: 'Mobile', model: 'Software / Flash', quality: 'Service', box: '-', buy: 0, sell: 300, stock: 99 }
+      { type: 'part', barcode: '', category: 'Display', brand: 'Samsung', model: 'A12 / A02s', quality: 'Original', box: 'A-1', buy: 950, sell: 1500, stock: 2 },
+      { type: 'part', barcode: '', category: 'Cable / Ribbon', brand: 'Samsung', model: 'A12 / A02s', quality: 'Main Flex', box: 'F-1', buy: 120, sell: 250, stock: 4 },
+      { type: 'part', barcode: '', category: 'Battery', brand: 'Samsung', model: 'A12 / A02s', quality: 'Original', box: 'Bat-2', buy: 600, sell: 950, stock: 2 },
+      { type: 'part', barcode: '', category: 'Motherboard', brand: 'Samsung', model: 'A12 / A02s', quality: 'Fresh Board', box: 'M-1', buy: 1800, sell: 2600, stock: 1 },
+      { type: 'part', barcode: '', category: 'Back Shell', brand: 'Samsung', model: 'A12 / A02s', quality: 'Original', box: 'BS-1', buy: 180, sell: 350, stock: 3 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Samsung', model: 'A14 4G/5G', quality: 'Original', box: 'A-2', buy: 1200, sell: 1800, stock: 2 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Xiaomi', model: 'Redmi Note 10', quality: 'OLED', box: 'B-1', buy: 1600, sell: 2400, stock: 2 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Xiaomi', model: 'Redmi Note 10', quality: 'Incell', box: 'B-1', buy: 1050, sell: 1650, stock: 2 },
+      { type: 'part', barcode: '', category: 'Cable / Ribbon', brand: 'Xiaomi', model: 'Redmi Note 10', quality: 'Main Ribbon', box: 'F-2', buy: 140, sell: 300, stock: 3 },
+      { type: 'part', barcode: '', category: 'Battery', brand: 'Xiaomi', model: 'Redmi Note 10', quality: 'Original (BN59)', box: 'Bat-1', buy: 550, sell: 900, stock: 3 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Xiaomi', model: 'Redmi Note 11', quality: 'Incell', box: 'B-2', buy: 1100, sell: 1700, stock: 2 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Vivo', model: 'Y20 / Y12s', quality: 'Original', box: 'C-1', buy: 900, sell: 1450, stock: 3 },
+      { type: 'part', barcode: '', category: 'Battery', brand: 'Vivo', model: 'Y20 / Y12s', quality: 'Original', box: 'Bat-3', buy: 500, sell: 850, stock: 2 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Oppo', model: 'A16 / A54', quality: 'Original', box: 'C-2', buy: 950, sell: 1500, stock: 2 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'Realme', model: 'C11 / C12', quality: 'Original', box: 'D-1', buy: 850, sell: 1400, stock: 3 },
+      { type: 'part', barcode: '', category: 'Display', brand: 'iPhone', model: '11', quality: 'GX / Original', box: 'F-1', buy: 2200, sell: 3500, stock: 1 },
+      { type: 'single', barcode: '', category: 'Accessories / Cable', name: 'Type-C Fast USB Cable', box: 'H-1', buy: 80, sell: 200, stock: 10 },
+      { type: 'single', barcode: '', category: 'Cooler / Tools', name: 'Mobile Cooling Fan (Cooler)', box: 'H-2', buy: 450, sell: 750, stock: 4 },
+      { type: 'single', barcode: '', category: 'Cooler / Tools', name: 'T7000 Display Glue (110ml)', box: 'T-1', buy: 140, sell: 250, stock: 5 },
+      { type: 'single', barcode: '', category: 'Charging Port', name: 'Universal Type-C Logic Board', box: 'P-1', buy: 150, sell: 350, stock: 6 },
+      { type: 'single', barcode: '', category: 'Service Charge', name: 'Display Fitting Service Charge', box: '-', buy: 0, sell: 300, stock: 99 }
     ];
 
     let db = null;
@@ -483,12 +709,25 @@
     let unsubItems = null;
 
     let activeTab = 'home';
+    let homeCat = 'সব';
+    let selectedBrand = null;
+    let selectedModel = null;
+    let selectedPartCat = null;
+    let renderedBrands = [];
+    let renderedModels = [];
+    let renderedPartCats = [];
     let selectedCatInTab = null;
+    let catEditMode = false;
     let onlyLowStock = false;
     let showBuy = false;
+    let formItemType = 'part';
     let html5QrCode = null;
     let scanTarget = 'search';
     let deferredPrompt = null;
+
+    let pickerBarcode = '';
+    let pickerMode = 'display';
+    let pickerCustomList = null;
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -513,7 +752,51 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3000);
+      setTimeout(() => t.style.display = 'none', 3200);
+    }
+
+    function isSingleItem(it) {
+      if (it.type === 'single') return true;
+      if (it.type === 'part') return false;
+      return !it.model && !it.brand;
+    }
+    function getItemTitle(it) {
+      return isSingleItem(it) ? (it.name || it.model || it.brand || 'নামহীন') : `${it.brand || ''} ${it.model || ''}`.trim();
+    }
+    function getCatStyle(name) {
+      const n = (name || '').toLowerCase();
+      if (n.includes('display')) return { ico: '📱', bg: '#eef2ff' };
+      if (n.includes('ribbon') || n.includes('flex') || (n.includes('cable') && !n.includes('accessor'))) return { ico: '➰', bg: '#e0e7ff' };
+      if (n.includes('battery')) return { ico: '🔋', bg: '#dcfce7' };
+      if (n.includes('motherboard') || n.includes('board') || n.includes('madar')) return { ico: '🧩', bg: '#fce7f3' };
+      if (n.includes('charging') || n.includes('port')) return { ico: '🔌', bg: '#fef3c7' };
+      if (n.includes('cable') || n.includes('accessor')) return { ico: '🎧', bg: '#cffafe' };
+      if (n.includes('cooler') || n.includes('fan') || n.includes('tool')) return { ico: '❄️', bg: '#e0f2fe' };
+      if (n.includes('camera')) return { ico: '📷', bg: '#fce7f3' };
+      if (n.includes('speaker') || n.includes('mic')) return { ico: '🔊', bg: '#f3e8ff' };
+      if (n.includes('shell') || n.includes('back')) return { ico: '🛡️', bg: '#ffedd5' };
+      if (n.includes('service')) return { ico: '⚡', bg: '#fef9c3' };
+      return { ico: '📦', bg: '#f1f5f9' };
+    }
+
+    function getAllMergedCats() {
+      const shopCats = shopData.cats || DEFAULT_CATS;
+      const merged = [...shopCats];
+      MODEL_SERIAL_CATS.forEach(c => {
+        if (!merged.some(x => x.toLowerCase() === c.toLowerCase())) merged.push(c);
+      });
+      return merged;
+    }
+
+    function getModelSerialCats() {
+      const shopCats = shopData.cats || DEFAULT_CATS;
+      const list = [...MODEL_SERIAL_CATS];
+      shopCats.forEach(c => {
+        const lower = c.toLowerCase();
+        if (lower.includes('cooler') || lower.includes('tool') || lower.includes('accessor')) return;
+        if (!list.some(x => x.toLowerCase() === lower)) list.push(c);
+      });
+      return list;
     }
 
     async function initApp() {
@@ -527,7 +810,6 @@
         document.getElementById('shopSetupScreen').classList.add('open');
         return;
       }
-
       if (currentShopId) connectToShop(currentShopId);
       else document.getElementById('shopSetupScreen').classList.add('open');
     }
@@ -552,11 +834,8 @@
         currentShopId = sid;
         document.getElementById('shopSetupScreen').classList.remove('open');
         connectToShop(sid);
-      } catch (e) {
-        showToast('এরর: ' + e.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'দোকানে প্রবেশ করুন';
-      }
+      } catch (e) { showToast('এরর: ' + e.message); }
+      finally { btn.disabled = false; btn.textContent = 'দোকানে প্রবেশ করুন'; }
     }
 
     async function createNewShop() {
@@ -575,12 +854,7 @@
         const existing = await ref.get();
         if (existing.exists) { showToast('এই কোড আগে থেকেই আছে! অন্য কোড দিন।'); return; }
 
-        await ref.set({
-          name,
-          cats: DEFAULT_CATS,
-          users: [{ id: uid, name: 'ইউজার ১', pin }],
-          createdAt: Date.now()
-        });
+        await ref.set({ name, cats: DEFAULT_CATS, users: [{ id: uid, name: 'ইউজার ১', pin }], createdAt: Date.now() });
 
         if (useStarter) {
           const batch = db.batch();
@@ -598,11 +872,8 @@
         document.getElementById('shopSetupScreen').classList.remove('open');
         connectToShop(sid);
         showToast('নতুন দোকান তৈরি হয়েছে!');
-      } catch (e) {
-        showToast('এরর: ' + e.message);
-      } finally {
-        btn.disabled = false; btn.textContent = 'নতুন দোকান তৈরি করুন';
-      }
+      } catch (e) { showToast('এরর: ' + e.message); }
+      finally { btn.disabled = false; btn.textContent = 'নতুন দোকান তৈরি করুন'; }
     }
 
     function connectToShop(sid) {
@@ -613,17 +884,19 @@
       unsubShop = shopRef.onSnapshot((doc) => {
         if (!doc.exists) { openShopSwitch(); return; }
         shopData = doc.data();
-        document.getElementById('headerShopName').textContent = '📱 ' + shopData.name;
+        document.getElementById('headerShopName').textContent = '🏪 ' + shopData.name;
         document.getElementById('headerShopId').textContent = 'কোড: ' + sid;
         document.getElementById('lockShopLabel').textContent = `দোকান: ${shopData.name} (${sid})`;
         checkLockState();
         updateUI();
+        renderHomeCatPills();
         if (activeTab === 'cats') renderCatsTab();
         if (activeTab === 'profile') renderProfileTab();
       }, (err) => showToast('ডাটাবেস এরর: ' + err.message));
 
       unsubItems = shopRef.collection('items').orderBy('updatedAt', 'desc').onSnapshot((snap) => {
         itemsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderDashboard();
         renderCurrentLists();
       }, (err) => showToast('পার্টস লোড এরর: ' + err.message));
     }
@@ -650,7 +923,7 @@
         document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
-      if (tab === 'home') renderHomeList();
+      if (tab === 'home') renderHomeView();
       if (tab === 'cats') renderCatsTab();
       if (tab === 'profile') renderProfileTab();
       updateUI();
@@ -663,55 +936,292 @@
       document.getElementById('fabAdd').style.display = (activeTab !== 'profile') ? 'block' : 'none';
     }
 
-    function toggleBuyPrice() { showBuy = !showBuy; updateUI(); renderCurrentLists(); }
-    function toggleLowFilter() { onlyLowStock = !onlyLowStock; renderHomeList(); }
-
-    function renderCardsHTML(items) {
-      if (items.length === 0) return `<div class="empty">কোনো পার্টস পাওয়া যায়নি।</div>`;
-      return items.map(it => `
-        <div class="card">
-          <div class="card-info" onclick="openForm('${esc(it.id)}')">
-            <div class="card-title">${esc(it.brand)} ${esc(it.model)}</div>
-            <div class="badges">
-              <span class="badge">${esc(it.category)}</span>
-              ${it.quality ? `<span class="badge qual">${esc(it.quality)}</span>` : ''}
-              ${it.box ? `<span class="badge box">📦 ${esc(it.box)}</span>` : ''}
-            </div>
-            <div class="prices">
-              <span class="sell-price">৳${esc(it.sell)}</span>
-              ${showBuy ? `<span class="buy-price">(কেনা: ৳${esc(it.buy)})</span>` : ''}
-              ${it.updatedBy ? `<span class="upd-by">• ${esc(it.updatedBy)}</span>` : ''}
-            </div>
-          </div>
-          <div class="stock-ctrl">
-            <button class="stock-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button>
-            <span class="stock-num ${it.stock <= 1 ? 'stock-low' : ''}">${it.stock}</span>
-            <button class="stock-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button>
-          </div>
-        </div>
-      `).join('');
+    function renderDashboard() {
+      const totalItems = itemsList.length;
+      const totalStock = itemsList.reduce((sum, it) => sum + (Number(it.stock) || 0), 0);
+      const lowCount = itemsList.filter(i => (Number(i.stock) || 0) <= 1).length;
+      document.getElementById('dashTotalItems').textContent = totalItems;
+      document.getElementById('dashTotalStock').textContent = totalStock;
+      document.getElementById('dashLowCount').textContent = lowCount;
+      document.getElementById('dashLowCard').classList.toggle('active', onlyLowStock);
     }
 
-    function renderHomeList() {
+    function toggleBuyPrice() { showBuy = !showBuy; updateUI(); renderCurrentLists(); }
+    function toggleLowFilter() { onlyLowStock = !onlyLowStock; renderDashboard(); renderHomeView(); }
+
+    function renderHomeCatPills() {
+      const cats = ['সব', ...getAllMergedCats()];
+      document.getElementById('homeCatPills').innerHTML = cats.map((c, idx) =>
+        `<button class="cat-pill ${homeCat === c ? 'active' : ''}" onclick="setHomeCat(${idx})">${esc(c)}</button>`
+      ).join('');
+    }
+    function setHomeCat(idx) {
+      const cats = ['সব', ...getAllMergedCats()];
+      homeCat = cats[idx] || 'সব';
+      selectedBrand = null;
+      selectedModel = null;
+      selectedPartCat = null;
+      renderHomeCatPills();
+      renderHomeView();
+    }
+
+    function renderHomeView() {
+      renderHomeCatPills();
+      renderDashboard();
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = itemsList.filter(it => {
-        const lowOk = !onlyLowStock || it.stock <= 1;
-        const qOk = !q || (it.brand + ' ' + it.model + ' ' + it.quality + ' ' + it.box + ' ' + it.barcode + ' ' + it.category).toLowerCase().includes(q);
-        return lowOk && qOk;
+      const catFiltered = itemsList.filter(it => homeCat === 'সব' || it.category === homeCat);
+
+      const crumb = document.getElementById('homeBreadcrumb');
+      const labelEl = document.getElementById('homeSectionLabel');
+      const contentEl = document.getElementById('homeContentList');
+
+      // Direct search or Low-stock filter
+      if (q || onlyLowStock) {
+        crumb.style.display = 'none';
+        const filtered = catFiltered.filter(it => {
+          const lowOk = !onlyLowStock || it.stock <= 1;
+          const text = `${getItemTitle(it)} ${it.quality || ''} ${it.box || ''} ${it.barcode || ''} ${it.category || ''}`.toLowerCase();
+          return lowOk && (!q || text.includes(q));
+        });
+        labelEl.innerHTML = onlyLowStock
+          ? `<span>⚠️ কম স্টকের প্রোডাক্ট (${filtered.length}টি)</span><span style="color:var(--primary); cursor:pointer;" onclick="toggleLowFilter()">সব দেখুন</span>`
+          : `<span>🔍 সার্চ ফলাফল (${filtered.length}টি)</span>`;
+        contentEl.innerHTML = renderCardsHTML(filtered);
+        return;
+      }
+
+      // Level 4: Brand -> Model -> Specific Part Category -> Show Items
+      if (selectedBrand && selectedModel && selectedPartCat) {
+        crumb.style.display = 'flex';
+        document.getElementById('homeBackBtn').textContent = `← ${selectedModel}`;
+        document.getElementById('homeCrumbTitle').textContent = selectedPartCat;
+
+        const partItems = itemsList.filter(it =>
+          !isSingleItem(it) &&
+          (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase() &&
+          (it.model || '').trim().toLowerCase() === selectedModel.toLowerCase() &&
+          (it.category || '').toLowerCase() === selectedPartCat.toLowerCase()
+        );
+        labelEl.innerHTML = `<span>${esc(selectedBrand)} ${esc(selectedModel)} • ${esc(selectedPartCat)} (${partItems.length}টি)</span>`;
+        let html = renderCardsHTML(partItems);
+        html += `<button class="btn btn-secondary" onclick="openForm(null, '', {type:'part', brand:selectedBrand, model:selectedModel, category:selectedPartCat})" style="margin-top:6px; border:1.5px dashed var(--primary); color:var(--primary); background:#eef2ff;">+ নতুন ${esc(selectedPartCat)} যোগ করুন</button>`;
+        contentEl.innerHTML = html;
+        return;
+      }
+
+      // Level 3: Brand -> Model -> Serial List of ALL Phone Parts (Display, Cable, Battery, Motherboard...)
+      if (selectedBrand && selectedModel) {
+        crumb.style.display = 'flex';
+        document.getElementById('homeBackBtn').textContent = `← ${selectedBrand}`;
+        document.getElementById('homeCrumbTitle').textContent = selectedModel;
+
+        const modelAllItems = itemsList.filter(it =>
+          !isSingleItem(it) &&
+          (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase() &&
+          (it.model || '').trim().toLowerCase() === selectedModel.toLowerCase()
+        );
+
+        renderedPartCats = getModelSerialCats();
+        labelEl.innerHTML = `<span>📋 ${esc(selectedModel)}-এর সব পার্টস (সিরিয়াল)</span>`;
+
+        contentEl.innerHTML = renderedPartCats.map((catName, idx) => {
+          const matched = modelAllItems.filter(it => (it.category || '').toLowerCase() === catName.toLowerCase());
+          const totalStk = matched.reduce((s, x) => s + (Number(x.stock) || 0), 0);
+          const st = getCatStyle(catName);
+
+          let subText = 'এখনো যোগ করা হয়নি';
+          if (matched.length === 1) {
+            subText = `দাম: ৳${matched[0].sell}${matched[0].box ? ' • 📦 ' + matched[0].box : ''}`;
+          } else if (matched.length > 1) {
+            subText = `${matched.length}টি কোয়ালিটি (৳${matched.map(x => x.sell).join(', ৳')})`;
+          }
+
+          return `
+            <div class="folder-card" onclick="selectPartCatIdx(${idx})">
+              <div class="folder-left">
+                <div class="folder-ico" style="background:${st.bg};">${st.ico}</div>
+                <div>
+                  <div class="folder-title"><span class="serial-num">${idx + 1}</span> ${esc(catName)}</div>
+                  <div class="folder-sub">${esc(subText)}</div>
+                </div>
+              </div>
+              <span class="${matched.length > 0 ? 'part-status-ok' : 'part-status-empty'}">
+                ${matched.length > 0 ? totalStk + ' পিস আছে' : '+ যোগ করুন'}
+              </span>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      // Level 2: Brand -> Models
+      if (selectedBrand) {
+        crumb.style.display = 'flex';
+        document.getElementById('homeBackBtn').textContent = '← সব ব্র্যান্ড';
+        document.getElementById('homeCrumbTitle').textContent = selectedBrand;
+
+        const brandItems = catFiltered.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase());
+        const modelMap = new Map();
+        brandItems.forEach(it => {
+          const key = (it.model || '').trim().toLowerCase();
+          if (!modelMap.has(key)) modelMap.set(key, { name: (it.model || '').trim(), items: [] });
+          modelMap.get(key).items.push(it);
+        });
+        renderedModels = Array.from(modelMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+        labelEl.innerHTML = `<span>${esc(selectedBrand)}-এর মডেলসমূহ (${renderedModels.length}টি)</span>`;
+
+        if (renderedModels.length === 0) {
+          contentEl.innerHTML = `<div class="empty">এই ক্যাটাগরিতে কোনো মডেল নেই।</div>`;
+          return;
+        }
+        contentEl.innerHTML = renderedModels.map((m, idx) => {
+          const partsSummary = [...new Set(m.items.map(x => x.category))].join(', ');
+          const totalStock = m.items.reduce((s, x) => s + (Number(x.stock) || 0), 0);
+          return `
+            <div class="folder-card" onclick="selectModelIdx(${idx})">
+              <div class="folder-left">
+                <div class="folder-ico">📱</div>
+                <div>
+                  <div class="folder-title">${esc(m.name)}</div>
+                  <div class="folder-sub">${esc(partsSummary)} • মোট: ${totalStock} পিস</div>
+                </div>
+              </div>
+              <div class="folder-arrow">›</div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      // Level 1: Root Home (Brands + Single Products)
+      crumb.style.display = 'none';
+      const partItems = catFiltered.filter(it => !isSingleItem(it));
+      const singleItems = catFiltered.filter(it => isSingleItem(it));
+
+      const brandMap = new Map();
+      partItems.forEach(it => {
+        const key = (it.brand || '').trim().toLowerCase();
+        if (!key) return;
+        if (!brandMap.has(key)) brandMap.set(key, { name: it.brand.trim(), models: new Set(), count: 0 });
+        const entry = brandMap.get(key);
+        entry.models.add((it.model || '').trim().toLowerCase());
+        entry.count += 1;
       });
-      document.getElementById('totalCount').textContent = onlyLowStock ? `কম স্টক: ${filtered.length}টি (সব দেখতে ট্যাপ)` : `মোট আইটেম: ${filtered.length}টি`;
-      const lowCount = itemsList.filter(i => i.stock <= 1).length;
-      document.getElementById('lowStockCount').textContent = lowCount > 0 ? `⚠️ স্টক কম: ${lowCount}টি` : '';
-      document.getElementById('productList').innerHTML = renderCardsHTML(filtered);
+      renderedBrands = Array.from(brandMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+
+      let html = '';
+      if (renderedBrands.length > 0) {
+        labelEl.innerHTML = `<span>📱 মোবাইল ব্র্যান্ড (${renderedBrands.length}টি)</span>`;
+        html += renderedBrands.map((b, idx) => `
+          <div class="folder-card" onclick="selectBrandIdx(${idx})">
+            <div class="folder-left">
+              <div class="folder-ico">🏷️</div>
+              <div>
+                <div class="folder-title">${esc(b.name)}</div>
+                <div class="folder-sub">${b.models.size}টি মডেল • ${b.count}টি পার্টস</div>
+              </div>
+            </div>
+            <div class="folder-arrow">›</div>
+          </div>
+        `).join('');
+      } else {
+        labelEl.innerHTML = `<span>📦 ${esc(homeCat === 'সব' ? 'সব প্রোডাক্ট' : homeCat)} (${singleItems.length}টি)</span>`;
+      }
+
+      if (singleItems.length > 0) {
+        if (renderedBrands.length > 0) {
+          html += `<div style="padding:10px 4px 2px; font-size:13px; font-weight:800; color:var(--muted);">🔌 সিঙ্গেল প্রোডাক্ট / অ্যাক্সেসরিজ (${singleItems.length}টি)</div>`;
+        }
+        html += renderCardsHTML(singleItems);
+      }
+
+      if (!html) html = `<div class="empty">এই ক্যাটাগরিতে কিছু নেই। নিচের "+ নতুন যোগ করুন" বাটনে চাপুন।</div>`;
+      contentEl.innerHTML = html;
+    }
+
+    function selectBrandIdx(idx) {
+      selectedBrand = renderedBrands[idx].name;
+      selectedModel = null;
+      selectedPartCat = null;
+      renderHomeView();
+    }
+    function selectModelIdx(idx) {
+      selectedModel = renderedModels[idx].name;
+      selectedPartCat = (homeCat !== 'সব') ? homeCat : null;
+      renderHomeView();
+    }
+    function selectPartCatIdx(idx) {
+      const catName = renderedPartCats[idx];
+      const matched = itemsList.filter(it =>
+        !isSingleItem(it) &&
+        (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase() &&
+        (it.model || '').trim().toLowerCase() === selectedModel.toLowerCase() &&
+        (it.category || '').toLowerCase() === catName.toLowerCase()
+      );
+      if (matched.length > 0) {
+        selectedPartCat = catName;
+        renderHomeView();
+      } else {
+        openForm(null, '', { type: 'part', brand: selectedBrand, model: selectedModel, category: catName });
+      }
+    }
+    function goHomeBack() {
+      if (selectedPartCat) {
+        selectedPartCat = null;
+        if (homeCat !== 'সব') selectedModel = null;
+      } else if (selectedModel) {
+        selectedModel = null;
+      } else {
+        selectedBrand = null;
+      }
+      renderHomeView();
+    }
+
+    function renderCardsHTML(items) {
+      if (items.length === 0) return `<div class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি।</div>`;
+      return items.map(it => {
+        const single = isSingleItem(it);
+        return `
+          <div class="card">
+            <div class="card-info" onclick="openForm('${esc(it.id)}')">
+              <div class="card-title">${esc(getItemTitle(it))}</div>
+              <div class="badges">
+                <span class="badge ${single ? 'single' : ''}">${esc(it.category)}</span>
+                ${(!single && it.quality) ? `<span class="badge qual">${esc(it.quality)}</span>` : ''}
+                ${it.box ? `<span class="badge box">📦 ${esc(it.box)}</span>` : ''}
+              </div>
+              <div class="prices">
+                <span class="sell-price">৳${esc(it.sell)}</span>
+                ${showBuy ? `<span class="buy-price">(কেনা: ৳${esc(it.buy)})</span>` : ''}
+                ${it.updatedBy ? `<span class="upd-by">• ${esc(it.updatedBy)}</span>` : ''}
+              </div>
+            </div>
+            <div class="stock-ctrl">
+              <button class="stock-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button>
+              <span class="stock-num ${it.stock <= 1 ? 'stock-low' : ''}">${it.stock}</span>
+              <button class="stock-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderCurrentLists() {
-      if (activeTab === 'home') renderHomeList();
+      if (activeTab === 'home') renderHomeView();
       if (activeTab === 'cats') renderCatsTab();
     }
 
+    function toggleCatEdit() {
+      catEditMode = !catEditMode;
+      const btn = document.getElementById('catEditToggleBtn');
+      btn.textContent = catEditMode ? '✓ শেষ' : '⚙️ এডিট';
+      btn.style.background = catEditMode ? '#eef2ff' : '#f1f5f9';
+      btn.style.color = catEditMode ? 'var(--primary)' : '#334155';
+      document.getElementById('catGrid').classList.toggle('edit-mode', catEditMode);
+    }
+
     function renderCatsTab() {
-      const cats = shopData.cats || DEFAULT_CATS;
+      const cats = getAllMergedCats();
       if (selectedCatInTab) {
         document.getElementById('catGridView').style.display = 'none';
         document.getElementById('catItemsView').style.display = 'block';
@@ -720,34 +1230,41 @@
       } else {
         document.getElementById('catGridView').style.display = 'block';
         document.getElementById('catItemsView').style.display = 'none';
-        document.getElementById('catGrid').innerHTML = cats.map((c, idx) => {
+        const grid = document.getElementById('catGrid');
+        grid.classList.toggle('edit-mode', catEditMode);
+        grid.innerHTML = cats.map((c, idx) => {
           const cnt = itemsList.filter(i => i.category === c).length;
+          const st = getCatStyle(c);
           return `
             <div class="cat-card" onclick="openCatIdx(${idx})">
               <button class="cat-del" onclick="event.stopPropagation(); deleteCatIdx(${idx})">✕</button>
+              <div class="cat-ico-circle" style="background:${st.bg};">${st.ico}</div>
               <div class="c-name">${esc(c)}</div>
-              <div class="c-count">${cnt}টি আইটেম</div>
+              <div class="c-count">${cnt}টি প্রোডাক্ট</div>
             </div>
           `;
         }).join('');
       }
     }
-    function openCatIdx(idx) { selectedCatInTab = (shopData.cats || [])[idx]; renderCatsTab(); }
+    function openCatIdx(idx) {
+      if (catEditMode) return;
+      selectedCatInTab = getAllMergedCats()[idx];
+      renderCatsTab();
+    }
     function backToCats() { selectedCatInTab = null; renderCatsTab(); }
     async function addCategoryPrompt() {
       const name = prompt('নতুন ক্যাটাগরির নাম লিখুন:');
       if (!name || !name.trim()) return;
-      const cats = [...(shopData.cats || DEFAULT_CATS)];
-      if (!cats.includes(name.trim())) {
+      const cats = [...getAllMergedCats()];
+      if (!cats.some(x => x.toLowerCase() === name.trim().toLowerCase())) {
         cats.push(name.trim());
         await db.collection('shops').doc(currentShopId).update({ cats });
-        showToast('ক্যাটাগরি যোগ হয়েছে!');
+        showToast('নতুন ক্যাটাগরি যোগ হয়েছে!');
       }
     }
     async function deleteCatIdx(idx) {
-      const cats = [...(shopData.cats || [])];
-      const name = cats[idx];
-      if (!confirm(`"${name}" ক্যাটাগরি মুছবেন?`)) return;
+      const cats = [...getAllMergedCats()];
+      if (!confirm(`"${cats[idx]}" ক্যাটাগরি মুছবেন?`)) return;
       cats.splice(idx, 1);
       await db.collection('shops').doc(currentShopId).update({ cats });
     }
@@ -764,18 +1281,38 @@
       } catch (e) { showToast('এরর: ' + e.message); }
     }
 
-    function openForm(id = null, initialBarcode = '') {
-      const cats = shopData.cats || DEFAULT_CATS;
+    function setItemType(type) {
+      formItemType = type;
+      document.getElementById('typePartBtn').classList.toggle('active', type === 'part');
+      document.getElementById('typeSingleBtn').classList.toggle('active', type === 'single');
+      document.getElementById('partFields').style.display = (type === 'part') ? 'block' : 'none';
+      document.getElementById('singleFields').style.display = (type === 'single') ? 'block' : 'none';
+    }
+
+    function openForm(id = null, initialBarcode = '', prefill = null) {
+      const cats = getAllMergedCats();
       document.getElementById('fCategory').innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       const item = id ? itemsList.find(i => i.id === id) : null;
 
-      document.getElementById('formTitle').textContent = item ? 'তথ্য পরিবর্তন করুন' : 'নতুন পার্টস যোগ করুন';
+      let defaultCat = selectedPartCat || selectedCatInTab || (homeCat !== 'সব' ? homeCat : cats[0]);
+      if (prefill && prefill.category && cats.includes(prefill.category)) defaultCat = prefill.category;
+
+      let typeToUse = 'part';
+      if (item) typeToUse = isSingleItem(item) ? 'single' : 'part';
+      else if (prefill && prefill.type) typeToUse = prefill.type;
+      else if (!selectedBrand && SINGLE_HINT_CATS.some(k => defaultCat.toLowerCase().includes(k))) typeToUse = 'single';
+      setItemType(typeToUse);
+
+      document.getElementById('formTitle').textContent = item ? 'তথ্য পরিবর্তন করুন' : 'নতুন প্রোডাক্ট যোগ করুন';
       document.getElementById('editId').value = item ? item.id : '';
       document.getElementById('fBarcode').value = item ? (item.barcode || '') : initialBarcode;
-      document.getElementById('fCategory').value = item ? item.category : (selectedCatInTab || cats[0]);
-      document.getElementById('fBrand').value = item ? item.brand : '';
-      document.getElementById('fModel').value = item ? item.model : '';
+      document.getElementById('fCategory').value = item ? item.category : defaultCat;
+
+      document.getElementById('fBrand').value = item ? (item.brand || '') : (prefill?.brand || selectedBrand || '');
+      document.getElementById('fModel').value = item ? (item.model || '') : (prefill?.model || selectedModel || '');
       document.getElementById('fQuality').value = item ? (item.quality || '') : '';
+      document.getElementById('fSingleName').value = item ? (item.name || getItemTitle(item)) : (prefill?.name || '');
+
       document.getElementById('fBox').value = item ? (item.box || '') : '';
       document.getElementById('fBuy').value = item ? item.buy : '';
       document.getElementById('fSell').value = item ? item.sell : '';
@@ -785,26 +1322,41 @@
     }
 
     async function saveItem() {
-      const brand = document.getElementById('fBrand').value.trim();
-      const model = document.getElementById('fModel').value.trim();
-      if (!brand || !model) { showToast('ব্র্যান্ড ও মডেল লিখুন!'); return; }
+      const barcode = document.getElementById('fBarcode').value.trim();
+      const category = document.getElementById('fCategory').value;
+      const box = document.getElementById('fBox').value.trim();
+      const buy = Number(document.getElementById('fBuy').value) || 0;
+      const sell = Number(document.getElementById('fSell').value) || 0;
+      const stock = Number(document.getElementById('fStock').value) || 0;
+
+      let data = {
+        type: formItemType, barcode, category, box, buy, sell, stock,
+        updatedBy: getCurrentUser().name, updatedAt: Date.now()
+      };
+
+      if (formItemType === 'single') {
+        const name = document.getElementById('fSingleName').value.trim();
+        if (!name) { showToast('প্রোডাক্টের নাম লিখুন!'); return; }
+        data.name = name; data.brand = ''; data.model = ''; data.quality = '';
+      } else {
+        const brand = document.getElementById('fBrand').value.trim();
+        const model = document.getElementById('fModel').value.trim();
+        if (!brand || !model) { showToast('ব্র্যান্ড ও মডেল লিখুন!'); return; }
+        data.brand = brand; data.model = model;
+        data.quality = document.getElementById('fQuality').value.trim();
+        data.name = '';
+      }
 
       const editId = document.getElementById('editId').value || String(Date.now());
-      const data = {
-        barcode: document.getElementById('fBarcode').value.trim(),
-        category: document.getElementById('fCategory').value,
-        brand, model,
-        quality: document.getElementById('fQuality').value.trim(),
-        box: document.getElementById('fBox').value.trim(),
-        buy: Number(document.getElementById('fBuy').value) || 0,
-        sell: Number(document.getElementById('fSell').value) || 0,
-        stock: Number(document.getElementById('fStock').value) || 0,
-        updatedBy: getCurrentUser().name,
-        updatedAt: Date.now()
-      };
       closeModal('formModal');
+
       try {
         await db.collection('shops').doc(currentShopId).collection('items').doc(editId).set(data);
+        if (barcode && barcode.length >= 4) {
+          db.collection('global_barcodes').doc(barcode).set({
+            type: data.type, name: data.name, brand: data.brand, model: data.model, category: data.category
+          }).catch(() => {});
+        }
         showToast('সেভ হয়েছে!');
       } catch (e) { showToast('সেভ হয়নি: ' + e.message); }
     }
@@ -821,8 +1373,11 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+    // Scanner + OCR
     function startScan(target) {
       scanTarget = target;
+      document.getElementById('ocrBox').style.display = (target === 'search') ? 'block' : 'none';
+      document.getElementById('ocrStatus').style.display = 'none';
       if (typeof Html5Qrcode === 'undefined') { showToast('স্ক্যানার লোড করতে নেট লাগবে!'); return; }
       document.getElementById('scanModal').classList.add('open');
       html5QrCode = new Html5Qrcode("reader");
@@ -831,7 +1386,7 @@
         { fps: 10, qrbox: { width: 240, height: 140 } },
         (code) => stopScanner().then(() => handleScannedCode(code)),
         () => {}
-      ).catch(() => { stopScanner(); showToast('ক্যামেরা পারমিশন দিন!'); });
+      ).catch(() => {});
     }
     async function stopScanner() {
       closeModal('scanModal');
@@ -840,47 +1395,297 @@
         html5QrCode = null;
       }
     }
-    function handleScannedCode(code) {
-      if (scanTarget === 'form') { document.getElementById('fBarcode').value = code; showToast('বারকোড বসে গেছে!'); return; }
-      const found = itemsList.find(i => i.barcode && i.barcode === code.trim());
-      if (found) {
-        document.getElementById('qTitle').textContent = `${found.brand} ${found.model}`;
-        document.getElementById('qBody').innerHTML = `
-          <div><b>ক্যাটাগরি:</b> ${esc(found.category)} ${found.quality ? '('+esc(found.quality)+')' : ''}</div>
-          <div style="font-size:20px; color:var(--green); font-weight:800;">বিক্রয় দাম: ৳${esc(found.sell)}</div>
-          ${showBuy ? `<div><b>কেনা দাম:</b> ৳${esc(found.buy)}</div>` : ''}
-          <div><b>বক্স নং:</b> ${esc(found.box || 'নেই')}</div>
-          <div><b>বর্তমান স্টক:</b> ${found.stock} পিস</div>
-        `;
-        document.getElementById('qEditBtn').onclick = () => { closeModal('quickModal'); openForm(found.id); };
-        document.getElementById('qSellBtn').onclick = () => { changeStock(found.id, -1); closeModal('quickModal'); showToast('১ পিস কমানো হয়েছে!'); };
-        document.getElementById('quickModal').classList.add('open');
-      } else {
-        showToast(`নতুন কোড (${code}) — তথ্য দিন`);
-        openForm(null, code);
+
+    function resizeImageForOCR(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1000;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          resolve(canvas);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('ছবি পড়া যায়নি')); };
+        img.src = url;
+      });
+    }
+
+    async function handleOcrPhoto(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const statusEl = document.getElementById('ocrStatus');
+      statusEl.style.display = 'block';
+      statusEl.textContent = '⏳ ছবি থেকে লেখা পড়া হচ্ছে (অপেক্ষা করুন)...';
+
+      if (typeof Tesseract === 'undefined') {
+        statusEl.textContent = '⚠️ ইন্টারনেট না থাকায় লেখা স্ক্যানার লোড হয়নি।';
+        return;
       }
+
+      try {
+        const canvas = await resizeImageForOCR(file);
+        const worker = await Tesseract.createWorker('eng');
+        const ret = await worker.recognize(canvas);
+        await worker.terminate();
+
+        const rawText = (ret.data.text || '').trim();
+        await stopScanner();
+
+        const cleanNoSpace = rawText.toLowerCase().replace(/[^a-z0-9]/g, '');
+        const tokens = rawText.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
+        const ignoreWords = new Set(['original', 'incell', 'oled', 'display', 'battery', 'mobile', 'phone', 'made', 'china', 'lithium', 'polymer', 'voltage', 'warning', 'model']);
+
+        const dispBatItems = itemsList.filter(it => {
+          const cat = (it.category || '').toLowerCase();
+          return cat.includes('display') || cat.includes('battery');
+        });
+
+        const scored = dispBatItems.map(it => {
+          const fields = `${it.brand || ''} ${it.model || ''} ${it.quality || ''} ${it.name || ''}`.toLowerCase();
+          const itemTokens = fields.replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2 && !ignoreWords.has(t));
+          let score = 0;
+          itemTokens.forEach(tk => {
+            if (tokens.includes(tk)) score += (tk.length >= 3 ? 3 : 1);
+            else if (tk.length >= 3 && cleanNoSpace.includes(tk)) score += 2;
+          });
+          return { item: it, score };
+        }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+
+        if (scored.length > 0) {
+          showToast(`ছবির লেখা থেকে ${scored.length}টি মিল পাওয়া গেছে!`);
+          openCategoryPicker('disp_bat', scored.map(s => s.item), `ছবি থেকে পড়া লেখা: "${rawText.slice(0, 45).replace(/\n/g, ' ')}"`);
+        } else {
+          showToast('সরাসরি মডেল মেলেনি — নিচে থেকে সিলেক্ট করুন');
+          openCategoryPicker('disp_bat', null, rawText ? `পড়া লেখা: "${rawText.slice(0, 45).replace(/\n/g, ' ')}" — তালিকা থেকে বেছে নিন` : '');
+        }
+      } catch (e) {
+        statusEl.textContent = '⚠️ লেখা পড়া যায়নি! আবার স্পষ্ট ছবি তুলুন।';
+      }
+    }
+
+    async function lookupUnknownBarcode(code) {
+      showToast('বারকোড খোঁজা হচ্ছে...');
+      try {
+        const gDoc = await db.collection('global_barcodes').doc(code).get();
+        if (gDoc.exists) return gDoc.data();
+      } catch (e) {}
+      if (/^\d{8,14}$/.test(code)) {
+        try {
+          const res = await fetch(`https://world.openproductsfacts.org/api/v0/product/${code}.json`, { signal: AbortSignal.timeout(1800) });
+          const json = await res.json();
+          if (json && json.status === 1 && json.product && json.product.product_name) {
+            return { type: 'single', name: json.product.product_name, category: 'Accessories / Cable' };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function handleScannedCode(rawCode) {
+      const code = rawCode.trim();
+      if (scanTarget === 'form') {
+        document.getElementById('fBarcode').value = code;
+        const info = await lookupUnknownBarcode(code);
+        if (info) {
+          if (info.type === 'single' && info.name && !document.getElementById('fSingleName').value) {
+            setItemType('single'); document.getElementById('fSingleName').value = info.name;
+          } else if (info.brand && !document.getElementById('fBrand').value) {
+            setItemType('part'); document.getElementById('fBrand').value = info.brand; document.getElementById('fModel').value = info.model || '';
+          }
+          showToast('বারকোড থেকে নাম পাওয়া গেছে!');
+        } else showToast('বারকোড বসে গেছে!');
+        return;
+      }
+
+      const matches = itemsList.filter(i => i.barcode && i.barcode === code);
+      if (matches.length === 1) {
+        showQuickScannedPopup(matches[0].id);
+      } else if (matches.length > 1) {
+        openCategoryPicker('disp_bat', matches, `স্ক্যান কোড: ${code} — মডেল সিলেক্ট করুন`);
+        pickerBarcode = code;
+      } else {
+        const info = await lookupUnknownBarcode(code);
+        if (info) {
+          showToast('নাম পাওয়া গেছে! দাম ও স্টক বসিয়ে সেভ করুন');
+          openForm(null, code, info);
+        } else {
+          document.getElementById('unknownCodeLabel').textContent = `স্ক্যান কোড: ${code}`;
+          document.getElementById('btnPickDisplay').onclick = () => {
+            closeModal('scanUnknownModal');
+            openCategoryPicker('display', null, `স্ক্যান কোড: ${code} — ডিসপ্লে সিলেক্ট করুন`);
+            pickerBarcode = code;
+          };
+          document.getElementById('btnPickBattery').onclick = () => {
+            closeModal('scanUnknownModal');
+            openCategoryPicker('battery', null, `স্ক্যান কোড: ${code} — ব্যাটারি সিলেক্ট করুন`);
+            pickerBarcode = code;
+          };
+          document.getElementById('btnAddNewScanned').onclick = () => {
+            closeModal('scanUnknownModal');
+            openForm(null, code);
+          };
+          document.getElementById('scanUnknownModal').classList.add('open');
+        }
+      }
+    }
+
+    function openCategoryPicker(mode = 'display', customMatches = null, bannerText = '') {
+      pickerBarcode = '';
+      pickerMode = mode;
+      pickerCustomList = customMatches;
+      document.getElementById('dispSearchInput').value = '';
+
+      if (customMatches) document.getElementById('dispPickerTitle').textContent = '🔍 ম্যাচ করা ডিসপ্লে ও ব্যাটারি';
+      else if (mode === 'battery') document.getElementById('dispPickerTitle').textContent = '🔋 সব মডেলের ব্যাটারি';
+      else if (mode === 'disp_bat') document.getElementById('dispPickerTitle').textContent = '📱🔋 সব ডিসপ্লে ও ব্যাটারি';
+      else document.getElementById('dispPickerTitle').textContent = '📱 সব মডেলের ডিসপ্লে';
+
+      document.getElementById('dispShowAllBtn').style.display = customMatches ? 'block' : 'none';
+      const banner = document.getElementById('dispPickerBarcodeBanner');
+      if (bannerText) { banner.style.display = 'block'; banner.textContent = bannerText; }
+      else { banner.style.display = 'none'; }
+
+      renderDisplayPickerList();
+      document.getElementById('displayPickerModal').classList.add('open');
+    }
+
+    function showAllInPicker() {
+      pickerCustomList = null;
+      pickerMode = 'disp_bat';
+      document.getElementById('dispPickerTitle').textContent = '📱🔋 সব ডিসপ্লে ও ব্যাটারি';
+      document.getElementById('dispShowAllBtn').style.display = 'none';
+      renderDisplayPickerList();
+    }
+
+    function renderDisplayPickerList() {
+      const q = document.getElementById('dispSearchInput').value.trim().toLowerCase();
+      const baseList = pickerCustomList || itemsList.filter(i => {
+        const c = (i.category || '').toLowerCase();
+        if (pickerMode === 'battery') return c.includes('battery');
+        if (pickerMode === 'disp_bat') return c.includes('display') || c.includes('battery');
+        return c.includes('display');
+      });
+
+      const filtered = baseList.filter(it => {
+        const text = `${getItemTitle(it)} ${it.category || ''} ${it.quality || ''} ${it.box || ''}`.toLowerCase();
+        return !q || text.includes(q);
+      });
+
+      const el = document.getElementById('dispPickerList');
+      if (filtered.length === 0) {
+        el.innerHTML = `<div class="empty">কোনো মডেল পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      el.innerHTML = filtered.map(it => {
+        const low = (Number(it.stock) || 0) <= 1;
+        return `
+          <div class="disp-pick-row" onclick="selectFromDisplayPicker('${esc(it.id)}')">
+            <div>
+              <div style="font-weight:700; font-size:15px;">${esc(getItemTitle(it))}</div>
+              <div style="font-size:12px; color:var(--muted);">
+                ${esc(it.category)} ${it.quality ? '• ' + esc(it.quality) : ''} • ৳${esc(it.sell)} ${it.box ? '• 📦 ' + esc(it.box) : ''}
+              </div>
+            </div>
+            <span class="stock-pill ${low ? 'low' : ''}">${it.stock} পিস আছে</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectFromDisplayPicker(id) {
+      closeModal('displayPickerModal');
+      showQuickScannedPopup(id, pickerBarcode);
+    }
+
+    function showQuickScannedPopup(id, linkBarcode = '') {
+      const found = itemsList.find(i => i.id === id);
+      if (!found) return;
+      document.getElementById('qTitle').textContent = getItemTitle(found);
+      document.getElementById('qBody').innerHTML = `
+        <div><b>ক্যাটাগরি:</b> ${esc(found.category)} ${found.quality ? '('+esc(found.quality)+')' : ''}</div>
+        <div style="font-size:21px; color:var(--green); font-weight:800;">বিক্রয় দাম: ৳${esc(found.sell)}</div>
+        ${showBuy ? `<div><b>কেনা দাম:</b> ৳${esc(found.buy)}</div>` : ''}
+        <div><b>বক্স / তাক নং:</b> ${esc(found.box || 'উল্লেখ নেই')}</div>
+      `;
+      document.getElementById('qStockVal').textContent = found.stock + ' পিস';
+      document.getElementById('qMinusBtn').onclick = async () => { await changeStock(found.id, -1); showQuickScannedPopup(found.id, linkBarcode); };
+      document.getElementById('qPlusBtn').onclick = async () => { await changeStock(found.id, 1); showQuickScannedPopup(found.id, linkBarcode); };
+
+      const linkBtn = document.getElementById('qLinkBarcodeBtn');
+      if (linkBarcode && found.barcode !== linkBarcode) {
+        linkBtn.style.display = 'block';
+        linkBtn.textContent = `🔗 এই বারকোড (${linkBarcode}) এখানে সেভ করুন`;
+        linkBtn.onclick = async () => {
+          await db.collection('shops').doc(currentShopId).collection('items').doc(found.id).update({ barcode: linkBarcode });
+          linkBtn.style.display = 'none';
+          showToast('বারকোড এই মডেলে সেভ হয়েছে!');
+        };
+      } else {
+        linkBtn.style.display = 'none';
+      }
+
+      const catLower = (found.category || '').toLowerCase();
+      const browseBtn = document.getElementById('qBrowseDisplaysBtn');
+      if (catLower.includes('display') || catLower.includes('battery')) {
+        browseBtn.style.display = 'block';
+        browseBtn.textContent = catLower.includes('battery') ? '🔋 অন্য মডেলের ব্যাটারি দেখুন' : '📱 অন্য মডেলের ডিসপ্লে দেখুন';
+        browseBtn.onclick = () => { closeModal('quickModal'); openCategoryPicker(catLower.includes('battery') ? 'battery' : 'display'); };
+      } else {
+        browseBtn.style.display = 'none';
+      }
+
+      document.getElementById('qEditBtn').onclick = () => { closeModal('quickModal'); openForm(found.id); };
+      document.getElementById('qSellBtn').onclick = async () => {
+        await changeStock(found.id, -1);
+        closeModal('quickModal');
+        showToast('১ পিস বিক্রি হয়েছে!');
+      };
+      document.getElementById('quickModal').classList.add('open');
     }
 
     function renderProfileTab() {
       const user = getCurrentUser();
+      document.getElementById('profAvatar').textContent = (user.name || 'U').charAt(0);
       document.getElementById('profName').textContent = user.name;
       document.getElementById('profIdBadge').textContent = 'আইডি: ' + user.id;
+      document.getElementById('profShopName').textContent = shopData.name;
       document.getElementById('profShopCode').textContent = currentShopId;
 
       const users = shopData.users || [];
       document.getElementById('usersList').innerHTML = users.map((u, idx) => `
         <div class="user-row">
-          <div>
-            <b>${esc(u.name)}</b> (আইডি: <b>${esc(u.id)}</b>)<br>
-            <span style="font-size:12px; color:var(--muted);">পিন: ${esc(u.pin)}</span>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="u-mini-av">${esc((u.name || 'U').charAt(0))}</div>
+            <div>
+              <b>${esc(u.name)}</b> <span style="font-size:12px; color:var(--muted);">(${esc(u.id)})</span><br>
+              <span style="font-size:12px; color:var(--muted);">পিন: ${esc(u.pin)}</span>
+            </div>
           </div>
           <div style="display:flex; gap:6px;">
-            <button class="btn btn-secondary" style="padding:5px 10px; font-size:12px;" onclick="openUserModal(${idx})">এডিট</button>
-            ${users.length > 1 ? `<button class="btn btn-danger" style="padding:5px 10px; font-size:12px;" onclick="deleteUser(${idx})">মুছুন</button>` : ''}
+            <button class="btn btn-secondary" style="padding:6px 10px; font-size:12px;" onclick="openUserModal(${idx})">এডিট</button>
+            ${users.length > 1 ? `<button class="btn btn-danger" style="padding:6px 10px; font-size:12px;" onclick="deleteUser(${idx})">মুছুন</button>` : ''}
           </div>
         </div>
       `).join('');
       updateUI();
+    }
+
+    function copyShopCode() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(currentShopId);
+        showToast(`দোকান কোড "${currentShopId}" কপি হয়েছে!`);
+      }
     }
 
     function doLogin(idInput, pinInput) {
