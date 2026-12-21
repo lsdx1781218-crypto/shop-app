@@ -240,10 +240,57 @@
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .nav-item.active .nav-pill { background: var(--primary-light); color: var(--primary); }
 
-    .fullscreen-overlay { display: none; position: fixed; inset: 0; background: var(--bg); z-index: 95; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
-    .fullscreen-overlay.open { display: flex; }
-    .overlay-box { background: #fff; width: 100%; max-width: 400px; border-radius: 22px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
-    .tab-switch { display: flex; gap: 6px; margin-bottom: 14px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+    /* Redesigned Gradient Auth / Shop Setup Screens */
+    .auth-screen {
+      display: none; position: fixed; inset: 0; z-index: 95;
+      background: linear-gradient(170deg, #312e81 0%, #4338ca 36%, #f4f6fb 36.2%, #f4f6fb 100%);
+      align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
+    }
+    .auth-screen.open { display: flex; }
+    .auth-wrap { width: 100%; max-width: 400px; margin: auto; }
+    .auth-hero { text-align: center; color: #fff; margin-bottom: 16px; }
+    .auth-logo {
+      width: 60px; height: 60px; border-radius: 20px; margin: 0 auto 10px;
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.35); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+    }
+    .auth-hero h2 { margin: 0; font-size: 22px; font-weight: 700; }
+    .auth-hero p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
+    .auth-card {
+      background: #fff; border-radius: 24px; padding: 22px 20px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1); border: 1px solid rgba(226,232,240,0.85);
+    }
+    .inp-icon-box {
+      display: flex; align-items: center; gap: 9px;
+      background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px;
+      transition: 0.15s;
+    }
+    .inp-icon-box:focus-within { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(67,56,202,0.12); }
+    .inp-icon-box svg { color: var(--muted); }
+    .inp-icon-box input { border: none; background: transparent; padding: 11px 0; outline: none; font-size: 14px; width: 100%; }
+    .pin-eye-btn { background: none; border: none; color: var(--muted); padding: 4px; cursor: pointer; display: flex; }
+
+    .user-chip-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; justify-content: center; }
+    .user-pick-chip {
+      display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 5px;
+      border-radius: 24px; border: 1.5px solid var(--border); background: #f8fafc;
+      font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: 0.15s;
+    }
+    .user-pick-chip.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+    .chip-av {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--muted); color: #fff;
+      font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .user-pick-chip.active .chip-av { background: var(--primary); }
+    .auth-btn-main {
+      background: linear-gradient(135deg, #4338ca, #6366f1); color: #fff; border: none;
+      width: 100%; padding: 12px 16px; border-radius: 14px; font-size: 15px; font-weight: 700;
+      cursor: pointer; box-shadow: 0 5px 14px rgba(67,56,202,0.28);
+    }
+
+    .tab-switch { display: flex; gap: 6px; margin-bottom: 16px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
     .tab-switch button { flex: 1; padding: 9px 6px; border: none; border-radius: 9px; background: transparent; font-weight: 700; font-size: 12px; cursor: pointer; color: var(--muted); }
     .tab-switch button.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
 
@@ -255,7 +302,7 @@
     .modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
     .close-x { width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9; border: none; font-size: 18px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
 
-    .form-group { margin-bottom: 10px; }
+    .form-group { margin-bottom: 11px; }
     .form-row { display: flex; gap: 8px; }
     .form-row > * { flex: 1; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
@@ -382,14 +429,13 @@
       </div>
     </div>
 
-    <!-- AI Smart Scan Setup -->
     <div class="section-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <h3 style="margin:0;">AI স্মার্ট ছবি স্ক্যানার (ফ্রি)</h3>
         <span class="badge" id="aiStatusBadge">চালু নেই</span>
       </div>
       <p style="font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.5;">
-        ফোনের ব্যাক-সাইড (যেমন Poco X3 Pro) বা নতুন প্রোডাক্টের ছবি তুলে অটো চিনতে আপনার ফ্রি Google Gemini Key এখানে সেভ করুন:
+        ফোনের ব্যাক-সাইড (যেমন Poco X3 Pro) বা নতুন প্রোডাক্টের ছবি তুলে অটো চিনতে আপনার ফ্রি Google Gemini Key সেভ করুন:
       </p>
       <div class="form-row">
         <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (আপনার ফ্রি Key)" style="flex:3;" />
@@ -430,46 +476,118 @@
     </div>
   </div>
 
-  <!-- SHOP SETUP SCREEN -->
-  <div class="fullscreen-overlay" id="shopSetupScreen">
-    <div class="overlay-box">
-      <h2 style="margin:0 0 6px; text-align:center;">দোকান সেটআপ</h2>
-      <p style="margin:0 0 14px; text-align:center; font-size:12px; color:var(--muted);">
-        দোকানের সবাই একই কোড দিলে সবার ফোনে লাইভ আপডেট হবে
-      </p>
-      <div class="tab-switch">
-        <button id="swJoinBtn" class="active" onclick="switchSetupMode('join')">আগের দোকানে ঢুকুন</button>
-        <button id="swCreateBtn" onclick="switchSetupMode('create')">নতুন দোকান খুলুন</button>
-      </div>
-      <div id="joinShopBox">
-        <div class="form-group"><label>দোকান কোড (Shop ID)</label><input type="text" id="joinShopId" placeholder="যেমন: rakib_telecom" /></div>
-        <button class="btn btn-primary" id="joinBtn" onclick="joinShop()">দোকানে প্রবেশ করুন</button>
-      </div>
-      <div id="createShopBox" style="display:none;">
-        <div class="form-group"><label>দোকানের নাম</label><input type="text" id="newShopName" placeholder="যেমন: রাকিব টেলিকম" /></div>
-        <div class="form-group"><label>দোকান কোড (ইংরেজি ছোট অক্ষর ও সংখ্যা)</label><input type="text" id="newShopId" placeholder="যেমন: rakib_telecom" /></div>
-        <div class="form-row form-group">
-          <div><label>১ম ইউজার আইডি</label><input type="text" id="newShopUid" value="user1" /></div>
-          <div><label>পিন (PIN)</label><input type="text" id="newShopPin" value="1234" inputmode="numeric" /></div>
+  <!-- REDESIGNED SHOP SETUP SCREEN -->
+  <div class="auth-screen" id="shopSetupScreen">
+    <div class="auth-wrap">
+      <div class="auth-hero">
+        <div class="auth-logo">
+          <svg class="ico-svg" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
-        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); margin-bottom:12px; cursor:pointer;">
-          <input type="checkbox" id="useStarterList" checked style="width:auto;" />
-          রেডিমেড ডিসপ্লে, ব্যাটারি, কেবল ও মাদারবোর্ড লিস্টসহ শুরু করুন
-        </label>
-        <button class="btn btn-primary" id="createBtn" onclick="createNewShop()">নতুন দোকান তৈরি করুন</button>
+        <h2>দোকান স্টক ও দাম</h2>
+        <p>দোকানের সবাই একই কোড দিলে লাইভ আপডেট হবে</p>
+      </div>
+
+      <div class="auth-card">
+        <div class="tab-switch">
+          <button id="swJoinBtn" class="active" onclick="switchSetupMode('join')">আগের দোকানে ঢুকুন</button>
+          <button id="swCreateBtn" onclick="switchSetupMode('create')">নতুন দোকান খুলুন</button>
+        </div>
+
+        <div id="joinShopBox">
+          <div class="form-group">
+            <label>দোকান কোড (Shop ID)</label>
+            <div class="inp-icon-box">
+              <svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              <input type="text" id="joinShopId" placeholder="যেমন: demo1 বা rakib_telecom" />
+            </div>
+          </div>
+          <button class="auth-btn-main" id="joinBtn" onclick="joinShop()">দোকানে প্রবেশ করুন</button>
+        </div>
+
+        <div id="createShopBox" style="display:none;">
+          <div class="form-group">
+            <label>দোকানের নাম</label>
+            <div class="inp-icon-box">
+              <svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              <input type="text" id="newShopName" placeholder="যেমন: রাকিব টেলিকম" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>দোকান কোড (ইংরেজি অক্ষর ও সংখ্যা)</label>
+            <div class="inp-icon-box">
+              <svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+              <input type="text" id="newShopId" placeholder="যেমন: rakib1" />
+            </div>
+          </div>
+          <div class="form-row form-group">
+            <div>
+              <label>আপনার নাম</label>
+              <div class="inp-icon-box">
+                <input type="text" id="newShopUserName" value="ইউজার ১" placeholder="রাকিব" />
+              </div>
+            </div>
+            <div>
+              <label>পিন (PIN)</label>
+              <div class="inp-icon-box">
+                <input type="text" id="newShopPin" value="1234" inputmode="numeric" />
+              </div>
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); margin-bottom:14px; cursor:pointer;">
+            <input type="checkbox" id="useStarterList" checked style="width:auto;" />
+            রেডিমেড ডিসপ্লে, ব্যাটারি ও কেবল লিস্টসহ শুরু করুন
+          </label>
+          <button class="auth-btn-main" id="createBtn" onclick="createNewShop()">নতুন দোকান তৈরি করুন</button>
+        </div>
+
+        <button class="btn btn-secondary" id="backToPrevShopBtn" onclick="cancelShopSwitch()" style="width:100%; margin-top:10px; display:none;">
+          ← আগের দোকানে ফিরে যান
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- LOCK SCREEN -->
-  <div class="fullscreen-overlay" id="lockScreen">
-    <div class="overlay-box">
-      <h2 style="margin:0 0 6px; text-align:center;">ইউজার লগইন</h2>
-      <p style="margin:0 0 16px; text-align:center; font-size:13px; color:var(--muted);" id="lockShopLabel"></p>
-      <div class="form-group"><label>ইউজার আইডি</label><input type="text" id="lockId" placeholder="user1" /></div>
-      <div class="form-group"><label>পিন (PIN)</label><input type="password" id="lockPin" placeholder="পিন লিখুন" inputmode="numeric" /></div>
-      <button class="btn btn-primary" onclick="doLogin('lockId', 'lockPin')">প্রবেশ করুন</button>
-      <button class="btn btn-secondary" onclick="openShopSwitch()" style="width:100%; margin-top:8px;">অন্য দোকানে যান</button>
+  <!-- REDESIGNED 1-TAP USER LOGIN SCREEN -->
+  <div class="auth-screen" id="lockScreen">
+    <div class="auth-wrap">
+      <div class="auth-hero">
+        <div class="auth-logo">
+          <svg class="ico-svg" style="width:28px;height:28px;" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2 id="lockShopNameTitle">ইউজার লগইন</h2>
+        <p id="lockShopLabel"></p>
+      </div>
+
+      <div class="auth-card">
+        <div style="text-align:center; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:8px;">
+          আপনার নাম সিলেক্ট করে পিন দিন:
+        </div>
+        <div class="user-chip-grid" id="lockUserChips"></div>
+
+        <div class="form-group" id="lockIdWrap" style="display:none;">
+          <label>ইউজার আইডি</label>
+          <div class="inp-icon-box">
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" id="lockId" placeholder="user1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>পিন নম্বর (PIN)</label>
+          <div class="inp-icon-box">
+            <svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input type="password" id="lockPin" placeholder="৪ সংখ্যার পিন লিখুন" inputmode="numeric" />
+            <button type="button" class="pin-eye-btn" onclick="togglePinEye('lockPin', this)">
+              <svg class="ico-svg" style="width:17px;height:17px;" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <button class="auth-btn-main" onclick="doLogin('lockId', 'lockPin')">প্রবেশ করুন</button>
+        <button class="btn btn-secondary" onclick="openShopSwitch()" style="width:100%; margin-top:10px;">
+          অন্য দোকানে যান / নতুন দোকান খুলুন
+        </button>
+      </div>
     </div>
   </div>
 
@@ -803,6 +921,13 @@
       setTimeout(() => t.style.display = 'none', 3400);
     }
 
+    function togglePinEye(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      const isPass = inp.type === 'password';
+      inp.type = isPass ? 'text' : 'password';
+      btn.innerHTML = isPass ? SVG.eyeOff : SVG.eye;
+    }
+
     function isSingleItem(it) {
       if (it.type === 'single') return true;
       if (it.type === 'part') return false;
@@ -926,7 +1051,7 @@
     async function createNewShop() {
       const name = document.getElementById('newShopName').value.trim();
       const sid = document.getElementById('newShopId').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
-      const uid = document.getElementById('newShopUid').value.trim().toLowerCase() || 'user1';
+      const uName = document.getElementById('newShopUserName').value.trim() || 'ইউজার ১';
       const pin = document.getElementById('newShopPin').value.trim() || '1234';
       const useStarter = document.getElementById('useStarterList').checked;
 
@@ -939,7 +1064,7 @@
         const existing = await ref.get();
         if (existing.exists) { showToast('এই কোড আগে থেকেই আছে! অন্য কোড দিন।'); return; }
 
-        await ref.set({ name, cats: DEFAULT_CATS, users: [{ id: uid, name: 'ইউজার ১', pin }], createdAt: Date.now() });
+        await ref.set({ name, cats: DEFAULT_CATS, users: [{ id: 'user1', name: uName, pin }], createdAt: Date.now() });
 
         if (useStarter) {
           const batch = db.batch();
@@ -951,7 +1076,7 @@
         }
 
         localStorage.setItem('ms_shop_id', sid);
-        localStorage.setItem('ms_user_' + sid, uid);
+        localStorage.setItem('ms_user_' + sid, 'user1');
         localStorage.removeItem('ms_locked');
         currentShopId = sid;
         document.getElementById('shopSetupScreen').classList.remove('open');
@@ -971,7 +1096,9 @@
         shopData = doc.data();
         document.getElementById('headerShopName').textContent = shopData.name;
         document.getElementById('headerShopId').textContent = 'কোড: ' + sid;
-        document.getElementById('lockShopLabel').textContent = `দোকান: ${shopData.name} (${sid})`;
+        document.getElementById('lockShopNameTitle').textContent = shopData.name;
+        document.getElementById('lockShopLabel').textContent = `দোকান কোড: ${sid}`;
+        renderLockUserChips();
         checkLockState();
         updateUI();
         renderHomeCatPills();
@@ -986,9 +1113,39 @@
       }, (err) => showToast('পার্টস লোড এরর: ' + err.message));
     }
 
+    function renderLockUserChips() {
+      const users = shopData.users || [];
+      const curId = document.getElementById('lockId').value.trim().toLowerCase() || localStorage.getItem('ms_user_' + currentShopId) || (users[0]?.id || 'user1');
+      const selected = users.find(u => u.id.toLowerCase() === curId.toLowerCase()) || users[0];
+      if (selected) document.getElementById('lockId').value = selected.id;
+
+      document.getElementById('lockUserChips').innerHTML = users.map((u, idx) => {
+        const isActive = selected && selected.id === u.id;
+        return `
+          <button type="button" class="user-pick-chip ${isActive ? 'active' : ''}" onclick="selectLockUser(${idx})">
+            <span class="chip-av">${esc((u.name || 'U').charAt(0))}</span>
+            <span>${esc(u.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectLockUser(idx) {
+      const u = (shopData.users || [])[idx];
+      if (!u) return;
+      document.getElementById('lockId').value = u.id;
+      renderLockUserChips();
+      document.getElementById('lockPin').focus();
+    }
+
     function openShopSwitch() {
       document.getElementById('lockScreen').classList.remove('open');
+      document.getElementById('backToPrevShopBtn').style.display = currentShopId ? 'block' : 'none';
       document.getElementById('shopSetupScreen').classList.add('open');
+    }
+    function cancelShopSwitch() {
+      document.getElementById('shopSetupScreen').classList.remove('open');
+      checkLockState();
     }
 
     function getCurrentUser() {
@@ -1000,16 +1157,14 @@
     function checkLockState() {
       const locked = localStorage.getItem('ms_locked') === '1';
       document.getElementById('lockScreen').classList.toggle('open', locked);
+      if (locked) renderLockUserChips();
     }
 
     function switchTab(tab) {
       activeTab = tab;
       if (tab === 'home') {
-        selectedBrand = null;
-        selectedModel = null;
-        selectedPartCat = null;
-        onlyLowStock = false;
-        homeCat = 'সব';
+        selectedBrand = null; selectedModel = null; selectedPartCat = null;
+        onlyLowStock = false; homeCat = 'সব';
         const sEl = document.getElementById('searchInput');
         if (sEl) sEl.value = '';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1057,11 +1212,8 @@
     function setHomeCat(idx) {
       const cats = ['সব', ...getAllMergedCats()];
       homeCat = cats[idx] || 'সব';
-      selectedBrand = null;
-      selectedModel = null;
-      selectedPartCat = null;
-      renderHomeCatPills();
-      renderHomeView();
+      selectedBrand = null; selectedModel = null; selectedPartCat = null;
+      renderHomeCatPills(); renderHomeView();
     }
 
     function renderHomeView() {
@@ -1446,7 +1598,6 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-    // Scanner + Gemini AI Vision + OCR Fallback
     function startScan(target) {
       scanTarget = target;
       document.getElementById('ocrBox').style.display = (target === 'search') ? 'block' : 'none';
@@ -1504,12 +1655,7 @@ Return ONLY raw JSON (no markdown) with these exact fields:
 }`;
 
       const body = JSON.stringify({
-        contents: [{
-          parts: [
-            { text: prompt },
-            { inline_data: { mime_type: "image/jpeg", data: base64 } }
-          ]
-        }],
+        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
       });
 
@@ -1558,7 +1704,6 @@ Return ONLY raw JSON (no markdown) with these exact fields:
       try {
         const canvas = await resizeImageCanvas(file, 1024);
 
-        // Path 1: Google Gemini Vision AI (if API Key saved)
         if (geminiKey) {
           try {
             const ai = await callGeminiVision(canvas, geminiKey);
@@ -1574,9 +1719,7 @@ Return ONLY raw JSON (no markdown) with these exact fields:
                 document.getElementById('fModel').value = ai.model || '';
                 if (ai.category) document.getElementById('fCategory').value = ai.category;
                 showToast(`AI শনাক্ত করেছে: ${ai.brand} ${ai.model}`);
-              } else {
-                showToast('AI পরিষ্কার বুঝতে পারেনি — নিজে লিখুন');
-              }
+              } else showToast('AI পরিষ্কার বুঝতে পারেনি — নিজে লিখুন');
               return;
             }
 
@@ -1614,7 +1757,6 @@ Return ONLY raw JSON (no markdown) with these exact fields:
           }
         }
 
-        // Path 2: Offline/Free Tesseract OCR Fallback
         if (typeof Tesseract === 'undefined') {
           if (mode === 'search') statusEl.textContent = 'ইন্টারনেট ছাড়া লেখা পড়া সম্ভব নয়।';
           return;
@@ -1969,13 +2111,8 @@ Return ONLY raw JSON (no markdown) with these exact fields:
 
     function saveGeminiKey() {
       const k = document.getElementById('geminiKeyInput').value.trim();
-      if (k) {
-        localStorage.setItem('ms_gemini_key', k);
-        showToast('AI স্ক্যানার চালু হয়েছে!');
-      } else {
-        localStorage.removeItem('ms_gemini_key');
-        showToast('AI Key মুছে ফেলা হয়েছে');
-      }
+      if (k) { localStorage.setItem('ms_gemini_key', k); showToast('AI স্ক্যানার চালু হয়েছে!'); }
+      else { localStorage.removeItem('ms_gemini_key'); showToast('AI Key মুছে ফেলা হয়েছে'); }
       renderProfileTab();
     }
 
@@ -1994,7 +2131,6 @@ Return ONLY raw JSON (no markdown) with these exact fields:
 
       localStorage.setItem('ms_user_' + currentShopId, user.id);
       localStorage.removeItem('ms_locked');
-      document.getElementById(idInput).value = '';
       document.getElementById(pinInput).value = '';
       checkLockState();
       if (activeTab === 'profile') renderProfileTab();
@@ -2082,4 +2218,4 @@ Return ONLY raw JSON (no markdown) with these exact fields:
     initApp();
   </script>
 </body>
-</html
+</html>
