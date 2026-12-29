@@ -16,48 +16,27 @@
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #161f30;
-      --card-hover: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #243044;
-      --primary: #2563eb;
-      --primary-soft: rgba(37, 99, 235, 0.16);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.16);
-      --orange: #f97316;
-      --orange-soft: rgba(249, 115, 22, 0.16);
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --input-bg: #0f172a;
-      --nav-bg: rgba(17, 24, 39, 0.96);
+      --bg: #0b1120; --surface: #111827; --card: #161f30; --card-hover: #1e293b;
+      --text: #f8fafc; --muted: #94a3b8; --border: #243044;
+      --primary: #2563eb; --primary-soft: rgba(37, 99, 235, 0.16);
+      --green: #22c55e; --green-soft: rgba(34, 197, 94, 0.16);
+      --orange: #f97316; --orange-soft: rgba(249, 115, 22, 0.16);
+      --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.16);
+      --input-bg: #0f172a; --nav-bg: rgba(17, 24, 39, 0.96);
     }
     [data-theme="light"] {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --card: #ffffff;
-      --card-hover: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --green: #16a34a;
-      --green-soft: #dcfce7;
-      --orange: #ea580c;
-      --orange-soft: #ffedd5;
-      --red: #dc2626;
-      --red-soft: #fee2e2;
-      --input-bg: #f8fafc;
-      --nav-bg: rgba(255, 255, 255, 0.96);
+      --bg: #f1f5f9; --surface: #ffffff; --card: #ffffff; --card-hover: #f8fafc;
+      --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+      --primary: #2563eb; --primary-soft: #eff6ff;
+      --green: #16a34a; --green-soft: #dcfce7;
+      --orange: #ea580c; --orange-soft: #ffedd5;
+      --red: #dc2626; --red-soft: #fee2e2;
+      --input-bg: #f8fafc; --nav-bg: rgba(255, 255, 255, 0.96);
     }
     * { box-sizing: border-box; font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 140px; transition: background 0.2s, color 0.2s; }
     svg.ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* Top App Bar */
     .topbar {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
@@ -73,7 +52,6 @@
     }
     .t-btn.icon-only { width: 34px; padding: 0; }
 
-    /* Dashboard Greeting */
     .dash-head { padding: 14px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .dash-user { display: flex; align-items: center; gap: 12px; }
     .dash-av {
@@ -83,17 +61,13 @@
     .dash-h-title { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .dash-h-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* 2x2 Stats Grid */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 14px; }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px;
-    }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 500; }
     .stat-val { font-size: 24px; font-weight: 700; margin-top: 8px; line-height: 1; }
     .stat-val.green { color: var(--green); }
     .stat-val.orange { color: var(--orange); }
 
-    /* Big Blue Valuation Card */
     .val-card {
       margin: 10px 14px; border-radius: 16px; padding: 16px; color: #fff;
       background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 65%, #3b82f6 100%);
@@ -105,29 +79,22 @@
     .val-sub-lbl { font-size: 11px; opacity: 0.85; }
     .val-sub-num { font-size: 15px; font-weight: 700; margin-top: 1px; }
 
-    /* Search & Smart Scan Bar */
     .search-panel { margin: 10px 14px; display: flex; gap: 8px; }
     .search-box {
       flex: 1; display: flex; align-items: center; gap: 8px;
       background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 12px;
     }
-    .search-box input {
-      border: none; background: transparent; color: var(--text); padding: 10px 0; font-size: 14px; outline: none; width: 100%;
-    }
+    .search-box input { border: none; background: transparent; color: var(--text); padding: 10px 0; font-size: 14px; outline: none; width: 100%; }
     .scan-btn {
       background: var(--primary); color: #fff; border: none; border-radius: 12px;
       padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer;
       display: flex; align-items: center; gap: 6px; white-space: nowrap;
     }
 
-    /* Section Headers */
-    .sec-head {
-      padding: 10px 14px 6px; display: flex; justify-content: space-between; align-items: center;
-    }
+    .sec-head { padding: 10px 14px 6px; display: flex; justify-content: space-between; align-items: center; }
     .sec-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
     .link-btn { background: none; border: none; color: #3b82f6; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
 
-    /* Quick Access 2-Col Category Cards (Matching Reference) */
     .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 10px; }
     .qa-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
@@ -135,10 +102,7 @@
     }
     .qa-card:active { border-color: var(--primary); transform: scale(0.98); }
     .qa-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .qa-ico {
-      width: 36px; height: 36px; border-radius: 10px; color: #fff;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .qa-ico { width: 36px; height: 36px; border-radius: 10px; color: #fff; display: flex; align-items: center; justify-content: center; }
     .qa-top-price { font-size: 11px; color: var(--muted); font-weight: 600; }
     .qa-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .qa-meta { font-size: 11px; color: var(--muted); line-height: 1.4; }
@@ -150,52 +114,27 @@
     }
     .qa-grid.edit-mode .qa-del { display: flex; }
 
-    /* Brand Grid & Lists */
     .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 10px; }
-    .brand-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-    }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
-    }
+    .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
     .list { padding: 4px 14px; display: flex; flex-direction: column; gap: 9px; }
-    .nav-crumb {
-      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
-      margin: 8px 14px; background: var(--card); border-radius: 12px; border: 1px solid var(--border);
-    }
+    .nav-crumb { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 8px 14px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
     .back-pill {
-      background: var(--primary-soft); color: #60a5fa; border: none;
-      padding: 5px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--primary-soft); color: #60a5fa; border: none; padding: 5px 11px;
+      border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
     [data-theme="light"] .back-pill { color: var(--primary); }
 
-    .folder-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px;
-    }
+    .folder-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
     .folder-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
-    .folder-ico {
-      width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0; position: relative;
-    }
-    .serial-badge {
-      position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff;
-      font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .folder-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+    .serial-badge { position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
     .folder-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .folder-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pill-ok { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 9px; white-space: nowrap; }
     .pill-add { font-size: 11px; font-weight: 600; color: #60a5fa; background: var(--primary-soft); padding: 4px 10px; border-radius: 9px; white-space: nowrap; }
 
-    /* Item Cards */
-    .item-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .item-info { flex: 1; cursor: pointer; min-width: 0; }
     .item-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
@@ -207,24 +146,13 @@
     .buy-price { font-size: 12px; color: var(--muted); margin-left: 6px; }
 
     .stepper { display: flex; align-items: center; background: var(--input-bg); border-radius: 22px; padding: 3px; border: 1px solid var(--border); }
-    .step-btn {
-      width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--card); color: var(--text);
-      font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
+    .step-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--card); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .step-val { min-width: 26px; text-align: center; font-size: 14px; font-weight: 700; }
     .step-val.low { color: var(--red); }
 
-    /* Orders / Voice Table */
     .panel-card { background: var(--card); margin: 10px 14px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); }
-    .panel-card textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
-      background: var(--input-bg); color: var(--text); font-size: 14px; min-height: 60px; resize: none; outline: none;
-    }
-    .mic-btn {
-      background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none;
-      padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .panel-card textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 14px; min-height: 60px; resize: none; outline: none; }
+    .mic-btn { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
     .mic-btn.listening { background: linear-gradient(135deg, #dc2626, #ef4444); }
     table.order-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.order-tbl th { background: var(--surface); color: var(--muted); font-weight: 700; text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 12px; }
@@ -233,38 +161,25 @@
     .status-dot.paid { background: var(--green-soft); color: var(--green); }
     .status-dot.due { background: var(--red-soft); color: var(--red); }
 
-    /* Auth / Gmail Login Screen */
-    .auth-screen {
-      display: none; position: fixed; inset: 0; z-index: 95; background: var(--bg);
-      align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
-    }
+    .auth-screen { display: none; position: fixed; inset: 0; z-index: 95; background: var(--bg); align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
     .auth-screen.open { display: flex; }
     .auth-wrap { width: 100%; max-width: 400px; margin: auto; }
-    .auth-banner {
-      background: linear-gradient(135deg, #1d4ed8, #4f46e5); border-radius: 22px 22px 0 0;
-      padding: 24px 20px 30px; text-align: center; color: #fff;
-    }
-    .auth-logo {
-      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 10px;
-      background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.3);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .auth-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; margin-top: -18px; box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    .auth-banner { background: linear-gradient(135deg, #1d4ed8, #4f46e5); border-radius: 22px 22px 0 0; padding: 22px 20px 28px; text-align: center; color: #fff; }
+    .auth-logo { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 10px; background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; }
+    .auth-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-top: -18px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+    .google-btn {
+      width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
+      padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
     }
     .tab-switch { display: flex; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
     .tab-switch button { flex: 1; padding: 8px 6px; border: none; border-radius: 9px; background: transparent; font-weight: 700; font-size: 12px; cursor: pointer; color: var(--muted); }
     .tab-switch button.active { background: var(--primary); color: #fff; }
 
-    .inp-box {
-      display: flex; align-items: center; gap: 8px; background: var(--input-bg);
-      border: 1px solid var(--border); border-radius: 11px; padding: 0 12px;
-    }
+    .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 11px; padding: 0 12px; }
     .inp-box:focus-within { border-color: var(--primary); }
     .inp-box input { border: none; background: transparent; color: var(--text); padding: 11px 0; outline: none; font-size: 14px; width: 100%; }
 
-    /* FAB & Bottom Nav */
     .fab {
       position: fixed; bottom: 76px; right: 16px; z-index: 30;
       background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none;
@@ -282,14 +197,10 @@
     [data-theme="light"] .nav-item.active { color: var(--primary); }
     .nav-item.active .nav-pill { background: var(--primary-soft); }
 
-    /* Modals & Inputs */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 60; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
     .modal-bg.center { align-items: center; padding: 14px; }
-    .modal {
-      background: var(--card); color: var(--text); width: 100%; max-width: 500px;
-      border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border);
-    }
+    .modal { background: var(--card); color: var(--text); width: 100%; max-width: 500px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border); }
     .modal-bg.center .modal { border-radius: 20px; }
     .modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
     .close-x { width: 30px; height: 30px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); font-size: 18px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
@@ -298,31 +209,20 @@
     .form-row { display: flex; gap: 8px; }
     .form-row > * { flex: 1; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 14px; background: var(--input-bg); color: var(--text);
-    }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--input-bg); color: var(--text); }
     .btn { padding: 11px 14px; border-radius: 12px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
     .btn-primary { background: var(--primary); color: #fff; width: 100%; }
     .btn-danger { background: var(--red-soft); color: var(--red); }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
-    .bulk-row {
-      background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px; margin-bottom: 8px;
-    }
+    .bulk-row { background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
     .empty { text-align: center; padding: 34px 20px; color: var(--muted); font-size: 14px; }
-    .toast {
-      position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 18px;
-      border-radius: 25px; font-size: 13px; z-index: 120; display: none; max-width: 90%; text-align: center;
-    }
+    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 18px; border-radius: 25px; font-size: 13px; z-index: 120; display: none; max-width: 90%; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="t-btn icon-only" onclick="switchTab('home')" title="Home">
@@ -331,13 +231,13 @@
       <div class="topbar-title" id="headerShopName">Bm Telecom</div>
     </div>
     <div class="topbar-actions">
-      <button class="t-btn" id="langBtn" onclick="toggleLang()">বাংলা</button>
+      <button class="t-btn" id="langBtn" onclick="toggleLang()">EN</button>
       <button class="t-btn icon-only" id="eyeBtn" onclick="toggleBuyPrice()" title="Price"></button>
       <button class="t-btn icon-only" id="themeBtn" onclick="toggleTheme()" title="Theme"></button>
     </div>
   </header>
 
-  <!-- TAB 1: HOME (BM TELECOM DASHBOARD + BRANDS + SERIAL PARTS) -->
+  <!-- TAB 1: HOME -->
   <div id="tab-home">
     <div id="homeDashView">
       <div class="dash-head">
@@ -350,7 +250,6 @@
         </div>
       </div>
 
-      <!-- 2x2 Stats Cards -->
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-top"><span data-i18n="totalItems">Total Items</span><span style="color:#3b82f6;"><svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div>
@@ -370,7 +269,6 @@
         </div>
       </div>
 
-      <!-- Total Inventory Valuation Banner -->
       <div class="val-card">
         <div class="val-top">
           <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
@@ -384,7 +282,6 @@
         </div>
       </div>
 
-      <!-- Search + Photo/List Scan -->
       <div class="search-panel">
         <div class="search-box">
           <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -396,10 +293,8 @@
         </button>
       </div>
 
-      <!-- Search Results Area (when typing) -->
       <div id="homeSearchArea" style="display:none;"></div>
 
-      <!-- Quick Access Categories (Exact Reference Style) -->
       <div id="homeMainSections">
         <div class="sec-head">
           <h3 data-i18n="quickAccess">Quick Access</h3>
@@ -407,7 +302,6 @@
         </div>
         <div class="qa-grid" id="quickAccessGrid"></div>
 
-        <!-- Phone Brands Grid (Brand -> Model -> Serial Parts) -->
         <div class="sec-head">
           <h3 data-i18n="phoneBrands">Phone Brands</h3>
           <button class="link-btn" onclick="openPhonePickerModal()" data-i18n="allModels">All Models →</button>
@@ -421,7 +315,6 @@
       </div>
     </div>
 
-    <!-- Drill-Down View (Brand -> Model -> Serial Parts -> Items) -->
     <div id="homeDrillView" style="display:none;">
       <div class="nav-crumb">
         <button class="back-pill" id="homeBackBtn" onclick="goHomeBack()"></button>
@@ -561,12 +454,12 @@
     </div>
   </div>
 
-  <!-- GMAIL LOGIN / SIGNUP SCREEN -->
+  <!-- GOOGLE & GMAIL LOGIN / SIGNUP SCREEN -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-wrap">
       <div class="auth-banner">
         <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-          <button class="t-btn" id="authLangBtn" onclick="toggleLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff;">বাংলা / EN</button>
+          <button class="t-btn" id="authLangBtn" onclick="toggleLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff;">EN</button>
         </div>
         <div class="auth-logo">
           <svg class="ico" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -576,6 +469,12 @@
       </div>
 
       <div class="auth-card">
+        <button type="button" class="google-btn" id="googleBtn" onclick="doGoogleSignIn()">
+          <svg style="width:18px;height:18px;flex-shrink:0;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
+          <span data-i18n="googleBtn">Continue with Google (ফোনের জিমেইল)</span>
+        </button>
+        <div style="text-align:center; font-size:11px; color:var(--muted); margin:10px 0;" data-i18n="orDivider">— অথবা —</div>
+
         <div class="tab-switch">
           <button id="authTabSignIn" class="active" onclick="switchAuthMode('signin')" data-i18n="signInTab">লগইন (Sign In)</button>
           <button id="authTabSignUp" onclick="switchAuthMode('signup')" data-i18n="signUpTab">নতুন অ্যাকাউন্ট (Sign Up)</button>
@@ -614,7 +513,7 @@
               <input type="email" id="suEmail" placeholder="example@gmail.com" />
             </div>
           </div>
-          <div class="form-group">
+          <div class="form-group" id="suPassGroup">
             <label data-i18n="passMinLbl">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
             <div class="inp-box">
               <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -702,7 +601,7 @@
     </div>
   </div>
 
-  <!-- PHOTO / LIST SCAN MODAL (NO BARCODE) -->
+  <!-- PHOTO / LIST SCAN MODAL -->
   <div class="modal-bg center" id="photoScanModal">
     <div class="modal">
       <h2><span data-i18n="scanTitle">স্মার্ট ছবি স্ক্যানার</span><button class="close-x" onclick="closeModal('photoScanModal')">&times;</button></h2>
@@ -765,7 +664,7 @@
     </div>
   </div>
 
-  <!-- QUICK SCAN FOUND POPUP -->
+  <!-- QUICK POPUP -->
   <div class="modal-bg center" id="quickModal">
     <div class="modal">
       <h2><span id="qTitle">Info</span><button class="close-x" onclick="closeModal('quickModal')">&times;</button></h2>
@@ -860,7 +759,8 @@
       save: 'সেভ করুন', joinShopTitle: 'অন্য দোকানে যুক্ত হন (দোকান কোড দিয়ে)', joinBtn: 'যুক্ত হন',
       backupTitle: 'ডাটা ব্যাকআপ ও রিস্টোর', downloadBackup: 'ব্যাকআপ ডাউনলোড (.json)',
       restoreBackup: 'ব্যাকআপ রিস্টোর করুন', installApp: 'ফোনে অ্যাপ ইনস্টল করুন', downloadIcon: 'অ্যাপ আইকন (PNG) ডাউনলোড',
-      authSub: 'মোবাইল সার্ভিসিং স্টক ও হিসাব ম্যানেজার', signInTab: 'লগইন (Sign In)', signUpTab: 'নতুন অ্যাকাউন্ট (Sign Up)',
+      authSub: 'মোবাইল সার্ভিসিং স্টক ও হিসাব ম্যানেজার', googleBtn: 'Continue with Google (ফোনের জিমেইল)', orDivider: '— অথবা —',
+      signInTab: 'লগইন (Sign In)', signUpTab: 'নতুন অ্যাকাউন্ট (Sign Up)',
       gmailLbl: 'জিমেইল (Gmail)', passLbl: 'পাসওয়ার্ড', signInBtn: 'প্রবেশ করুন',
       shopNameLbl: 'দোকানের নাম (যেমন: Bm Telecom)', passMinLbl: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',
       starterChk: 'রেডিমেড ডিসপ্লে ও পার্টস লিস্টসহ শুরু করুন', signUpBtn: 'অ্যাকাউন্ট ও দোকান খুলুন',
@@ -895,7 +795,8 @@
       save: 'Save', joinShopTitle: 'Join Another Shop (By Code)', joinBtn: 'Join Shop',
       backupTitle: 'Backup & Restore', downloadBackup: 'Download Backup (.json)',
       restoreBackup: 'Restore Backup (.json)', installApp: 'Install App on Phone', downloadIcon: 'Download App Icon (PNG)',
-      authSub: 'Mobile Servicing Inventory & Accounts', signInTab: 'Sign In', signUpTab: 'Sign Up',
+      authSub: 'Mobile Servicing Inventory & Accounts', googleBtn: 'Continue with Google', orDivider: '— OR —',
+      signInTab: 'Sign In', signUpTab: 'Sign Up',
       gmailLbl: 'Gmail Address', passLbl: 'Password', signInBtn: 'Sign In',
       shopNameLbl: 'Shop Name (e.g. Bm Telecom)', passMinLbl: 'Password (min 6 chars)',
       starterChk: 'Start with ready-made display & parts list', signUpBtn: 'Create Shop & Account',
@@ -969,7 +870,6 @@
     setTimeout(() => t.style.display = 'none', 3500);
   }
 
-  // Theme & Language
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', curTheme);
     document.getElementById('themeBtn').innerHTML = curTheme === 'dark' ? SVG.sun : SVG.moon;
@@ -1043,7 +943,7 @@
     return base.length ? base : DEFAULT_CATS;
   }
 
-  // Firebase Auth (Gmail + Password) & Auto Shop Connection
+  // Firebase Auth (Google Popup + Email/Password)
   function initApp() {
     applyTheme();
     applyLang();
@@ -1058,6 +958,8 @@
     firebase.auth().onAuthStateChanged(async (user) => {
       currentUserAuth = user;
       if (!user || user.isAnonymous) {
+        document.getElementById('suPassGroup').style.display = 'block';
+        document.getElementById('suEmail').readOnly = false;
         document.getElementById('authScreen').classList.add('open');
         return;
       }
@@ -1079,7 +981,10 @@
       } else {
         switchAuthMode('signup');
         document.getElementById('suEmail').value = user.email || '';
+        document.getElementById('suEmail').readOnly = true;
+        document.getElementById('suPassGroup').style.display = 'none';
         document.getElementById('authScreen').classList.add('open');
+        showToast('দোকানের নাম লিখে "অ্যাকাউন্ট ও দোকান খুলুন" চাপুন!');
       }
     });
   }
@@ -1091,6 +996,20 @@
     document.getElementById('authSignUpBox').style.display = mode === 'signup' ? 'block' : 'none';
   }
 
+  async function doGoogleSignIn() {
+    const btn = document.getElementById('googleBtn');
+    btn.disabled = true;
+    try {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      await firebase.auth().signInWithPopup(provider);
+    } catch (e) {
+      showToast('Google লগইন এরর: ' + e.message);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
   async function doGmailSignIn() {
     const email = document.getElementById('siEmail').value.trim();
     const pass = document.getElementById('siPass').value;
@@ -1100,7 +1019,7 @@
     try {
       await firebase.auth().signInWithEmailAndPassword(email, pass);
     } catch (e) {
-      showToast('লগইন হয়নি: ' + (e.code === 'auth/operation-not-allowed' ? 'Firebase-এ Email/Password চালু করুন!' : e.message));
+      showToast('লগইন হয়নি: ' + e.message);
     } finally {
       btn.disabled = false; applyLang();
     }
@@ -1111,17 +1030,16 @@
     const email = document.getElementById('suEmail').value.trim();
     const pass = document.getElementById('suPass').value;
     const useStarter = document.getElementById('suStarter').checked;
-    if (!shopName || !email || pass.length < 6) { showToast('দোকানের নাম, জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return; }
+    const isGoogleLogged = currentUserAuth && !currentUserAuth.isAnonymous && currentUserAuth.email === email;
+
+    if (!shopName || !email || (!isGoogleLogged && pass.length < 6)) {
+      showToast('দোকানের নাম, জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return;
+    }
 
     const btn = document.getElementById('suBtn');
     btn.disabled = true; btn.textContent = '...';
     try {
-      let cred;
-      if (currentUserAuth && !currentUserAuth.isAnonymous && currentUserAuth.email === email) {
-        cred = { user: currentUserAuth };
-      } else {
-        cred = await firebase.auth().createUserWithEmailAndPassword(email, pass);
-      }
+      const cred = isGoogleLogged ? { user: currentUserAuth } : await firebase.auth().createUserWithEmailAndPassword(email, pass);
       const slug = shopName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'shop';
       const sid = `${slug}_${Math.floor(100 + Math.random() * 900)}`;
       const today = new Date().toISOString().slice(0, 10);
@@ -1144,7 +1062,7 @@
       connectToShop(sid);
       showToast('দোকান তৈরি হয়েছে!');
     } catch (e) {
-      showToast('এরর: ' + (e.code === 'auth/operation-not-allowed' ? 'Firebase Console-এ Email/Password Enable করুন!' : e.message));
+      showToast('এরর: ' + e.message);
     } finally {
       btn.disabled = false; applyLang();
     }
@@ -1154,6 +1072,9 @@
     await firebase.auth().signOut();
     if (unsubShop) unsubShop(); if (unsubItems) unsubItems(); if (unsubOrders) unsubOrders();
     currentShopId = ''; itemsList = []; ordersList = [];
+    document.getElementById('suEmail').value = '';
+    document.getElementById('suEmail').readOnly = false;
+    document.getElementById('suPassGroup').style.display = 'block';
     document.getElementById('authScreen').classList.add('open');
   }
 
@@ -1203,7 +1124,6 @@
     }
   }
 
-  // Navigation
   function switchTab(tab, keepCat = false) {
     activeTab = tab;
     if (tab === 'home') {
@@ -1237,7 +1157,6 @@
     if (activeTab === 'profile') renderProfileTab();
   }
 
-  // Dashboard + Home Rendering
   function renderHomeView() {
     const cats = getCats();
     const totalQty = itemsList.reduce((s, x) => s + (Number(x.stock) || 0), 0);
@@ -1260,7 +1179,6 @@
     document.getElementById('homeDrillView').style.display = inDrill ? 'block' : 'none';
 
     if (!inDrill) {
-      // Quick Access (First 6 categories like reference screenshot)
       document.getElementById('quickAccessGrid').innerHTML = cats.slice(0, 6).map((c, idx) => renderCatCardHTML(c, idx, false)).join('');
       renderHomeBrandsAndSingles();
       renderHomeSearch();
@@ -1419,7 +1337,6 @@
     }).join('');
   }
 
-  // Categories Tab
   function openCategoryFromCard(idx) {
     if (catEditMode) return;
     selectedCatInTab = getCats()[idx];
@@ -1461,7 +1378,6 @@
     await db.collection('shops').doc(currentShopId).update({ cats });
   }
 
-  // Stock & Today In/Out Tracking
   async function trackTodayMovement(delta) {
     if (!delta || !currentShopId) return;
     const today = new Date().toISOString().slice(0, 10);
@@ -1481,7 +1397,6 @@
     trackTodayMovement(delta);
   }
 
-  // Product Form (NO Barcode)
   function setItemType(t) {
     formItemType = t;
     document.getElementById('typePartBtn').classList.toggle('active', t === 'part');
@@ -1547,7 +1462,6 @@
   }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  // ========= PHOTO SCAN & HANDWRITTEN NOTEBOOK BULK IMPORT =========
   function openPhotoScanModal() {
     document.getElementById('scanLoaderMsg').style.display = 'none';
     document.getElementById('photoScanModal').classList.add('open');
@@ -1644,7 +1558,6 @@ Return ONLY JSON:
         }
       }
 
-      // Offline Tesseract Fallback
       if (typeof Tesseract === 'undefined') { showToast('AI চালু করতে প্রোফাইলে Gemini Key দিন!'); return; }
       const worker = await Tesseract.createWorker('eng');
       const ret = await worker.recognize(canvas);
@@ -1731,7 +1644,6 @@ Return ONLY JSON:
     }
   }
 
-  // Phone Picker & Drill-Down
   function getUniquePhoneModels() {
     const map = new Map();
     itemsList.filter(it => !isSingleItem(it) && it.brand && it.model).forEach(it => {
@@ -1772,7 +1684,6 @@ Return ONLY JSON:
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Wholesale Voice Orders Tab
   function bnToEnDigits(str) { return String(str || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); }
   function normalizePhoneText(str) {
     let s = bnToEnDigits(str).toLowerCase();
@@ -1888,7 +1799,6 @@ Return ONLY JSON:
     if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('Bill Copied!'); }
   }
 
-  // Profile, Gemini Key & Backup
   function renderProfileTab() {
     document.getElementById('profShopName').textContent = shopData.name || '';
     document.getElementById('profEmail').textContent = currentUserAuth ? (currentUserAuth.email || '') : '';
