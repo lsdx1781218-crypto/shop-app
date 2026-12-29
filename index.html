@@ -177,6 +177,48 @@
     .step-val { min-width: 26px; text-align: center; font-size: 14px; font-weight: 700; }
     .stock-low { color: var(--red); }
 
+    /* Orders / Wholesale Table Tab */
+    .voice-box {
+      background: var(--card); margin: 10px 12px; padding: 14px; border-radius: 18px;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .voice-box textarea {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 12px;
+      font-size: 14px; resize: none; outline: none; background: #f8fafc; min-height: 60px;
+    }
+    .voice-box textarea:focus { border-color: var(--primary); background: #fff; }
+    .mic-btn {
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none;
+      padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .mic-btn.listening {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      animation: pulseMic 1s infinite;
+    }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+    .table-card {
+      background: var(--card); margin: 8px 12px; border-radius: 18px;
+      border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.order-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.order-tbl th {
+      background: #f8fafc; color: var(--muted); font-weight: 700; text-align: left;
+      padding: 10px 8px; border-bottom: 1.5px solid var(--border); font-size: 12px; white-space: nowrap;
+    }
+    table.order-tbl td {
+      padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle;
+    }
+    table.order-tbl tr:last-child td { border-bottom: none; }
+    table.order-tbl tr:active { background: #f8fafc; }
+    .status-dot {
+      display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
+    .status-dot.paid { background: var(--green-bg); color: var(--green); }
+    .status-dot.due { background: var(--red-bg); color: var(--red); }
+
     .disp-pick-row {
       display: flex; justify-content: space-between; align-items: center;
       padding: 11px 12px; border: 1px solid var(--border); border-radius: 14px;
@@ -236,11 +278,10 @@
       border-top: 1px solid var(--border); display: flex; z-index: 40; box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.05);
     }
     .nav-item { flex: 1; border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .nav-pill { width: 48px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .nav-pill { width: 44px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .nav-item.active .nav-pill { background: var(--primary-light); color: var(--primary); }
 
-    /* Redesigned Gradient Auth / Shop Setup Screens */
     .auth-screen {
       display: none; position: fixed; inset: 0; z-index: 95;
       background: linear-gradient(170deg, #312e81 0%, #4338ca 36%, #f4f6fb 36.2%, #f4f6fb 100%);
@@ -253,8 +294,7 @@
       width: 60px; height: 60px; border-radius: 20px; margin: 0 auto 10px;
       background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
       border: 1.5px solid rgba(255,255,255,0.35); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.16);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.16);
     }
     .auth-hero h2 { margin: 0; font-size: 22px; font-weight: 700; }
     .auth-hero p { margin: 4px 0 0; font-size: 13px; opacity: 0.9; }
@@ -265,7 +305,6 @@
     .inp-icon-box {
       display: flex; align-items: center; gap: 9px;
       background: #f8fafc; border: 1.5px solid var(--border); border-radius: 12px; padding: 0 12px;
-      transition: 0.15s;
     }
     .inp-icon-box:focus-within { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(67,56,202,0.12); }
     .inp-icon-box svg { color: var(--muted); }
@@ -276,13 +315,10 @@
     .user-pick-chip {
       display: flex; align-items: center; gap: 6px; padding: 5px 12px 5px 5px;
       border-radius: 24px; border: 1.5px solid var(--border); background: #f8fafc;
-      font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; transition: 0.15s;
+      font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer;
     }
     .user-pick-chip.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
-    .chip-av {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--muted); color: #fff;
-      font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-    }
+    .chip-av { width: 24px; height: 24px; border-radius: 50%; background: var(--muted); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .user-pick-chip.active .chip-av { background: var(--primary); }
     .auth-btn-main {
       background: linear-gradient(135deg, #4338ca, #6366f1); color: #fff; border: none;
@@ -405,7 +441,67 @@
     </div>
   </div>
 
-  <!-- TAB 3: PROFILE -->
+  <!-- TAB 3: WHOLESALE / CUSTOMER ORDERS LIST (VOICE + TABLE) -->
+  <div id="tab-orders" style="display:none;">
+    <div class="dash-wrap">
+      <div class="dash-grid">
+        <div class="dash-card blue">
+          <div class="dash-num" id="ordTotalCount">০</div>
+          <div class="dash-lbl">মোট তালিকা</div>
+        </div>
+        <div class="dash-card green">
+          <div class="dash-num" id="ordTotalAmount">৳০</div>
+          <div class="dash-lbl">মোট টাকা</div>
+        </div>
+        <div class="dash-card red">
+          <div class="dash-num" id="ordTotalDue">৳০</div>
+          <div class="dash-lbl">মোট বাকি</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="voice-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:13px; font-weight:700; color:var(--primary);">ভয়েসে বা লিখে তালিকায় যোগ করুন</span>
+        <button class="back-pill" onclick="openOrderModal()" style="padding:4px 10px;">+ হাতে লিখুন</button>
+      </div>
+      <textarea id="voiceOrderInput" placeholder="যেমন: ইমরান ভাই রেডমি নোট ১০ ডিসপ্লে ২ পিস ১৫০০ টাকা নিয়েছে"></textarea>
+      <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text); margin:8px 0; cursor:pointer;">
+        <input type="checkbox" id="deductStockChk" style="width:auto;" />
+        তালিকায় যোগ করলে দোকানের স্টক থেকেও কমাবে
+      </label>
+      <div class="form-row">
+        <button type="button" class="mic-btn" id="micBtn" onclick="startVoiceOrder()">
+          <svg class="ico-svg" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          মুখে বলুন
+        </button>
+        <button type="button" class="btn btn-primary" id="addVoiceBtn" onclick="processVoiceOrder()">+ তালিকায় বসান</button>
+      </div>
+    </div>
+
+    <div style="padding: 0 12px 6px; display:flex; gap:8px;">
+      <input type="text" id="orderSearchInput" placeholder="কাস্টমারের নাম বা মডেল খুঁজুন (যেমন: ইমরান)..." oninput="renderOrdersTable()" style="flex:1; padding:9px 12px;" />
+      <button class="btn btn-secondary" onclick="copyFilteredBill()" style="white-space:nowrap; font-size:12px; padding:0 12px;">বিল কপি</button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="order-tbl">
+          <thead>
+            <tr>
+              <th>নাম</th>
+              <th>পার্টস ও মডেল</th>
+              <th style="text-align:center;">পিস</th>
+              <th style="text-align:right;">টাকা</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PROFILE -->
   <div id="tab-profile" style="display:none;">
     <div class="prof-hero">
       <div class="prof-top">
@@ -431,11 +527,11 @@
 
     <div class="section-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h3 style="margin:0;">AI স্মার্ট ছবি স্ক্যানার (ফ্রি)</h3>
+        <h3 style="margin:0;">AI স্মার্ট স্ক্যান ও ভয়েস (ফ্রি)</h3>
         <span class="badge" id="aiStatusBadge">চালু নেই</span>
       </div>
       <p style="font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.5;">
-        ফোনের ব্যাক-সাইড (যেমন Poco X3 Pro) বা নতুন প্রোডাক্টের ছবি তুলে অটো চিনতে আপনার ফ্রি Google Gemini Key সেভ করুন:
+        ছবি স্ক্যান ও বাংলা ভয়েস কথা আরও নিখুঁত করতে আপনার ফ্রি Google Gemini Key সেভ করুন:
       </p>
       <div class="form-row">
         <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (আপনার ফ্রি Key)" style="flex:3;" />
@@ -476,7 +572,7 @@
     </div>
   </div>
 
-  <!-- REDESIGNED SHOP SETUP SCREEN -->
+  <!-- SHOP SETUP SCREEN -->
   <div class="auth-screen" id="shopSetupScreen">
     <div class="auth-wrap">
       <div class="auth-hero">
@@ -520,18 +616,8 @@
             </div>
           </div>
           <div class="form-row form-group">
-            <div>
-              <label>আপনার নাম</label>
-              <div class="inp-icon-box">
-                <input type="text" id="newShopUserName" value="ইউজার ১" placeholder="রাকিব" />
-              </div>
-            </div>
-            <div>
-              <label>পিন (PIN)</label>
-              <div class="inp-icon-box">
-                <input type="text" id="newShopPin" value="1234" inputmode="numeric" />
-              </div>
-            </div>
+            <div><label>আপনার নাম</label><div class="inp-icon-box"><input type="text" id="newShopUserName" value="ইউজার ১" /></div></div>
+            <div><label>পিন (PIN)</label><div class="inp-icon-box"><input type="text" id="newShopPin" value="1234" inputmode="numeric" /></div></div>
           </div>
           <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); margin-bottom:14px; cursor:pointer;">
             <input type="checkbox" id="useStarterList" checked style="width:auto;" />
@@ -547,7 +633,7 @@
     </div>
   </div>
 
-  <!-- REDESIGNED 1-TAP USER LOGIN SCREEN -->
+  <!-- 1-TAP USER LOGIN SCREEN -->
   <div class="auth-screen" id="lockScreen">
     <div class="auth-wrap">
       <div class="auth-hero">
@@ -563,14 +649,7 @@
           আপনার নাম সিলেক্ট করে পিন দিন:
         </div>
         <div class="user-chip-grid" id="lockUserChips"></div>
-
-        <div class="form-group" id="lockIdWrap" style="display:none;">
-          <label>ইউজার আইডি</label>
-          <div class="inp-icon-box">
-            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <input type="text" id="lockId" placeholder="user1" />
-          </div>
-        </div>
+        <input type="hidden" id="lockId" />
 
         <div class="form-group">
           <label>পিন নম্বর (PIN)</label>
@@ -596,6 +675,7 @@
     নতুন যোগ করুন
   </button>
 
+  <!-- 4-TAB BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
       <div class="nav-pill"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
@@ -604,6 +684,10 @@
     <button class="nav-item" id="nav-cats" onclick="switchTab('cats')">
       <div class="nav-pill"><svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
       <span>ক্যাটাগরি</span>
+    </button>
+    <button class="nav-item" id="nav-orders" onclick="switchTab('orders')">
+      <div class="nav-pill"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <span>তালিকা</span>
     </button>
     <button class="nav-item" id="nav-profile" onclick="switchTab('profile')">
       <div class="nav-pill"><svg class="ico-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
@@ -614,14 +698,11 @@
   <!-- ADD / EDIT PRODUCT MODAL -->
   <div class="modal-bg" id="formModal">
     <div class="modal">
-      <h2>
-        <span id="formTitle">নতুন প্রোডাক্ট</span>
-        <button class="close-x" onclick="closeModal('formModal')">&times;</button>
-      </h2>
+      <h2><span id="formTitle">নতুন প্রোডাক্ট</span><button class="close-x" onclick="closeModal('formModal')">&times;</button></h2>
       <input type="hidden" id="editId" />
 
       <label class="btn btn-secondary" style="display:block; text-align:center; margin-bottom:10px; background:var(--primary-light); color:var(--primary);">
-        AI দিয়ে ছবি তুলে অটো নাম বসান
+        ছবি তুলে অটো নাম, পিস ও দাম বসান
         <input type="file" accept="image/*" capture="environment" onchange="handlePhotoScan(event, 'form')" style="display:none;" />
       </label>
 
@@ -647,17 +728,11 @@
           <div><label>ব্র্যান্ড *</label><input type="text" id="fBrand" placeholder="Samsung / Poco" /></div>
           <div><label>মডেল *</label><input type="text" id="fModel" placeholder="A12 / X3 Pro" /></div>
         </div>
-        <div class="form-group">
-          <label>কোয়ালিটি / গ্রেড</label>
-          <input type="text" id="fQuality" placeholder="Original / OLED / Incell" />
-        </div>
+        <div class="form-group"><label>কোয়ালিটি / গ্রেড</label><input type="text" id="fQuality" placeholder="Original / OLED / Incell" /></div>
       </div>
 
       <div id="singleFields" style="display:none;">
-        <div class="form-group">
-          <label>প্রোডাক্টের নাম *</label>
-          <input type="text" id="fSingleName" placeholder="যেমন: Type-C USB Cable / Mobile Cooler" />
-        </div>
+        <div class="form-group"><label>প্রোডাক্টের নাম *</label><input type="text" id="fSingleName" placeholder="যেমন: Type-C USB Cable / Mobile Cooler" /></div>
       </div>
 
       <div class="form-row form-group">
@@ -672,6 +747,31 @@
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" id="deleteBtn" onclick="deleteItem()" style="display:none; flex:1;">মুছুন</button>
         <button class="btn btn-primary" onclick="saveItem()" style="flex:2;">সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT ORDER MODAL -->
+  <div class="modal-bg center" id="orderModal">
+    <div class="modal">
+      <h2><span id="ordModalTitle">তালিকায় যোগ / এডিট</span><button class="close-x" onclick="closeModal('orderModal')">&times;</button></h2>
+      <input type="hidden" id="editOrdId" />
+      <div class="form-group"><label>কাস্টমারের নাম *</label><input type="text" id="oCustomer" placeholder="যেমন: ইমরান ভাই" /></div>
+      <div class="form-group"><label>পার্টস ও মডেল *</label><input type="text" id="oItem" placeholder="যেমন: Redmi Note 10 Display" /></div>
+      <div class="form-row form-group">
+        <div><label>পিস (পরিমাণ)</label><input type="number" id="oQty" value="1" /></div>
+        <div><label>মোট দাম (৳)</label><input type="number" id="oPrice" placeholder="1500" /></div>
+      </div>
+      <div class="form-group">
+        <label>অবস্থা</label>
+        <select id="oPaid">
+          <option value="due">বাকি</option>
+          <option value="paid">নগদ (পেইড)</option>
+        </select>
+      </div>
+      <div class="form-row" style="margin-top:12px;">
+        <button class="btn btn-danger" id="delOrdBtn" onclick="deleteOrder()" style="display:none; flex:1;">মুছুন</button>
+        <button class="btn btn-primary" onclick="saveManualOrder()" style="flex:2;">সেভ করুন</button>
       </div>
     </div>
   </div>
@@ -697,10 +797,10 @@
 
       <div class="ai-scan-box" id="ocrBox">
         <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">
-          ফোনের ব্যাক-সাইড, ব্যাটারি বা নতুন প্রোডাক্টের ছবি তুলে স্ক্যান করুন:
+          নাম+পিস লেখা কাগজ, ফোনের ব্যাক-সাইড বা ব্যাটারি স্ক্যান করুন:
         </div>
         <label class="btn btn-primary" style="margin:0; display:block;">
-          ছবি তুলে স্ক্যান করুন (AI / লেখা)
+          ছবি তুলে অটো সেট / স্ক্যান করুন
           <input type="file" accept="image/*" capture="environment" onchange="handlePhotoScan(event, 'search')" style="display:none;" />
         </label>
         <div id="ocrStatus" style="font-size:12px; color:var(--muted); margin-top:6px; display:none;"></div>
@@ -734,36 +834,22 @@
   <!-- Phone Model Picker Modal -->
   <div class="modal-bg" id="phonePickerModal">
     <div class="modal" style="min-height: 72vh;">
-      <h2>
-        <span id="phonePickerTitle">ফোন মডেল সিলেক্ট করুন</span>
-        <button class="close-x" onclick="closeModal('phonePickerModal')">&times;</button>
-      </h2>
+      <h2><span id="phonePickerTitle">ফোন মডেল সিলেক্ট করুন</span><button class="close-x" onclick="closeModal('phonePickerModal')">&times;</button></h2>
       <div id="phonePickerBanner" style="display:none; background:var(--primary-light); color:var(--primary); padding:8px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px;"></div>
-      <div class="form-group">
-        <input type="text" id="phoneSearchInput" placeholder="ফোনের মডেল লিখুন (যেমন: Poco X3 Pro, A12)..." oninput="renderPhonePickerList()" />
-      </div>
+      <div class="form-group"><input type="text" id="phoneSearchInput" placeholder="ফোনের মডেল লিখুন (যেমন: Poco X3 Pro, A12)..." oninput="renderPhonePickerList()" /></div>
       <div id="phonePickerList" style="max-height:52vh; overflow-y:auto;"></div>
-      <button class="btn btn-secondary" id="phoneShowAllBtn" onclick="showAllPhonesInPicker()" style="width:100%; margin-top:8px; display:none;">
-        সব ফোন মডেল দেখান
-      </button>
+      <button class="btn btn-secondary" id="phoneShowAllBtn" onclick="showAllPhonesInPicker()" style="width:100%; margin-top:8px; display:none;">সব ফোন মডেল দেখান</button>
     </div>
   </div>
 
   <!-- Display & Battery Selector Modal -->
   <div class="modal-bg" id="displayPickerModal">
     <div class="modal" style="min-height: 72vh;">
-      <h2>
-        <span id="dispPickerTitle">সব মডেলের ডিসপ্লে</span>
-        <button class="close-x" onclick="closeModal('displayPickerModal')">&times;</button>
-      </h2>
+      <h2><span id="dispPickerTitle">সব মডেলের ডিসপ্লে</span><button class="close-x" onclick="closeModal('displayPickerModal')">&times;</button></h2>
       <div id="dispPickerBarcodeBanner" style="display:none; background:var(--primary-light); color:var(--primary); padding:8px 12px; border-radius:10px; font-size:12px; font-weight:700; margin-bottom:10px;"></div>
-      <div class="form-group">
-        <input type="text" id="dispSearchInput" placeholder="মডেলের নাম লিখুন..." oninput="renderDisplayPickerList()" />
-      </div>
+      <div class="form-group"><input type="text" id="dispSearchInput" placeholder="মডেলের নাম লিখুন..." oninput="renderDisplayPickerList()" /></div>
       <div id="dispPickerList" style="max-height:52vh; overflow-y:auto;"></div>
-      <button class="btn btn-secondary" id="dispShowAllBtn" onclick="showAllInPicker()" style="width:100%; margin-top:8px; display:none;">
-        সব ডিসপ্লে ও ব্যাটারি দেখান
-      </button>
+      <button class="btn btn-secondary" id="dispShowAllBtn" onclick="showAllInPicker()" style="width:100%; margin-top:8px; display:none;">সব ডিসপ্লে ও ব্যাটারি দেখান</button>
     </div>
   </div>
 
@@ -869,8 +955,10 @@
     let currentShopId = localStorage.getItem('ms_shop_id') || '';
     let shopData = { name: 'দোকান', cats: DEFAULT_CATS, users: [{ id: 'user1', name: 'ইউজার ১', pin: '1234' }] };
     let itemsList = [];
+    let ordersList = [];
     let unsubShop = null;
     let unsubItems = null;
+    let unsubOrders = null;
 
     let activeTab = 'home';
     let homeCat = 'সব';
@@ -888,6 +976,7 @@
     let html5QrCode = null;
     let scanTarget = 'search';
     let deferredPrompt = null;
+    let recognition = null;
 
     let pickerBarcode = '';
     let pickerMode = 'display';
@@ -918,7 +1007,7 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 3400);
+      setTimeout(() => t.style.display = 'none', 3600);
     }
 
     function togglePinEye(inputId, btn) {
@@ -993,7 +1082,7 @@
 
     function openPhonePartsView(brandName, modelName) {
       activeTab = 'home';
-      ['home', 'cats', 'profile'].forEach(t => {
+      ['home', 'cats', 'orders', 'profile'].forEach(t => {
         document.getElementById('tab-' + t).style.display = (t === 'home') ? 'block' : 'none';
         document.getElementById('nav-' + t).classList.toggle('active', t === 'home');
       });
@@ -1089,6 +1178,7 @@
     function connectToShop(sid) {
       if (unsubShop) unsubShop();
       if (unsubItems) unsubItems();
+      if (unsubOrders) unsubOrders();
 
       const shopRef = db.collection('shops').doc(sid);
       unsubShop = shopRef.onSnapshot((doc) => {
@@ -1111,6 +1201,11 @@
         renderDashboard();
         renderCurrentLists();
       }, (err) => showToast('পার্টস লোড এরর: ' + err.message));
+
+      unsubOrders = shopRef.collection('orders').orderBy('createdAt', 'desc').onSnapshot((snap) => {
+        ordersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (activeTab === 'orders') renderOrdersTable();
+      }, () => {});
     }
 
     function renderLockUserChips() {
@@ -1173,12 +1268,13 @@
         selectedCatInTab = null;
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      ['home', 'cats', 'profile'].forEach(t => {
+      ['home', 'cats', 'orders', 'profile'].forEach(t => {
         document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
         document.getElementById('nav-' + t).classList.toggle('active', t === tab);
       });
       if (tab === 'home') renderHomeView();
       if (tab === 'cats') renderCatsTab();
+      if (tab === 'orders') renderOrdersTable();
       if (tab === 'profile') renderProfileTab();
       updateUI();
     }
@@ -1187,7 +1283,7 @@
       const user = getCurrentUser();
       document.getElementById('headerUserBadge').innerHTML = `${SVG.user} <span>${esc(user.name)}</span>`;
       document.getElementById('eyeBtn').innerHTML = showBuy ? SVG.eye : SVG.eyeOff;
-      document.getElementById('fabAdd').style.display = (activeTab !== 'profile') ? 'flex' : 'none';
+      document.getElementById('fabAdd').style.display = (activeTab === 'home' || activeTab === 'cats') ? 'flex' : 'none';
     }
 
     function renderDashboard() {
@@ -1540,8 +1636,8 @@
 
       document.getElementById('fBox').value = item ? (item.box || '') : '';
       document.getElementById('fBuy').value = item ? item.buy : '';
-      document.getElementById('fSell').value = item ? item.sell : '';
-      document.getElementById('fStock').value = item ? item.stock : 1;
+      document.getElementById('fSell').value = item ? item.sell : (prefill?.sell || '');
+      document.getElementById('fStock').value = item ? item.stock : (prefill?.stock || 1);
       document.getElementById('deleteBtn').style.display = item ? 'block' : 'none';
       document.getElementById('formModal').classList.add('open');
     }
@@ -1598,6 +1694,49 @@
 
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+    // ========= SMART TEXT / BENGALI TRANSLITERATION & AUTO-PRICE =========
+    function bnToEnDigits(str) {
+      const bn = '০১২৩৪৫৬৭৮৯';
+      return String(str || '').replace(/[০-৯]/g, d => bn.indexOf(d));
+    }
+
+    function normalizePhoneText(str) {
+      let s = bnToEnDigits(str).toLowerCase();
+      const map = [
+        ['স্যামসাং', 'samsung'], ['সামসাং', 'samsung'], ['রেডমি', 'redmi'], ['শাওমি', 'xiaomi'],
+        ['পোকো', 'poco'], ['ভিভো', 'vivo'], ['অপ্পো', 'oppo'], ['রিয়েলমি', 'realme'], ['রিয়েলমি', 'realme'],
+        ['আইফোন', 'iphone'], ['টেকনো', 'tecno'], ['ইনফিনিক্স', 'infinix'], ['ওয়ানপ্লাস', 'oneplus'],
+        ['ডিসপ্লে', 'display'], ['ডিস্প্লে', 'display'], ['ব্যাটারি', 'battery'], ['বেটারি', 'battery'],
+        ['মাদারবোর্ড', 'motherboard'], ['মাদার বোর্ড', 'motherboard'], ['ব্যাকশেল', 'back shell'],
+        ['চার্জিং পোর্ট', 'charging port'], ['কেবল', 'cable'], ['রিবন', 'ribbon'], ['কুলার', 'cooler'],
+        ['নোট', 'note'], ['প্রো', 'pro'], ['ম্যাক্স', 'max'], ['প্লাস', 'plus'], ['আল্ট্রা', 'ultra'],
+        ['এক্স', 'x'], ['ওয়াই', 'y'], ['এ', 'a'], ['সি', 'c'], ['এম', 'm'], ['এস', 's']
+      ];
+      map.forEach(([k, v]) => { s = s.replace(new RegExp(k, 'g'), ' ' + v + ' '); });
+      return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function findInventoryMatch(queryText, targetCat = '') {
+      const norm = normalizePhoneText(queryText);
+      const qTokens = norm.replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
+      if (qTokens.length === 0) return null;
+
+      let best = null, bestScore = 0;
+      itemsList.forEach(it => {
+        if (targetCat && (it.category || '').toLowerCase() !== targetCat.toLowerCase()) return;
+        const full = `${getItemTitle(it)} ${it.category || ''} ${it.quality || ''}`.toLowerCase();
+        const iTokens = full.replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
+        let score = 0;
+        qTokens.forEach(qt => {
+          if (iTokens.includes(qt)) score += (qt.length >= 3 ? 3 : 2);
+          else if (full.includes(qt) && qt.length >= 3) score += 1;
+        });
+        if (score > bestScore) { bestScore = score; best = it; }
+      });
+      return bestScore >= 3 ? best : null;
+    }
+
+    // ========= SCANNER + AUTO-SET CATEGORY & PRICE =========
     function startScan(target) {
       scanTarget = target;
       document.getElementById('ocrBox').style.display = (target === 'search') ? 'block' : 'none';
@@ -1641,24 +1780,16 @@
       });
     }
 
-    async function callGeminiVision(canvas, apiKey) {
-      const base64 = canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
-      const prompt = `You are an expert mobile phone & repair parts identifier for a mobile shop.
-Analyze this image (it could be the back/front of a smartphone like Poco X3 Pro, a Settings/About Phone screen, a phone battery/part label, or an accessory like USB cable/cooler/charger).
-Return ONLY raw JSON (no markdown) with these exact fields:
-{
-  "item_type": "phone" or "part" or "single",
-  "brand": "phone brand if phone/part (e.g. Poco, Xiaomi, Samsung, Vivo, Oppo, Realme, iPhone, Tecno, Infinix), else empty",
-  "model": "exact phone model if phone/part (e.g. X3 Pro, Redmi Note 10, A12), else empty",
-  "category": "one of: Display, Cable / Ribbon, Battery, Motherboard, Charging Port, Camera, Speaker / Mic, Back Shell, Accessories / Cable, Cooler / Tools, Service Charge, Others",
-  "name": "short clear product name if single accessory/item, else empty"
-}`;
-
+    async function callGeminiJSON(prompt, canvas = null, apiKey) {
+      const parts = [{ text: prompt }];
+      if (canvas) {
+        const base64 = canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+        parts.push({ inline_data: { mime_type: "image/jpeg", data: base64 } });
+      }
       const body = JSON.stringify({
-        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: base64 } }] }],
+        contents: [{ parts }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
       });
-
       for (const modelId of GEMINI_MODELS) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`, {
@@ -1669,8 +1800,7 @@ Return ONLY raw JSON (no markdown) with these exact fields:
           if (!res.ok) continue;
           const json = await res.json();
           const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-          const cleaned = txt.replace(/```json|```/g, '').trim();
-          return JSON.parse(cleaned);
+          return JSON.parse(txt.replace(/```json|```/g, '').trim());
         } catch (e) {}
       }
       throw new Error('AI সংযোগ ব্যর্থ হয়েছে');
@@ -1686,6 +1816,61 @@ Return ONLY raw JSON (no markdown) with these exact fields:
       return Array.from(map.values()).sort((a, b) => (a.brand + a.model).localeCompare(b.brand + b.model));
     }
 
+    async function autoSaveScannedPartToShop(parsed) {
+      const isSingle = parsed.item_type === 'single';
+      const cat = parsed.category || 'Display';
+      const qty = Number(parsed.qty) || 1;
+      let price = Number(parsed.sell_price) || 0;
+
+      // Auto-lookup existing item in shop to pull price or update stock
+      const query = isSingle ? (parsed.name || '') : `${parsed.brand || ''} ${parsed.model || ''}`;
+      const existing = findInventoryMatch(query, cat) || findInventoryMatch(query);
+
+      if (!price && existing) price = Number(existing.sell) || 0;
+
+      if (existing && !parsed.has_qty && !parsed.sell_price) {
+        showQuickScannedPopup(existing.id);
+        return;
+      }
+
+      if (existing) {
+        const newStock = (Number(existing.stock) || 0) + qty;
+        const updates = { stock: newStock, updatedBy: getCurrentUser().name, updatedAt: Date.now() };
+        if (parsed.sell_price > 0) updates.sell = parsed.sell_price;
+        await db.collection('shops').doc(currentShopId).collection('items').doc(existing.id).update(updates);
+        showToast(`অটো সেট হয়েছে: ${getItemTitle(existing)} (+${qty} পিস, মোট ${newStock} পিস, ৳${updates.sell || existing.sell})`);
+        switchTab('home');
+        return;
+      }
+
+      // Brand new item -> save directly into Category & Home!
+      const newId = String(Date.now());
+      const newData = {
+        type: isSingle ? 'single' : 'part',
+        barcode: '',
+        category: cat,
+        brand: isSingle ? '' : (parsed.brand || 'Mobile'),
+        model: isSingle ? '' : (parsed.model || ''),
+        quality: '',
+        name: isSingle ? (parsed.name || 'নতুন প্রোডাক্ট') : '',
+        box: '',
+        buy: 0,
+        sell: price,
+        stock: qty,
+        updatedBy: getCurrentUser().name,
+        updatedAt: Date.now()
+      };
+
+      await db.collection('shops').doc(currentShopId).collection('items').doc(newId).set(newData);
+      if (price > 0) {
+        showToast(`অটো সেভ হয়েছে: ${getItemTitle(newData)} (${qty} পিস, ৳${price})`);
+        if (!isSingle && newData.brand && newData.model) openPhonePartsView(newData.brand, newData.model);
+      } else {
+        showToast('হোম ও ক্যাটাগরিতে সেভ হয়েছে — শুধু দাম দিন!');
+        openForm(newId);
+      }
+    }
+
     async function handlePhotoScan(event, mode = 'search') {
       const file = event.target.files[0];
       event.target.value = '';
@@ -1698,7 +1883,7 @@ Return ONLY raw JSON (no markdown) with these exact fields:
         statusEl.style.display = 'block';
         statusEl.textContent = geminiKey ? 'AI ছবি বিশ্লেষণ করছে (অপেক্ষা করুন)...' : 'ছবি থেকে লেখা পড়া হচ্ছে...';
       } else {
-        showToast(geminiKey ? 'AI ছবি থেকে নাম খুঁজছে...' : 'ছবি পড়া হচ্ছে...');
+        showToast(geminiKey ? 'AI ছবি থেকে তথ্য বের করছে...' : 'ছবি পড়া হচ্ছে...');
       }
 
       try {
@@ -1706,50 +1891,52 @@ Return ONLY raw JSON (no markdown) with these exact fields:
 
         if (geminiKey) {
           try {
-            const ai = await callGeminiVision(canvas, geminiKey);
+            const prompt = `Analyze this image for a mobile phone repair & accessories shop.
+It may be:
+A) A written note/sticker/label with product name + quantity + optional price (e.g. "Redmi Note 10 Display 5 pcs 1500" or "Samsung A12 Display 2 pcs").
+B) Back/front/Settings screen of a smartphone (e.g. Poco X3 Pro).
+C) A phone battery/part or single accessory (USB cable, mobile cooler, charger).
+Return ONLY raw JSON:
+{
+  "item_type": "phone" | "part" | "single",
+  "brand": "e.g. Xiaomi, Poco, Samsung, Vivo, Oppo, Realme, iPhone, Tecno, or empty",
+  "model": "e.g. Redmi Note 10, X3 Pro, A12, or empty",
+  "category": "one of: Display, Cable / Ribbon, Battery, Motherboard, Charging Port, Camera, Speaker / Mic, Back Shell, Accessories / Cable, Cooler / Tools, Service Charge, Others",
+  "name": "name if single product, else empty",
+  "qty": number (default 1 if not written),
+  "has_qty": boolean (true if a piece count/quantity was explicitly written),
+  "sell_price": number (0 if no price written)
+}`;
+            const ai = await callGeminiJSON(prompt, canvas, geminiKey);
+
             if (mode === 'form') {
               if (ai.item_type === 'single' && ai.name) {
-                setItemType('single');
-                document.getElementById('fSingleName').value = ai.name;
-                if (ai.category) document.getElementById('fCategory').value = ai.category;
-                showToast(`AI নাম বসিয়েছে: ${ai.name}`);
+                setItemType('single'); document.getElementById('fSingleName').value = ai.name;
               } else if (ai.brand || ai.model) {
                 setItemType('part');
                 document.getElementById('fBrand').value = ai.brand || '';
                 document.getElementById('fModel').value = ai.model || '';
-                if (ai.category) document.getElementById('fCategory').value = ai.category;
-                showToast(`AI শনাক্ত করেছে: ${ai.brand} ${ai.model}`);
-              } else showToast('AI পরিষ্কার বুঝতে পারেনি — নিজে লিখুন');
+              }
+              if (ai.category) document.getElementById('fCategory').value = ai.category;
+              if (ai.qty > 0) document.getElementById('fStock').value = ai.qty;
+              if (ai.sell_price > 0) document.getElementById('fSell').value = ai.sell_price;
+              showToast('ছবি থেকে তথ্য বসে গেছে!');
               return;
             }
 
             await stopScanner();
-            if ((ai.item_type === 'phone' || ai.item_type === 'part') && ai.brand && ai.model) {
-              const allPhones = getUniquePhoneModels();
-              const aiModelLow = ai.model.toLowerCase();
-              const aiBrandLow = ai.brand.toLowerCase();
-              const matchedPhone = allPhones.find(p =>
-                p.model.toLowerCase().includes(aiModelLow) ||
-                aiModelLow.includes(p.model.toLowerCase()) ||
-                (p.brand.toLowerCase() === aiBrandLow && p.model.toLowerCase().split(/[\s/]+/).some(w => w.length >= 2 && aiModelLow.includes(w)))
-              );
-              const bUse = matchedPhone ? matchedPhone.brand : ai.brand;
-              const mUse = matchedPhone ? matchedPhone.model : ai.model;
-              showToast(`AI শনাক্ত করেছে: ${bUse} ${mUse}`);
-              openPhonePartsView(bUse, mUse);
-              return;
-            } else if (ai.item_type === 'single' && ai.name) {
-              const nameTokens = ai.name.toLowerCase().split(/\s+/).filter(w => w.length >= 3);
-              const existingSingle = itemsList.find(it =>
-                isSingleItem(it) && nameTokens.some(t => getItemTitle(it).toLowerCase().includes(t))
-              );
-              if (existingSingle) {
-                showToast(`পাওয়া গেছে: ${getItemTitle(existingSingle)}`);
-                showQuickScannedPopup(existingSingle.id);
+            // If it's a labeled part or single item with qty/price or specific part category -> auto-set in shop!
+            if (ai.item_type === 'part' || ai.item_type === 'single' || ai.has_qty || ai.sell_price > 0) {
+              if (ai.item_type === 'phone' && !ai.has_qty && !ai.sell_price) {
+                openPhonePartsView(ai.brand, ai.model);
+                showToast(`AI শনাক্ত করেছে: ${ai.brand} ${ai.model}`);
               } else {
-                showToast(`AI চিনেছে: ${ai.name} — দাম দিয়ে সেভ করুন`);
-                openForm(null, '', { type: 'single', name: ai.name, category: ai.category || 'Accessories / Cable' });
+                await autoSaveScannedPartToShop(ai);
               }
+              return;
+            } else if (ai.brand && ai.model) {
+              showToast(`AI শনাক্ত করেছে: ${ai.brand} ${ai.model}`);
+              openPhonePartsView(ai.brand, ai.model);
               return;
             }
           } catch (aiErr) {
@@ -1757,6 +1944,7 @@ Return ONLY raw JSON (no markdown) with these exact fields:
           }
         }
 
+        // Fallback OCR (Tesseract)
         if (typeof Tesseract === 'undefined') {
           if (mode === 'search') statusEl.textContent = 'ইন্টারনেট ছাড়া লেখা পড়া সম্ভব নয়।';
           return;
@@ -1777,28 +1965,35 @@ Return ONLY raw JSON (no markdown) with these exact fields:
         }
 
         await stopScanner();
+        const norm = normalizePhoneText(rawText);
+        const qtyMatch = norm.match(/(\d+)\s*(pcs|pc|pis|piece|pieces)/i);
+        const detectedQty = qtyMatch ? Number(qtyMatch[1]) : 0;
+
+        // Check if OCR text clearly specifies a part (Display/Battery) + Quantity -> auto-set!
+        if (detectedQty > 0 && (norm.includes('display') || norm.includes('battery'))) {
+          const catGuess = norm.includes('battery') ? 'Battery' : 'Display';
+          const matched = findInventoryMatch(norm, catGuess);
+          if (matched) {
+            await autoSaveScannedPartToShop({
+              item_type: isSingleItem(matched) ? 'single' : 'part',
+              brand: matched.brand, model: matched.model, category: matched.category,
+              name: matched.name, qty: detectedQty, has_qty: true, sell_price: matched.sell
+            });
+            return;
+          }
+        }
+
         const cleanNoSpace = rawText.toLowerCase().replace(/[^a-z0-9]/g, '');
         const tokens = rawText.toLowerCase().replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
         const allPhones = getUniquePhoneModels();
 
         const mappedMatch = PHONE_CODE_MAP.find(entry => entry.keys.some(k => cleanNoSpace.includes(k)));
         if (mappedMatch) {
-          const shopMatches = allPhones.filter(p =>
-            p.brand.toLowerCase() === mappedMatch.brand.toLowerCase() &&
-            p.model.toLowerCase().includes(mappedMatch.hint)
-          );
-          if (shopMatches.length === 1) {
-            showToast(`শনাক্ত হয়েছে: ${shopMatches[0].brand} ${shopMatches[0].model}`);
-            openPhonePartsView(shopMatches[0].brand, shopMatches[0].model);
-            return;
-          } else if (shopMatches.length > 1) {
-            openPhonePickerModal(shopMatches, `শনাক্ত: ${mappedMatch.brand} ${mappedMatch.model} — মডেল সিলেক্ট করুন`);
-            return;
-          } else {
-            showToast(`শনাক্ত হয়েছে: ${mappedMatch.brand} ${mappedMatch.model}`);
-            openPhonePartsView(mappedMatch.brand, mappedMatch.model);
-            return;
-          }
+          const shopMatches = allPhones.filter(p => p.brand.toLowerCase() === mappedMatch.brand.toLowerCase() && p.model.toLowerCase().includes(mappedMatch.hint));
+          if (shopMatches.length === 1) { openPhonePartsView(shopMatches[0].brand, shopMatches[0].model); return; }
+          if (shopMatches.length > 1) { openPhonePickerModal(shopMatches, `শনাক্ত: ${mappedMatch.brand} ${mappedMatch.model}`); return; }
+          openPhonePartsView(mappedMatch.brand, mappedMatch.model);
+          return;
         }
 
         const ignoreWords = new Set(['original', 'incell', 'oled', 'display', 'battery', 'mobile', 'phone', 'made', 'china', 'model', 'device', 'name', 'redmi', 'galaxy']);
@@ -1814,13 +2009,11 @@ Return ONLY raw JSON (no markdown) with these exact fields:
         }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 
         if (scoredPhones.length === 1 || (scoredPhones.length > 1 && scoredPhones[0].score > scoredPhones[1].score + 1)) {
-          const best = scoredPhones[0].phone;
-          showToast(`শনাক্ত হয়েছে: ${best.brand} ${best.model}`);
-          openPhonePartsView(best.brand, best.model);
+          openPhonePartsView(scoredPhones[0].phone.brand, scoredPhones[0].phone.model);
         } else if (scoredPhones.length > 1) {
           openPhonePickerModal(scoredPhones.map(s => s.phone), `পড়া লেখা: "${rawText.slice(0, 40).replace(/\n/g, ' ')}"`);
         } else {
-          if (!geminiKey) showToast('AI ছবি স্ক্যানের জন্য প্রোফাইলে Gemini Key দিন!');
+          if (!geminiKey) showToast('AI অটো সেট চালু করতে প্রোফাইলে Gemini Key দিন!');
           openPhonePickerModal(null, rawText ? `পড়া লেখা: "${rawText.slice(0, 40).replace(/\n/g, ' ')}"` : 'মডেল সিলেক্ট করুন');
         }
       } catch (e) {
@@ -1829,6 +2022,251 @@ Return ONLY raw JSON (no markdown) with these exact fields:
       }
     }
 
+    // ========= WHOLESALE / VOICE ORDERS LIST TAB =========
+    function startVoiceOrder() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('ব্রাউজারে সরাসরি মাইক নেই — নিচের বক্সে কিবোর্ডের মাইক দিয়ে বলুন!');
+        document.getElementById('voiceOrderInput').focus();
+        return;
+      }
+      const btn = document.getElementById('micBtn');
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+        recognition = null;
+        btn.classList.remove('listening');
+        btn.innerHTML = '🎙️ মুখে বলুন';
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = 'bn-BD';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      btn.classList.add('listening');
+      btn.textContent = '🔴 শুনছি... বলুন';
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        document.getElementById('voiceOrderInput').value = spoken;
+        btn.classList.remove('listening');
+        btn.textContent = '🎙️ মুখে বলুন';
+        recognition = null;
+        processVoiceOrder();
+      };
+      recognition.onerror = () => {
+        btn.classList.remove('listening');
+        btn.textContent = '🎙️ মুখে বলুন';
+        recognition = null;
+        showToast('মাইক শুনতে পায়নি — কিবোর্ডের মাইক দিয়েও লিখতে পারেন!');
+      };
+      recognition.onend = () => {
+        btn.classList.remove('listening');
+        btn.textContent = '🎙️ মুখে বলুন';
+        recognition = null;
+      };
+      recognition.start();
+    }
+
+    function offlineParseVoiceOrder(rawText) {
+      let text = bnToEnDigits(rawText).trim();
+      text = text.replace(/একটা|একটি/g, ' 1 ').replace(/দুইটা|দুইটি|দুটো/g, ' 2 ').replace(/তিনটা|তিনটি/g, ' 3 ').replace(/চারটা|চারটি/g, ' 4 ').replace(/পাঁচটা|পাঁচটি/g, ' 5 ');
+
+      // Extract Price (number before টাকা/taka/tk)
+      let price = 0;
+      const priceMatch = text.match(/(\d+)\s*(টাকা|তাকা|taka|tk|৳)/i);
+      if (priceMatch) {
+        price = Number(priceMatch[1]);
+        text = text.replace(priceMatch[0], ' ');
+      }
+
+      // Extract Quantity (number before পিস/টা/pcs)
+      let qty = 1;
+      const qtyMatch = text.match(/(\d+)\s*(পিস|টা|টি|pcs|pc|pis)/i);
+      if (qtyMatch) {
+        qty = Number(qtyMatch[1]) || 1;
+        text = text.replace(qtyMatch[0], ' ');
+      }
+
+      // Extract Customer Name (words before ভাই / সাহেব / মামা / দোকান or before first product keyword)
+      let customer = 'কাস্টমার';
+      const titleMatch = text.match(/^(.+?)\s*(ভাই|সাহেব|মামা|চাচা|দাদা)/);
+      const partKeywords = /(ডিসপ্লে|ব্যাটারি|বেটারি|মাদারবোর্ড|ব্যাকশেল|কেবল|চার্জিং|স্যামসাং|রেডমি|শাওমি|পোকো|ভিভো|অপ্পো|রিয়েলমি|আইফোন|display|battery|motherboard|cable|samsung|redmi|xiaomi|poco|vivo|oppo|realme|iphone)/i;
+
+      if (titleMatch) {
+        customer = (titleMatch[1] + ' ' + titleMatch[2]).trim();
+        text = text.slice(titleMatch[0].length).trim();
+      } else {
+        const kwIdx = text.search(partKeywords);
+        if (kwIdx > 1) {
+          customer = text.slice(0, kwIdx).trim();
+          text = text.slice(kwIdx).trim();
+        }
+      }
+
+      // Clean filler verbs
+      text = text.replace(/দিয়ে|দিয়ে|নিয়েছে|নিয়েছে|নিয়েছি|নিয়েছি|নিবে|লাগবে|দাম|হলো|হল|করে|একটা|এক/g, ' ').replace(/\s+/g, ' ').trim();
+      let itemName = normalizePhoneText(text) || 'পার্টস';
+      // Title-case english words
+      itemName = itemName.replace(/\b[a-z]/g, c => c.toUpperCase());
+
+      // Auto lookup from shop inventory for exact name & price!
+      const matchedItem = findInventoryMatch(itemName);
+      if (matchedItem) {
+        if (!price) price = (Number(matchedItem.sell) || 0) * qty;
+        itemName = `${getItemTitle(matchedItem)} (${matchedItem.category})`;
+      }
+
+      return { customer, item: itemName, qty, price, paid: false, matchedItemId: matchedItem ? matchedItem.id : '' };
+    }
+
+    async function processVoiceOrder() {
+      const raw = document.getElementById('voiceOrderInput').value.trim();
+      if (!raw) { showToast('আগে মুখে বলুন অথবা লিখুন!'); return; }
+
+      const btn = document.getElementById('addVoiceBtn');
+      btn.disabled = true; btn.textContent = 'বসানো হচ্ছে...';
+
+      const geminiKey = (localStorage.getItem('ms_gemini_key') || '').trim();
+      let parsed = null;
+
+      if (geminiKey) {
+        try {
+          const prompt = `Parse this Bengali/Banglish mobile shop customer voice order into JSON.
+Text: "${raw}"
+Extract:
+- "customer": customer name (e.g. "ইমরান ভাই", "করিম"). Keep Bengali name naturally.
+- "item": concise English/clear phone model + part name (e.g. "Redmi Note 10 Display", "Samsung A12 Battery").
+- "qty": integer quantity (default 1).
+- "price": total numeric price in BDT (0 if not mentioned).
+- "paid": boolean (true ONLY if explicitly says নগদ/paid/দিয়ে দিয়েছে, otherwise false for বাকি).
+Return ONLY raw JSON.`;
+          parsed = await callGeminiJSON(prompt, null, geminiKey);
+          const matchedItem = findInventoryMatch(parsed.item || '');
+          if (matchedItem) {
+            if (!parsed.price) parsed.price = (Number(matchedItem.sell) || 0) * (Number(parsed.qty) || 1);
+            parsed.matchedItemId = matchedItem.id;
+          }
+        } catch (e) { parsed = null; }
+      }
+
+      if (!parsed) parsed = offlineParseVoiceOrder(raw);
+
+      try {
+        const ordId = String(Date.now());
+        await db.collection('shops').doc(currentShopId).collection('orders').doc(ordId).set({
+          customer: parsed.customer || 'কাস্টমার',
+          item: parsed.item || raw,
+          qty: Number(parsed.qty) || 1,
+          price: Number(parsed.price) || 0,
+          paid: !!parsed.paid,
+          createdBy: getCurrentUser().name,
+          createdAt: Date.now()
+        });
+
+        if (document.getElementById('deductStockChk').checked && parsed.matchedItemId) {
+          await changeStock(parsed.matchedItemId, -(Number(parsed.qty) || 1));
+        }
+
+        document.getElementById('voiceOrderInput').value = '';
+        showToast(`তালিকায় যুক্ত হয়েছে: ${parsed.customer}`);
+      } catch (e) {
+        showToast('সেভ এরর: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '+ তালিকায় বসান';
+      }
+    }
+
+    function renderOrdersTable() {
+      const q = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
+      const filtered = ordersList.filter(o => !q || `${o.customer} ${o.item}`.toLowerCase().includes(q));
+
+      const totalAmt = filtered.reduce((s, o) => s + (Number(o.price) || 0), 0);
+      const totalDue = filtered.filter(o => !o.paid).reduce((s, o) => s + (Number(o.price) || 0), 0);
+      document.getElementById('ordTotalCount').textContent = filtered.length;
+      document.getElementById('ordTotalAmount').textContent = '৳' + totalAmt;
+      document.getElementById('ordTotalDue').textContent = '৳' + totalDue;
+
+      const tbody = document.getElementById('ordersTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:30px; color:var(--muted);">এখনো কোনো তালিকা নেই। ওপরে মুখে বলুন বা হাতে লিখুন।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => `
+        <tr onclick="openOrderModal('${esc(o.id)}')">
+          <td>
+            <b>${esc(o.customer)}</b><br>
+            <span class="status-dot ${o.paid ? 'paid' : 'due'}">${o.paid ? 'নগদ' : 'বাকি'}</span>
+          </td>
+          <td>${esc(o.item)}</td>
+          <td style="text-align:center; font-weight:700;">${o.qty}</td>
+          <td style="text-align:right; font-weight:700; color:${o.paid ? 'var(--green)' : 'var(--red)'};">৳${esc(o.price)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openOrderModal(id = null) {
+      const o = id ? ordersList.find(x => x.id === id) : null;
+      document.getElementById('ordModalTitle').textContent = o ? 'তালিকা এডিট করুন' : 'নতুন তালিকা যোগ';
+      document.getElementById('editOrdId').value = o ? o.id : '';
+      document.getElementById('oCustomer').value = o ? o.customer : '';
+      document.getElementById('oItem').value = o ? o.item : '';
+      document.getElementById('oQty').value = o ? o.qty : 1;
+      document.getElementById('oPrice').value = o ? o.price : '';
+      document.getElementById('oPaid').value = (o && o.paid) ? 'paid' : 'due';
+      document.getElementById('delOrdBtn').style.display = o ? 'block' : 'none';
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    async function saveManualOrder() {
+      const customer = document.getElementById('oCustomer').value.trim();
+      const item = document.getElementById('oItem').value.trim();
+      if (!customer || !item) { showToast('নাম ও পার্টস লিখুন!'); return; }
+      const id = document.getElementById('editOrdId').value || String(Date.now());
+      const qty = Number(document.getElementById('oQty').value) || 1;
+      let price = Number(document.getElementById('oPrice').value) || 0;
+      if (!price) {
+        const m = findInventoryMatch(item);
+        if (m) price = (Number(m.sell) || 0) * qty;
+      }
+      closeModal('orderModal');
+      await db.collection('shops').doc(currentShopId).collection('orders').doc(id).set({
+        customer, item, qty, price,
+        paid: document.getElementById('oPaid').value === 'paid',
+        createdBy: getCurrentUser().name,
+        createdAt: Date.now()
+      });
+      showToast('তালিকায় সেভ হয়েছে!');
+    }
+
+    async function deleteOrder() {
+      const id = document.getElementById('editOrdId').value;
+      if (!id || !confirm('মুছে ফেলতে চান?')) return;
+      closeModal('orderModal');
+      await db.collection('shops').doc(currentShopId).collection('orders').doc(id).delete();
+      showToast('মুছে ফেলা হয়েছে');
+    }
+
+    function copyFilteredBill() {
+      const q = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
+      const filtered = ordersList.filter(o => !q || `${o.customer} ${o.item}`.toLowerCase().includes(q));
+      if (filtered.length === 0) { showToast('কপি করার মতো কিছু নেই'); return; }
+      const total = filtered.reduce((s, o) => s + (Number(o.price) || 0), 0);
+      const due = filtered.filter(o => !o.paid).reduce((s, o) => s + (Number(o.price) || 0), 0);
+      let txt = `🏪 ${shopData.name} — হিসাব তালিকা:\n`;
+      filtered.forEach((o, i) => {
+        txt += `${i+1}. ${o.customer} - ${o.item} (${o.qty} পিস) = ৳${o.price} [${o.paid ? 'নগদ' : 'বাকি'}]\n`;
+      });
+      txt += `----------------\nমোট: ৳${total} | বাকি: ৳${due}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt);
+        showToast('হিসাব কপি হয়েছে — imo বা WhatsApp-এ পেস্ট করুন!');
+      }
+    }
+
+    // ========= PICKERS & QUICK POPUP =========
     function openPhonePickerModal(customList = null, bannerText = '') {
       phoneCustomList = customList;
       document.getElementById('phoneSearchInput').value = '';
