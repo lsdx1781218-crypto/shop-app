@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>Bm Telecom</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700&family=Playfair+Display:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" defer></script>
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-auth-compat.js"></script>
@@ -19,7 +19,7 @@
       --bg: #000000;
       --surface: rgba(12, 16, 26, 0.78);
       --card: rgba(18, 24, 38, 0.72);
-      --card-alt: rgba(28, 36, 56, 0.82);
+      --card-alt: rgba(28, 36, 56, 0.85);
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.12);
@@ -34,205 +34,262 @@
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.18);
       --input-bg: rgba(10, 14, 24, 0.84);
-      --nav-bg: rgba(8, 11, 18, 0.88);
+      --nav-bg: rgba(8, 11, 18, 0.9);
       --card-blur: 14px;
       --card-radius: 15px;
-      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      --btn-radius: 11px;
+      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
       --poster-dim: 0.48;
       --card-alpha: 0.68;
+      --font-head: 'Hind Siliguri', sans-serif;
     }
 
-    /* ========= 10 PREMIUM A-TO-Z DESIGN THEMES ========= */
+    /* ========= 10 TRULY DIFFERENT A-TO-Z APP ARCHITECTURES ========= */
 
-    /* Theme 1: Pure Black OLED Glass (Default - #000000 Full Black) */
+    /* APP 1 (t1): Pure Black OLED iOS Glass */
     [data-design="t1"] {
       --bg: #000000;
       --surface: rgba(8, 8, 10, var(--card-alpha));
       --card: rgba(16, 16, 20, var(--card-alpha));
-      --card-alt: rgba(26, 26, 34, 0.88);
-      --border: rgba(255, 255, 255, 0.13);
+      --card-alt: rgba(28, 28, 36, 0.9);
+      --border: rgba(255, 255, 255, 0.14);
       --primary: #3b82f6;
-      --accent-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(37, 99, 235, 0.78));
-      --input-bg: rgba(12, 12, 16, 0.85);
-      --nav-bg: rgba(5, 5, 8, 0.9);
+      --accent-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(37, 99, 235, 0.82));
+      --card-radius: 18px;
+      --btn-radius: 22px;
     }
+    [data-design="t1"] .topbar { border-radius: 0 0 18px 18px; margin: 0 6px; border: 1px solid var(--border); border-top: none; }
 
-    /* Theme 2: Modern Bento Studio (Asymmetric Bento Grid Homepage) */
+    /* APP 2 (t2): Bento Studio App (Asymmetric Split Hero + Floating Dock) */
     [data-design="t2"] {
-      --bg: #070b14;
-      --surface: rgba(15, 23, 42, var(--card-alpha));
-      --card: rgba(19, 29, 49, var(--card-alpha));
+      --bg: #060a12;
+      --surface: rgba(13, 20, 36, var(--card-alpha));
+      --card: rgba(17, 26, 46, var(--card-alpha));
       --primary: #10b981;
       --primary-deep: #059669;
       --primary-soft: rgba(16, 185, 129, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(6, 95, 70, 0.86), rgba(16, 185, 129, 0.82), rgba(14, 165, 233, 0.78));
-      --card-radius: 20px;
+      --accent-grad: linear-gradient(135deg, #065f46, #10b981, #0ea5e9);
+      --card-radius: 22px;
+      --btn-radius: 14px;
     }
-    [data-design="t2"] .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    [data-design="t2"] .stat-card { padding: 8px 6px; text-align: center; }
-    [data-design="t2"] .stat-top { justify-content: center; font-size: 10px; }
-    [data-design="t2"] .stat-top span:last-child { display: none; }
-    [data-design="t2"] .stat-val { font-size: 16px; margin-top: 4px; }
-    [data-design="t2"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    [data-design="t2"] .qa-card { padding: 10px; }
-    [data-design="t2"] .bottom-nav { left: 12px; right: 12px; bottom: 10px; border-radius: 22px; border: 1px solid var(--border); height: 60px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
-    [data-design="t2"] .fab { bottom: 82px; }
+    [data-design="t2"] .bento-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; padding: 6px 14px; align-items: stretch; }
+    [data-design="t2"] .bento-split .val-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+    [data-design="t2"] .bento-split .val-amount { font-size: 20px; margin: 4px 0; }
+    [data-design="t2"] .bento-split .stat-grid { padding: 0; grid-template-columns: 1fr 1fr; gap: 6px; }
+    [data-design="t2"] .bento-split .stat-card { padding: 7px 8px; display: flex; flex-direction: column; justify-content: center; }
+    [data-design="t2"] .bento-split .stat-top span:last-child { display: none; }
+    [data-design="t2"] .bento-split .stat-val { font-size: 15px; }
+    [data-design="t2"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    [data-design="t2"] .qa-card { text-align: center; padding: 10px 6px; }
+    [data-design="t2"] .qa-top { justify-content: center; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 4px; }
+    [data-design="t2"] .bottom-nav { left: 14px; right: 14px; bottom: 10px; border-radius: 24px; border: 1px solid var(--border); height: 58px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
+    [data-design="t2"] .fab { bottom: 80px; border-radius: 20px; }
 
-    /* Theme 3: Poster Hero Luxury (Top Showcase Poster + Floating Strip) */
+    /* APP 3 (t3): Poster Showcase E-Commerce App (Action Strip + Horizontal Stories) */
     [data-design="t3"] {
-      --bg: #08070d;
-      --surface: rgba(18, 15, 28, var(--card-alpha));
-      --card: rgba(24, 20, 38, var(--card-alpha));
-      --primary: #a855f7;
-      --primary-deep: #7e22ce;
-      --primary-soft: rgba(168, 85, 247, 0.2);
-      --accent-grad: linear-gradient(135deg, rgba(88, 28, 135, 0.85), rgba(168, 85, 247, 0.75), rgba(236, 72, 153, 0.75));
-      --card-radius: 18px;
+      --bg: #090612;
+      --surface: rgba(20, 14, 34, var(--card-alpha));
+      --card: rgba(26, 18, 44, var(--card-alpha));
+      --primary: #c084fc;
+      --primary-deep: #9333ea;
+      --primary-soft: rgba(192, 132, 252, 0.2);
+      --accent-grad: linear-gradient(135deg, #6b21a8, #c026d3, #ec4899);
+      --card-radius: 20px;
+      --btn-radius: 26px;
     }
-    [data-design="t3"] .dash-head { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 14px 10px; }
-    [data-design="t3"] .stat-grid { display: flex; overflow-x: auto; gap: 8px; padding: 4px 14px 8px; scrollbar-width: none; }
-    [data-design="t3"] .stat-grid::-webkit-scrollbar { display: none; }
-    [data-design="t3"] .stat-card { min-width: 112px; flex-shrink: 0; }
-    [data-design="t3"] .brand-grid { display: flex; overflow-x: auto; gap: 8px; scrollbar-width: none; }
-    [data-design="t3"] .brand-card { min-width: 155px; flex-shrink: 0; }
+    [data-design="t3"] .poster-hero-box {
+      margin: 8px 14px; border-radius: 20px; padding: 14px; border: 1px solid rgba(255,255,255,0.2);
+      background: linear-gradient(135deg, rgba(88,28,135,0.72), rgba(15,23,42,0.75));
+      backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(147,51,234,0.25);
+    }
+    [data-design="t3"] .quick-action-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    [data-design="t3"] .qas-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+      border-radius: 14px; padding: 8px 4px; font-size: 10px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    [data-design="t3"] .qa-grid { display: flex; overflow-x: auto; gap: 9px; padding: 4px 14px 10px; scrollbar-width: none; }
+    [data-design="t3"] .qa-grid::-webkit-scrollbar { display: none; }
+    [data-design="t3"] .qa-card { min-width: 128px; flex-shrink: 0; }
+    [data-design="t3"] .brand-grid { display: flex; overflow-x: auto; gap: 9px; scrollbar-width: none; }
+    [data-design="t3"] .brand-card { min-width: 160px; flex-shrink: 0; }
 
-    /* Theme 4: Classic POS / Tally Pro (Sharp Business Grid) */
+    /* APP 4 (t4): Tally / Hisab Khata Business Ledger App (Sharp Tabular UI) */
     [data-design="t4"] {
-      --bg: #0b111e;
-      --surface: rgba(16, 24, 40, var(--card-alpha));
-      --card: rgba(20, 30, 50, var(--card-alpha));
+      --bg: #0c121e;
+      --surface: rgba(16, 25, 42, var(--card-alpha));
+      --card: rgba(20, 31, 52, var(--card-alpha));
+      --border: rgba(56, 189, 248, 0.22);
       --primary: #0ea5e9;
       --primary-deep: #0284c7;
       --primary-soft: rgba(14, 165, 233, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(12, 74, 110, 0.9), rgba(2, 132, 199, 0.82));
-      --card-radius: 8px;
+      --accent-grad: linear-gradient(90deg, #0369a1, #0ea5e9);
+      --card-radius: 5px;
+      --btn-radius: 5px;
+      --font-head: 'JetBrains Mono', 'Hind Siliguri', monospace;
     }
-    [data-design="t4"] .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    [data-design="t4"] .stat-card { border-left: 3px solid var(--primary); padding: 8px 10px; }
-    [data-design="t4"] .qa-grid { grid-template-columns: 1fr; gap: 7px; }
-    [data-design="t4"] .qa-card { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
-    [data-design="t4"] .qa-top { margin-bottom: 0; gap: 10px; align-items: center; }
+    [data-design="t4"] .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    [data-design="t4"] .stat-card { padding: 7px 5px; border-left: 3px solid var(--primary); text-align: left; }
+    [data-design="t4"] .stat-top { font-size: 9px; }
+    [data-design="t4"] .stat-top span:last-child { display: none; }
+    [data-design="t4"] .stat-val { font-size: 15px; font-family: 'JetBrains Mono', monospace; }
+    [data-design="t4"] .qa-grid { grid-template-columns: 1fr; gap: 4px; }
+    [data-design="t4"] .qa-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-left: 3px solid var(--primary); }
+    [data-design="t4"] .qa-top { margin-bottom: 0; gap: 9px; align-items: center; }
     [data-design="t4"] .qa-top-price, [data-design="t4"] .qa-meta br { display: none; }
+    [data-design="t4"] .brand-grid { grid-template-columns: 1fr; gap: 5px; }
+    [data-design="t4"] .nav-pill { border-radius: 4px; }
 
-    /* Theme 5: Neon Cyber Tech (Glowing Borders + Futuristic Look) */
+    /* APP 5 (t5): Neon Cyber Tech App (Chamfered Corners + HUD Glow + Orbitron) */
     [data-design="t5"] {
       --bg: #03040a;
-      --surface: rgba(8, 12, 26, var(--card-alpha));
-      --card: rgba(10, 15, 34, var(--card-alpha));
-      --border: rgba(34, 211, 238, 0.34);
+      --surface: rgba(7, 11, 24, var(--card-alpha));
+      --card: rgba(9, 14, 32, var(--card-alpha));
+      --border: rgba(34, 211, 238, 0.42);
       --primary: #22d3ee;
       --primary-deep: #0891b2;
       --primary-soft: rgba(34, 211, 238, 0.16);
-      --accent-grad: linear-gradient(135deg, rgba(14, 116, 144, 0.85), rgba(192, 38, 211, 0.78));
-      --card-radius: 14px;
-      --card-shadow: 0 0 16px rgba(34, 211, 238, 0.14);
+      --accent-grad: linear-gradient(135deg, #0891b2, #c026d3);
+      --card-radius: 2px;
+      --btn-radius: 2px;
+      --font-head: 'Orbitron', 'Hind Siliguri', sans-serif;
     }
-    [data-design="t5"] .stat-card, [data-design="t5"] .qa-card, [data-design="t5"] .brand-card {
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.12), inset 0 0 12px rgba(192, 38, 211, 0.06);
+    [data-design="t5"] .stat-card, [data-design="t5"] .val-card, [data-design="t5"] .qa-card, [data-design="t5"] .brand-card, [data-design="t5"] .item-card {
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
     }
-    [data-design="t5"] .topbar { border-bottom: 1px solid rgba(34, 211, 238, 0.35); }
-    [data-design="t5"] .bottom-nav { border-top: 1px solid rgba(192, 38, 211, 0.4); }
+    [data-design="t5"] .stat-val, [data-design="t5"] .val-amount, [data-design="t5"] .dash-h-title, [data-design="t5"] .topbar-title {
+      font-family: var(--font-head); letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(34,211,238,0.4);
+    }
+    [data-design="t5"] .fab { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
 
-    /* Theme 6: Clean Minimalist Light Pro (Bright Glassy White) */
+    /* APP 6 (t6): Clean Minimalist Corporate App (Crisp Airy White) */
     [data-design="t6"] {
-      --bg: #eef2f9;
+      --bg: #f1f5f9;
       --surface: rgba(255, 255, 255, var(--card-alpha));
       --card: rgba(255, 255, 255, var(--card-alpha));
-      --card-alt: rgba(241, 245, 249, 0.9);
+      --card-alt: rgba(241, 245, 249, 0.94);
       --text: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.11);
-      --primary: #2563eb;
-      --primary-deep: #1d4ed8;
-      --primary-soft: rgba(37, 99, 235, 0.12);
-      --accent-grad: linear-gradient(135deg, rgba(30, 64, 175, 0.9), rgba(37, 99, 235, 0.85));
-      --input-bg: rgba(248, 250, 252, 0.92);
-      --nav-bg: rgba(255, 255, 255, 0.92);
-      --card-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
-      --poster-dim: 0.22;
-    }
-
-    /* Theme 7: Royal Gold & Charcoal (Premium Mobile Shop) */
-    [data-design="t7"] {
-      --bg: #0c0a09;
-      --surface: rgba(20, 17, 14, var(--card-alpha));
-      --card: rgba(28, 23, 18, var(--card-alpha));
-      --border: rgba(245, 158, 11, 0.28);
-      --primary: #f59e0b;
-      --primary-deep: #d97706;
-      --primary-soft: rgba(245, 158, 11, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(120, 53, 15, 0.9), rgba(217, 119, 6, 0.85), rgba(245, 158, 11, 0.78));
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --primary: #1e40af;
+      --primary-deep: #1e3a8a;
+      --primary-soft: rgba(30, 64, 175, 0.1);
+      --accent-grad: linear-gradient(135deg, #0f172a, #1e40af);
+      --input-bg: rgba(248, 250, 252, 0.95);
+      --nav-bg: rgba(255, 255, 255, 0.95);
+      --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --poster-dim: 0.18;
       --card-radius: 16px;
+      --btn-radius: 10px;
     }
-    [data-design="t7"] .dash-av { background: linear-gradient(135deg, #d97706, #fbbf24); color: #000; }
-    [data-design="t7"] .fab { background: linear-gradient(135deg, #d97706, #f59e0b); color: #000; }
+    [data-design="t6"] .topbar { box-shadow: 0 2px 12px rgba(15,23,42,0.05); }
+    [data-design="t6"] .stat-card { border: none; border-bottom: 2px solid var(--primary); }
 
-    /* Theme 8: Compact One-Screen Pro (Ultra-Dense Layout) */
+    /* APP 7 (t7): Royal Gold Luxury Boutique App (Serif + Gold Frames) */
+    [data-design="t7"] {
+      --bg: #0b0907;
+      --surface: rgba(22, 18, 13, var(--card-alpha));
+      --card: rgba(28, 22, 16, var(--card-alpha));
+      --border: rgba(245, 158, 11, 0.36);
+      --primary: #fbbf24;
+      --primary-deep: #d97706;
+      --primary-soft: rgba(251, 191, 36, 0.16);
+      --accent-grad: linear-gradient(135deg, #78350f, #d97706, #fbbf24);
+      --card-radius: 12px;
+      --btn-radius: 8px;
+      --font-head: 'Playfair Display', 'Hind Siliguri', serif;
+    }
+    [data-design="t7"] .dash-h-title, [data-design="t7"] .topbar-title { font-family: var(--font-head); color: #fde68a; }
+    [data-design="t7"] .dash-head { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+    [data-design="t7"] .dash-user { flex-direction: column; }
+    [data-design="t7"] .val-card { border: 1.5px solid #fbbf24; color: #fff; }
+    [data-design="t7"] .fab { color: #000; font-weight: 800; }
+
+    /* APP 8 (t8): Ultra-Compact One-Screen POS App (Max Data Density) */
     [data-design="t8"] {
       --bg: #050811;
       --surface: rgba(12, 18, 32, var(--card-alpha));
       --card: rgba(16, 24, 42, var(--card-alpha));
-      --primary: #6366f1;
+      --primary: #818cf8;
       --primary-deep: #4f46e5;
-      --primary-soft: rgba(99, 102, 241, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(49, 46, 129, 0.9), rgba(79, 70, 229, 0.84));
-      --card-radius: 12px;
+      --primary-soft: rgba(129, 140, 248, 0.18);
+      --accent-grad: linear-gradient(135deg, #312e81, #4f46e5);
+      --card-radius: 10px;
+      --btn-radius: 9px;
     }
+    [data-design="t8"] .dash-head { padding: 6px 14px 2px; }
     [data-design="t8"] .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    [data-design="t8"] .stat-card { padding: 7px 5px; text-align: center; }
+    [data-design="t8"] .stat-card { padding: 6px 4px; text-align: center; }
     [data-design="t8"] .stat-top { font-size: 9px; justify-content: center; }
     [data-design="t8"] .stat-top span:last-child { display: none; }
-    [data-design="t8"] .stat-val { font-size: 15px; margin-top: 3px; }
-    [data-design="t8"] .val-card { padding: 10px 12px; }
-    [data-design="t8"] .val-amount { font-size: 20px; margin: 2px 0 6px; }
-    [data-design="t8"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    [data-design="t8"] .qa-card { padding: 8px; }
-    [data-design="t8"] .qa-ico { width: 28px; height: 28px; }
+    [data-design="t8"] .stat-val { font-size: 14px; margin-top: 2px; }
+    [data-design="t8"] .val-card { padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
+    [data-design="t8"] .val-amount { font-size: 18px; margin: 0; }
+    [data-design="t8"] .val-footer { border-top: none; padding-top: 0; gap: 10px; display: flex; }
+    [data-design="t8"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    [data-design="t8"] .qa-card { padding: 7px; }
+    [data-design="t8"] .qa-ico { width: 26px; height: 26px; }
     [data-design="t8"] .qa-bottom-price { display: none; }
 
-    /* Theme 9: Soft 3D Neumorphic Dark */
+    /* APP 9 (t9): Soft 3D Claymorphic / Neumorphic App (Squishy Tactile 3D) */
     [data-design="t9"] {
-      --bg: #141824;
-      --surface: rgba(24, 29, 43, var(--card-alpha));
-      --card: rgba(26, 32, 48, var(--card-alpha));
-      --border: rgba(255, 255, 255, 0.06);
+      --bg: #161b29;
+      --surface: rgba(25, 31, 46, var(--card-alpha));
+      --card: rgba(28, 35, 52, var(--card-alpha));
+      --border: rgba(255, 255, 255, 0.05);
       --primary: #38bdf8;
       --primary-deep: #0284c7;
       --primary-soft: rgba(56, 189, 248, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(14, 165, 233, 0.8), rgba(99, 102, 241, 0.8));
-      --card-radius: 22px;
-      --card-shadow: 6px 6px 14px rgba(0, 0, 0, 0.45), -4px -4px 10px rgba(255, 255, 255, 0.04);
+      --accent-grad: linear-gradient(145deg, #0ea5e9, #6366f1);
+      --card-radius: 26px;
+      --btn-radius: 20px;
+      --card-shadow: 7px 7px 16px rgba(0, 0, 0, 0.52), -5px -5px 12px rgba(255, 255, 255, 0.045), inset 0 1px 1px rgba(255,255,255,0.08);
+    }
+    [data-design="t9"] .t-btn, [data-design="t9"] .step-btn, [data-design="t9"] .btn {
+      box-shadow: 3px 3px 8px rgba(0,0,0,0.4), -2px -2px 6px rgba(255,255,255,0.04);
     }
 
-    /* Theme 10: Dynamic Sunset Glass (Rose + Indigo Floating Dock) */
+    /* APP 10 (t10): Sunset Dynamic Pill App (Floating Top & Bottom Bars + Gradient Cards) */
     [data-design="t10"] {
-      --bg: #11091c;
-      --surface: rgba(28, 16, 46, var(--card-alpha));
-      --card: rgba(34, 20, 56, var(--card-alpha));
-      --border: rgba(244, 114, 182, 0.24);
-      --primary: #f43f5e;
+      --bg: #12081f;
+      --surface: rgba(30, 15, 48, var(--card-alpha));
+      --card: rgba(38, 19, 60, var(--card-alpha));
+      --border: rgba(244, 114, 182, 0.28);
+      --primary: #fb7185;
       --primary-deep: #e11d48;
-      --primary-soft: rgba(244, 63, 94, 0.18);
-      --accent-grad: linear-gradient(135deg, rgba(190, 18, 60, 0.86), rgba(147, 51, 234, 0.82), rgba(79, 70, 229, 0.82));
-      --card-radius: 20px;
+      --primary-soft: rgba(251, 113, 133, 0.2);
+      --accent-grad: linear-gradient(135deg, #e11d48, #9333ea, #4f46e5);
+      --card-radius: 22px;
+      --btn-radius: 30px;
     }
-    [data-design="t10"] .bottom-nav { left: 16px; right: 16px; bottom: 12px; border-radius: 30px; border: 1px solid var(--border); height: 58px; }
-    [data-design="t10"] .fab { bottom: 82px; border-radius: 28px; }
+    [data-design="t10"] .topbar { margin: 8px 12px 0; border-radius: 30px; border: 1px solid var(--border); top: 8px; }
+    [data-design="t10"] .bottom-nav { left: 16px; right: 16px; bottom: 12px; border-radius: 32px; border: 1px solid var(--border); height: 58px; }
+    [data-design="t10"] .fab { bottom: 82px; border-radius: 30px; }
 
-    /* ========= LIGHT MODE OVERRIDE (When user taps Topbar Moon/Sun) ========= */
+    /* Light Mode Override (when user clicks topbar Sun/Moon) */
     [data-theme="light"]:not([data-design="t6"]) {
       --bg: #f1f5f9;
       --surface: rgba(255, 255, 255, var(--card-alpha));
       --card: rgba(255, 255, 255, var(--card-alpha));
-      --card-alt: rgba(248, 250, 252, 0.92);
+      --card-alt: rgba(248, 250, 252, 0.94);
       --text: #0f172a;
       --muted: #475569;
       --border: rgba(15, 23, 42, 0.12);
-      --input-bg: rgba(248, 250, 252, 0.92);
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --input-bg: rgba(248, 250, 252, 0.95);
+      --nav-bg: rgba(255, 255, 255, 0.94);
       --card-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
-      --poster-dim: 0.25;
+      --poster-dim: 0.22;
     }
+
+    /* ========= ROLE / PERMISSION LOCK ========= */
+    .read-only-mode .admin-only { display: none !important; }
+    .role-badge {
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .role-badge.viewer { background: var(--orange-soft); color: var(--orange); }
 
     * { box-sizing: border-box; font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
@@ -241,24 +298,11 @@
       transition: background 0.25s, color 0.25s;
     }
 
-    /* ========= BACKGROUND POSTER & LOGO LAYER (For Transparent Glass Look) ========= */
-    #appBgLayer {
-      position: fixed; inset: 0; z-index: -3;
-      background-color: var(--bg);
-      background-size: cover; background-position: center; background-repeat: no-repeat;
-      transition: background-image 0.3s ease;
-    }
-    #appBgOverlay {
-      position: fixed; inset: 0; z-index: -2;
-      background: rgba(0, 0, 0, var(--poster-dim));
-      pointer-events: none;
-    }
+    /* Background Poster & Watermark Logo */
+    #appBgLayer { position: fixed; inset: 0; z-index: -3; background-color: var(--bg); background-size: cover; background-position: center; background-repeat: no-repeat; transition: background-image 0.3s ease; }
+    #appBgOverlay { position: fixed; inset: 0; z-index: -2; background: rgba(0, 0, 0, var(--poster-dim)); pointer-events: none; }
     [data-theme="light"] #appBgOverlay { background: rgba(255, 255, 255, var(--poster-dim)); }
-    #appBgLogo {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      display: flex; align-items: center; justify-content: center;
-      opacity: 0.13; overflow: hidden;
-    }
+    #appBgLogo { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0.13; overflow: hidden; }
     #appBgLogo img { max-width: 68%; max-height: 45%; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4)); }
 
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -266,18 +310,18 @@
     /* Topbar */
     .topbar {
       background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 10px 13px; display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
       position: sticky; top: 0; z-index: 25;
       backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
     }
-    .topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .topbar-logo-mini {
       width: 30px; height: 30px; border-radius: 9px; overflow: hidden;
       background: var(--accent-grad); color: #fff; font-weight: 800; font-size: 13px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
     }
     .topbar-logo-mini img { width: 100%; height: 100%; object-fit: cover; }
-    .topbar-title { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .offline-pill {
       font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
       background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(249,115,22,0.35);
@@ -287,56 +331,49 @@
     .topbar-actions { display: flex; align-items: center; gap: 5px; }
     .t-btn {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
-      height: 32px; padding: 0 9px; border-radius: 10px; font-size: 11px; font-weight: 700;
+      height: 31px; padding: 0 9px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
       backdrop-filter: blur(8px);
     }
-    .t-btn.icon-only { width: 32px; padding: 0; }
+    .t-btn.icon-only { width: 31px; padding: 0; }
 
-    /* ========= COMPACT SMALLER DASHBOARD BOXES (#10 & #12) ========= */
+    /* Compact Dashboard Header & Boxes */
     .dash-head { padding: 10px 14px 4px; display: flex; align-items: center; justify-content: space-between; }
     .dash-user { display: flex; align-items: center; gap: 10px; }
     .dash-av {
-      width: 40px; height: 40px; border-radius: 12px; background: var(--accent-grad);
-      color: #fff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); overflow: hidden; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 11px; background: var(--accent-grad);
+      color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); overflow: hidden; flex-shrink: 0;
     }
     .dash-av img { width: 100%; height: 100%; object-fit: cover; }
-    .dash-h-title { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .dash-h-title { font-size: 17px; font-weight: 700; line-height: 1.1; }
     .dash-h-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
     .dash-theme-chip {
       background: var(--card); border: 1px solid var(--border); color: var(--primary);
-      padding: 5px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; gap: 4px;
-      backdrop-filter: blur(var(--card-blur));
+      padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 4px; backdrop-filter: blur(var(--card-blur));
     }
 
-    /* Compact Stat Grid (Smaller Height & Padding) */
-    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px 14px; }
     .stat-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 8px 11px; box-shadow: var(--card-shadow);
+      padding: 8px 10px; box-shadow: var(--card-shadow);
       backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
     }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 18px; font-weight: 700; margin-top: 4px; line-height: 1.05; }
+    .stat-val { font-size: 17px; font-weight: 700; margin-top: 3px; line-height: 1.05; }
     .stat-val.green { color: var(--green); }
     .stat-val.orange { color: var(--orange); }
 
-    /* Compact Transparent Valuation Banner */
     .val-card {
       margin: 7px 14px; border-radius: var(--card-radius); padding: 11px 14px; color: #fff;
       position: relative; overflow: hidden; background: var(--accent-grad);
-      border: 1px solid rgba(255,255,255,0.18);
-      box-shadow: var(--card-shadow);
+      border: 1px solid rgba(255,255,255,0.18); box-shadow: var(--card-shadow);
       backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
     }
-    .val-card::after {
-      content: ""; position: absolute; width: 105px; height: 105px; border-radius: 50%;
-      background: rgba(255,255,255,0.09); top: -40px; right: -25px; pointer-events: none;
-    }
+    .val-card::after { content: ""; position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.09); top: -38px; right: -25px; pointer-events: none; }
     .val-top { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.92; text-transform: uppercase; }
-    .val-amount { font-size: 22px; font-weight: 700; margin: 3px 0 8px; line-height: 1.1; }
+    .val-amount { font-size: 21px; font-weight: 700; margin: 3px 0 8px; line-height: 1.1; }
     .val-footer { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.2); padding-top: 7px; }
     .val-sub-lbl { font-size: 10px; opacity: 0.85; }
     .val-sub-num { font-size: 13px; font-weight: 700; margin-top: 1px; }
@@ -345,54 +382,49 @@
     .search-panel { margin: 8px 14px; display: flex; gap: 7px; }
     .search-box {
       flex: 1; display: flex; align-items: center; gap: 7px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 11px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--btn-radius); padding: 0 11px;
       backdrop-filter: blur(var(--card-blur));
     }
     .search-box:focus-within { border-color: var(--primary); }
     .search-box input { border: none; background: transparent; color: var(--text); padding: 9px 0; font-size: 13px; outline: none; width: 100%; }
     .scan-btn {
-      background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
-      padding: 0 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: var(--btn-radius);
+      padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer;
       display: flex; align-items: center; gap: 5px; white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
     }
 
     .sec-head { padding: 8px 14px 5px; display: flex; justify-content: space-between; align-items: center; }
     .sec-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
     .link-btn { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
 
-    /* Home Search Paikari Customer Account Highlight Card */
     .paikari-search-card {
       background: var(--card); border: 1px solid var(--primary); border-radius: var(--card-radius);
-      padding: 12px 13px; margin: 0 14px 10px; backdrop-filter: blur(var(--card-blur));
+      padding: 11px 13px; margin: 0 14px 10px; backdrop-filter: blur(var(--card-blur));
       box-shadow: var(--card-shadow); cursor: pointer;
     }
-    .psc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .psc-name { font-size: 15px; font-weight: 700; color: var(--text); }
-    .psc-due { font-size: 14px; font-weight: 800; color: var(--orange); background: var(--orange-soft); padding: 3px 9px; border-radius: 8px; }
+    .psc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+    .psc-name { font-size: 14px; font-weight: 700; color: var(--text); }
+    .psc-due { font-size: 12px; font-weight: 800; color: var(--orange); background: var(--orange-soft); padding: 3px 9px; border-radius: 8px; }
     .psc-due.clear { color: var(--green); background: var(--green-soft); }
-    .psc-rows { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 7px; margin-top: 6px; }
+    .psc-rows { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 5px; }
     .psc-row { display: flex; justify-content: space-between; align-items: center; }
 
-    /* Quick Access Cards (Transparent Glass) */
-    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 4px 14px 10px; }
+    /* Quick Access & Category Cards */
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 10px; }
     .qa-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 11px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px;
       cursor: pointer; transition: 0.15s; position: relative; box-shadow: var(--card-shadow);
       backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
     }
     .qa-card:active { border-color: var(--primary); transform: scale(0.98); }
-    .qa-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
-    .qa-ico { width: 34px; height: 34px; border-radius: 10px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .qa-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 7px; }
+    .qa-ico { width: 32px; height: 32px; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
     .qa-top-price { font-size: 11px; color: var(--muted); font-weight: 600; }
     .qa-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .qa-meta { font-size: 11px; color: var(--muted); line-height: 1.35; }
-    .qa-bottom-price { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 6px; }
+    .qa-bottom-price { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 5px; }
 
-    /* Category Edit & Re-order Controls (#14) */
-    .cat-edit-bar {
-      position: absolute; top: 6px; right: 6px; display: none; gap: 4px; z-index: 5;
-    }
+    .cat-edit-bar { position: absolute; top: 6px; right: 6px; display: none; gap: 4px; z-index: 5; }
     .qa-grid.edit-mode .cat-edit-bar { display: flex; }
     .cat-mini-btn {
       width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border);
@@ -401,43 +433,51 @@
     }
     .cat-mini-btn.del { background: var(--red-soft); color: var(--red); border-color: var(--red); }
 
-    /* Brand Grid & Lists */
-    .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 4px 14px 10px; }
+    /* Brand Grid & Edit Actions */
+    .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 10px; }
     .brand-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 10px 11px; display: flex; align-items: center; gap: 9px; cursor: pointer;
-      backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
+      padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer;
+      backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); position: relative;
     }
     .brand-card:active { border-color: var(--primary); }
-    .brand-badge { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; flex-shrink: 0; }
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .brand-badge { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex-shrink: 0; }
+    .mini-edit-ico {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--muted); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; font-size: 12px;
+    }
+    .mini-edit-ico:active { color: var(--primary); border-color: var(--primary); }
+
     .list { padding: 4px 14px; display: flex; flex-direction: column; gap: 8px; }
     .nav-crumb {
-      display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 8px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; margin: 8px 14px;
       background: var(--card); border-radius: var(--card-radius); border: 1px solid var(--border);
       backdrop-filter: blur(var(--card-blur));
     }
     .back-pill {
       background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(59,130,246,0.22);
-      padding: 5px 11px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; gap: 4px;
     }
 
     .folder-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px;
       backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
     }
     .folder-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
-    .folder-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+    .folder-ico { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
     .serial-badge { position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
     .folder-title { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .folder-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pill-ok { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
-    .pill-add { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 4px 9px; border-radius: 8px; white-space: nowrap; }
+    .pill-ok { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+    .pill-add { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
 
     .item-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 9px;
       backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
     }
     .item-info { flex: 1; cursor: pointer; min-width: 0; }
@@ -450,7 +490,7 @@
     .buy-price { font-size: 11px; color: var(--muted); margin-left: 5px; }
 
     .stepper { display: flex; align-items: center; background: var(--input-bg); border-radius: 20px; padding: 2px; border: 1px solid var(--border); }
-    .step-btn { width: 27px; height: 27px; border-radius: 50%; border: none; background: var(--card-alt); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .step-btn { width: 26px; height: 26px; border-radius: 50%; border: none; background: var(--card-alt); color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .step-val { min-width: 24px; text-align: center; font-size: 13px; font-weight: 700; }
     .step-val.low { color: var(--red); }
 
@@ -460,21 +500,19 @@
       border: 1px solid var(--border); box-shadow: var(--card-shadow);
       backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
     }
-    .panel-card textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 11px; background: var(--input-bg); color: var(--text); font-size: 13px; min-height: 58px; resize: none; outline: none; }
-    .panel-card textarea:focus { border-color: var(--primary); }
-    .mic-btn { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; padding: 10px 12px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .panel-card textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--btn-radius); background: var(--input-bg); color: var(--text); font-size: 13px; min-height: 56px; resize: none; outline: none; }
+    .mic-btn { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; padding: 10px 12px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
     .mic-btn.listening { background: linear-gradient(135deg, #dc2626, #ef4444); animation: pulseMic 1s infinite; }
     @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
     .cust-due-card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
       cursor: pointer; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
     }
-    .cust-due-card:active { border-color: var(--primary); }
     .cust-av {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--primary-soft); color: var(--primary);
-      font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
+      font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
 
     table.order-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -494,50 +532,49 @@
     .theme-tile.active { border-color: var(--primary); background: var(--primary-soft); }
     .theme-swatch { width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
 
-    /* Login Screen */
+    /* Login & Quick Join Screen */
     .auth-screen {
       display: none; position: fixed; inset: 0; z-index: 95;
       background: radial-gradient(circle at top right, rgba(79,70,229,0.28), transparent 45%),
                   radial-gradient(circle at bottom left, rgba(37,99,235,0.22), transparent 45%),
                   var(--bg);
-      align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
+      align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
     }
     .auth-screen.open { display: flex; }
-    .auth-wrap { width: 100%; max-width: 400px; margin: auto; }
+    .auth-wrap { width: 100%; max-width: 410px; margin: auto; }
     .auth-banner {
       background: var(--accent-grad);
-      border-radius: 24px 24px 0 0; padding: 18px 20px 34px; text-align: center; color: #fff;
+      border-radius: 24px 24px 0 0; padding: 16px 18px 32px; text-align: center; color: #fff;
       position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
     }
     .auth-logo {
-      width: 58px; height: 58px; border-radius: 16px; margin: 0 auto 10px;
+      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 8px;
       background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .auth-logo img { width: 100%; height: 100%; object-fit: cover; }
     .auth-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px 18px; margin-top: -20px; position: relative; z-index: 2;
+      padding: 18px 16px; margin-top: -20px; position: relative; z-index: 2;
       box-shadow: 0 16px 40px rgba(0,0,0,0.4); backdrop-filter: blur(16px);
     }
     .google-btn {
       width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
-      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      padding: 10px 14px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
     }
-    .tab-switch { display: flex; gap: 5px; margin-bottom: 12px; background: var(--input-bg); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
-    .tab-switch button { flex: 1; padding: 7px 6px; border: none; border-radius: 8px; background: transparent; font-weight: 700; font-size: 12px; cursor: pointer; color: var(--muted); }
+    .tab-switch { display: flex; gap: 4px; margin-bottom: 12px; background: var(--input-bg); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
+    .tab-switch button { flex: 1; padding: 7px 4px; border: none; border-radius: 8px; background: transparent; font-weight: 700; font-size: 11px; cursor: pointer; color: var(--muted); }
     .tab-switch button.active { background: var(--primary); color: #fff; }
-    .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 11px; padding: 0 11px; }
+    .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--btn-radius); padding: 0 10px; }
     .inp-box:focus-within { border-color: var(--primary); }
-    .inp-box input { border: none; background: transparent; color: var(--text); padding: 10px 0; outline: none; font-size: 13px; width: 100%; }
+    .inp-box input { border: none; background: transparent; color: var(--text); padding: 9px 0; outline: none; font-size: 13px; width: 100%; }
 
     /* FAB & Bottom Nav */
     .fab {
       position: fixed; bottom: 72px; right: 14px; z-index: 30;
       background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 11px 16px; border-radius: 15px; font-size: 13px; font-weight: 700;
+      padding: 11px 16px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); cursor: pointer; display: flex; align-items: center; gap: 5px;
     }
     .bottom-nav {
@@ -551,7 +588,7 @@
     .nav-item.active .nav-pill { background: var(--primary-soft); }
 
     /* Modals */
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.72); backdrop-filter: blur(4px); z-index: 60; align-items: flex-end; justify-content: center; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.74); backdrop-filter: blur(4px); z-index: 60; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
     .modal-bg.center { align-items: center; padding: 14px; }
     .modal-bg.top-z { z-index: 105; }
@@ -562,18 +599,18 @@
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     }
     .modal-bg.center .modal { border-radius: 20px; }
-    .modal h2 { margin: 0 0 12px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
-    .close-x { width: 29px; height: 29px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); font-size: 17px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+    .modal h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .close-x { width: 28px; height: 28px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); font-size: 17px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
 
-    .confirm-ico { width: 48px; height: 48px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+    .confirm-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--red-soft); color: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
     .form-group { margin-bottom: 9px; }
     .form-row { display: flex; gap: 8px; }
     .form-row > * { flex: 1; }
     label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
-    input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: var(--input-bg); color: var(--text); }
+    input, select { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--btn-radius); font-size: 13px; background: var(--input-bg); color: var(--text); }
     input[type="range"] { padding: 0; accent-color: var(--primary); }
     input[type="color"] { height: 38px; padding: 3px; cursor: pointer; }
-    .btn { padding: 10px 13px; border-radius: 11px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn { padding: 10px 13px; border-radius: var(--btn-radius); border: none; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
     .btn-primary { background: var(--accent-grad); color: #fff; width: 100%; }
     .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
@@ -581,7 +618,7 @@
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
     .bulk-row { background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 9px; margin-bottom: 8px; }
-    .member-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .member-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
     .member-row:last-child { border-bottom: none; }
     .empty { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; }
     .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; border: 1px solid var(--primary); padding: 9px 16px; border-radius: 24px; font-size: 12px; font-weight: 600; z-index: 120; display: none; max-width: 90%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
@@ -598,6 +635,7 @@
     <div class="topbar-left">
       <div class="topbar-logo-mini" id="topbarLogoMini" onclick="switchTab('home')" title="Bm Telecom">B</div>
       <div class="topbar-title" id="headerShopName">Bm Telecom</div>
+      <span class="role-badge" id="roleBadge">Admin</span>
       <span class="offline-pill" id="offlinePill">● অফলাইন</span>
     </div>
     <div class="topbar-actions">
@@ -613,61 +651,16 @@
   <!-- TAB 1: HOME -->
   <div id="tab-home">
     <div id="homeDashView">
-      <div class="dash-head">
-        <div class="dash-user">
-          <div class="dash-av" id="dashAvatar">B</div>
-          <div>
-            <div class="dash-h-title" id="dashHeroTitle">Bm Telecom</div>
-            <div class="dash-h-sub" id="dashSubText">Admin · স্টক ও পাইকারি হিসাব</div>
-          </div>
-        </div>
-        <button class="dash-theme-chip" onclick="openThemeStudio()">
-          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span id="activeDesignBadge">থিম ১</span>
-        </button>
-      </div>
+      <!-- Dynamic Hero + Stats + Valuation Area (Changes A-to-Z across all 10 App Designs!) -->
+      <div id="homeHeroArea"></div>
 
-      <!-- Compact 4 Stat Boxes (#12) -->
-      <div class="stat-grid">
-        <div class="stat-card">
-          <div class="stat-top"><span data-i18n="totalItems">Total Items</span><span style="color:var(--primary);"><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span></div>
-          <div class="stat-val" id="dTotalItems">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><span data-i18n="categories">Categories</span><span style="color:#60a5fa;"><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span></div>
-          <div class="stat-val" id="dCatsCount">10</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><span data-i18n="todayIn">Today Stock In</span><span style="color:var(--green);"><svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span></div>
-          <div class="stat-val green" id="dTodayIn">0</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-top"><span data-i18n="todayOut">Today Stock Out</span><span style="color:var(--orange);"><svg class="ico" style="width:13px;height:15px;" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></span></div>
-          <div class="stat-val orange" id="dTodayOut">0</div>
-        </div>
-      </div>
-
-      <!-- Compact Transparent Valuation Box (#11 & #12) -->
-      <div class="val-card">
-        <div class="val-top">
-          <svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
-          <span data-i18n="totalValuation">TOTAL INVENTORY VALUATION</span>
-        </div>
-        <div class="val-amount" id="dValuation">৳0.00</div>
-        <div class="val-footer">
-          <div><div class="val-sub-lbl" data-i18n="parts">Parts</div><div class="val-sub-num" id="dValParts">0</div></div>
-          <div><div class="val-sub-lbl" data-i18n="totalQty">Total Qty</div><div class="val-sub-num" id="dValQty">0</div></div>
-          <div><div class="val-sub-lbl" data-i18n="categories">Categories</div><div class="val-sub-num" id="dValCats">10</div></div>
-        </div>
-      </div>
-
-      <!-- Home Search (Items + Paikari Due/Payment Search #7) + Voice Command (#5) + Scan -->
+      <!-- Home Search + Voice Command + Scan -->
       <div class="search-panel">
         <div class="search-box">
           <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="কাস্টমার নাম, মডেল বা পার্টস খুঁজুন..." oninput="renderHomeSearch()" />
+          <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="কাস্টমারের নাম, মডেল বা পার্টস খুঁজুন..." oninput="renderHomeSearch()" />
         </div>
-        <button class="t-btn icon-only" id="homeVoiceBtn" onclick="startHomeVoiceCommand()" title="ভয়েস Add/Remove" style="height:38px; width:38px; border-radius:12px; background:var(--green-soft); color:var(--green); border-color:rgba(34,197,94,0.35);">
+        <button class="t-btn icon-only admin-only" id="homeVoiceBtn" onclick="startHomeVoiceCommand()" title="ভয়েস Add/Remove" style="height:38px; width:38px; border-radius:var(--btn-radius); background:var(--green-soft); color:var(--green); border-color:rgba(34,197,94,0.35);">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
         </button>
         <button class="scan-btn" onclick="openPhotoScanModal()">
@@ -698,22 +691,26 @@
       </div>
     </div>
 
+    <!-- Home Drill Down View (Brands -> Models -> Parts) -->
     <div id="homeDrillView" style="display:none;">
       <div class="nav-crumb">
-        <button class="back-pill" id="homeBackBtn" onclick="goHomeBack()"></button>
-        <strong id="homeCrumbTitle" style="font-size:14px;"></strong>
+        <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+          <button class="back-pill" id="homeBackBtn" onclick="goHomeBack()"></button>
+          <strong id="homeCrumbTitle" style="font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></strong>
+        </div>
+        <div id="drillEditAction" class="admin-only"></div>
       </div>
       <div class="sec-head"><h3 id="homeDrillTitle"></h3></div>
       <div id="homeDrillBody"></div>
     </div>
   </div>
 
-  <!-- TAB 2: CATEGORIES (With One-by-One Add #3 & Re-order #14) -->
+  <!-- TAB 2: CATEGORIES -->
   <div id="tab-cats" style="display:none;">
     <div id="catGridView">
       <div class="sec-head" style="padding: 12px 14px 6px;">
         <h3 data-i18n="allCats">All Categories</h3>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:6px;" class="admin-only">
           <button class="back-pill" id="catEditToggleBtn" onclick="toggleCatEdit()" data-i18n="reorderEdit">সাজান / এডিট</button>
           <button class="back-pill" onclick="openAddCatModal()" data-i18n="addNewCat">+ নতুন</button>
         </div>
@@ -729,9 +726,8 @@
     </div>
   </div>
 
-  <!-- TAB 3: PAIKARI (WHOLESALE CREDIT / VOICE / CUSTOMER LEDGER #4, #5, #6) -->
+  <!-- TAB 3: PAIKARI (WHOLESALE CREDIT / VOICE / CUSTOMER LEDGER) -->
   <div id="tab-orders" style="display:none;">
-    <!-- Main Paikari View -->
     <div id="paikariMainView">
       <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr); padding-top: 10px;">
         <div class="stat-card" style="padding:8px; text-align:center;">
@@ -748,12 +744,12 @@
         </div>
       </div>
 
-      <div class="panel-card">
+      <div class="panel-card admin-only">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
           <span style="font-size:12px; font-weight:700; color:var(--primary);" data-i18n="voiceHintTitle">ভয়েস (অ্যাড/রিমুভ) বা লিখে পাইকারি হিসাব</span>
           <button class="back-pill" onclick="openOrderModal()" data-i18n="manualAdd">+ হাতে লিখুন</button>
         </div>
-        <textarea id="voiceOrderInput" data-i18n-ph="voicePh" placeholder="যেমন: অনিক ভাই পোকো এক্স৩ প্রো ডিসপ্লে ১৫০০ টাকা বাকি / অথবা: অনিক ভাই ১০০০ টাকা পরিশোধ / রিমুভ"></textarea>
+        <textarea id="voiceOrderInput" data-i18n-ph="voicePh" placeholder="যেমন: অনিক ভাই পোকো এক্স৩ প্রো ডিসপ্লে ১৫০০ টাকা বাকি / অথবা: অনিক ভাই ৫০০ টাকা পরিশোধ"></textarea>
         <label style="display:flex; align-items:center; gap:7px; font-size:11px; color:var(--text); margin:7px 0; cursor:pointer;">
           <input type="checkbox" id="deductStockChk" style="width:auto;" />
           <span data-i18n="deductStock">পাইকারি যোগ করলে দোকানের স্টক থেকেও কমাবে</span>
@@ -767,12 +763,11 @@
         </div>
       </div>
 
-      <div style="padding: 0 14px 7px; display:flex; gap:7px;">
+      <div style="padding: 8px 14px 7px; display:flex; gap:7px;">
         <input type="text" id="orderSearchInput" data-i18n-ph="ordSearchPh" placeholder="কাস্টমারের নাম বা মডেল খুঁজুন..." oninput="renderOrdersTable()" style="flex:1;" />
         <button class="btn btn-secondary" onclick="copyFilteredBill()" style="white-space:nowrap; font-size:12px;" data-i18n="copyBill">বিল কপি</button>
       </div>
 
-      <!-- Mode Switch: Customer Accounts vs All Entries -->
       <div style="padding: 0 14px 8px;">
         <div class="tab-switch" style="margin-bottom:0;">
           <button id="paikariModeCustBtn" class="active" onclick="setPaikariViewMode('customers')" data-i18n="modeCustomers">কাস্টমার বাকি খাতা</button>
@@ -799,7 +794,7 @@
       </div>
     </div>
 
-    <!-- Single Customer Full Due & Payment Ledger View (#6) -->
+    <!-- Single Customer Full Due & Payment Ledger View -->
     <div id="paikariCustDetailView" style="display:none;">
       <div class="nav-crumb">
         <button class="back-pill" onclick="closeCustomerLedger()" data-i18n="backPaikari">← পাইকারি</button>
@@ -816,7 +811,7 @@
             <div>মোট জমা: <b id="custLedgerTotalPaid">৳0</b></div>
           </div>
         </div>
-        <div class="form-row" style="margin-top:10px;">
+        <div class="form-row admin-only" style="margin-top:10px;">
           <button class="btn" style="background:rgba(255,255,255,0.22); color:#fff; font-size:12px;" onclick="openQuickPaymentModal()">+ টাকা জমা (পরিশোধ)</button>
           <button class="btn" style="background:rgba(0,0,0,0.3); color:#fff; font-size:12px;" onclick="openOrderModalForCustomer()">+ নতুন বাকি</button>
         </div>
@@ -829,7 +824,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: PROFILE & CUSTOMIZATION -->
+  <!-- TAB 4: PROFILE & ADMIN USER PERMISSION MANAGEMENT -->
   <div id="tab-profile" style="display:none;">
     <div class="val-card" style="margin-top:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -837,6 +832,7 @@
           <div style="font-size:11px; opacity:0.85;" data-i18n="loggedAs">লগইন করা অ্যাকাউন্ট</div>
           <div id="profShopName" style="font-size:19px; font-weight:700;">Bm Telecom</div>
           <div id="profEmail" style="font-size:11px; opacity:0.9;"></div>
+          <div id="profRoleText" style="font-size:11px; font-weight:700; margin-top:2px;"></div>
         </div>
         <button class="btn btn-danger" onclick="signOutAccount()" style="padding:7px 12px; font-size:12px; background:rgba(239,68,68,0.25); color:#fff; border-color:rgba(255,255,255,0.25);" data-i18n="logout">লগআউট</button>
       </div>
@@ -848,21 +844,23 @@
 
     <div class="panel-card">
       <h3 style="margin:0 0 6px; font-size:14px;">🎨 থিম, লোগো ও ব্যাকগ্রাউন্ড পোস্টার স্টুডিও</h3>
-      <p style="font-size:11px; color:var(--muted); margin:0 0 9px;">১০টি প্রিমিয়াম ডিজাইন থিম, ফুল ব্ল্যাক, নিজের লোগো, পোস্টার এবং স্বচ্ছতা সেট করুন:</p>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 9px;">১০টি সম্পূর্ণ আলাদা A-to-Z অ্যাপ ডিজাইন, ফুল ব্ল্যাক, লোগো ও পোস্টার সেট করুন:</p>
       <button class="btn btn-primary" onclick="openThemeStudio()">থিম ও ডিজাইন স্টুডিও খুলুন</button>
     </div>
 
-    <div class="panel-card">
-      <h3 style="margin:0 0 8px; font-size:14px;" data-i18n="addUserTitle">দোকানের ইউজার অ্যাড করুন (জিমেইল দিয়ে)</h3>
+    <!-- Admin Only: User Management (Rename & Toggle Edit Permission!) -->
+    <div class="panel-card owner-only" id="adminUsersCard">
+      <h3 style="margin:0 0 6px; font-size:14px;" data-i18n="addUserTitle">দোকানের ইউজার ও পারমিশন কন্ট্রোল</h3>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 8px;">ইউজারের নাম চেঞ্জ করতে ✎ চাপুন, আর এডমিন পাওয়ার দিতে "পারমিশন" বাটনে চাপুন:</p>
       <div class="form-row form-group">
         <input type="text" id="inviteNameInp" placeholder="নাম (যেমন: অনিক)" style="flex:1;" />
-        <input type="email" id="inviteEmailInp" placeholder="gmail@gmail.com" style="flex:1.6;" />
+        <input type="email" id="inviteEmailInp" placeholder="gmail@gmail.com" style="flex:1.5;" />
       </div>
       <button class="btn btn-primary" onclick="addMemberByEmail()" data-i18n="addUserBtn">+ ইউজার অ্যাড করুন</button>
       <div id="membersList" style="margin-top:10px;"></div>
     </div>
 
-    <div class="panel-card">
+    <div class="panel-card admin-only">
       <h3 style="margin:0 0 8px; font-size:14px;" data-i18n="aiSetupTitle">AI স্মার্ট স্ক্যান ও ভয়েস রিডার (ফ্রি)</h3>
       <p style="font-size:11px; color:var(--muted); margin:0 0 9px;" data-i18n="aiSetupDesc">ছবি স্ক্যান ও বাংলা ভয়েস কথা ১০০% নিখুঁত করতে আপনার ফ্রি Gemini Key সেভ করুন:</p>
       <div class="form-row">
@@ -880,7 +878,7 @@
       </div>
     </div>
 
-    <div class="panel-card">
+    <div class="panel-card admin-only">
       <h3 style="margin:0 0 9px; font-size:14px;" data-i18n="backupTitle">ডাটা ব্যাকআপ ও রিস্টোর</h3>
       <button class="btn btn-primary" onclick="exportBackup()" style="margin-bottom:8px;" data-i18n="downloadBackup">ব্যাকআপ ডাউনলোড (.json)</button>
       <label class="btn btn-secondary" style="display:block; text-align:center;">
@@ -895,7 +893,7 @@
     </div>
   </div>
 
-  <!-- LOGIN SCREEN (PRO INVENTORY REMOVED #2, Bm Telecom #1) -->
+  <!-- LOGIN & USER JOIN SCREEN -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-wrap">
       <div class="auth-banner">
@@ -910,69 +908,112 @@
       </div>
 
       <div class="auth-card">
-        <button type="button" class="google-btn" id="googleBtn" onclick="doGoogleSignIn()">
-          <svg style="width:18px;height:18px;flex-shrink:0;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
-          <span data-i18n="googleBtn">Continue with Google (ফোনের জিমেইল)</span>
-        </button>
-        <div style="text-align:center; font-size:11px; color:var(--muted); margin:9px 0;" data-i18n="orDivider">— অথবা —</div>
+        <!-- Main Auth Options -->
+        <div id="authMainFlow">
+          <button type="button" class="google-btn" id="googleBtn" onclick="doGoogleSignIn()">
+            <svg style="width:18px;height:18px;flex-shrink:0;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
+            <span data-i18n="googleBtn">Continue with Google (দোকান কোড দিয়ে ঢুকুন)</span>
+          </button>
+          <div style="text-align:center; font-size:11px; color:var(--muted); margin:8px 0;" data-i18n="orDivider">— অথবা —</div>
 
-        <div class="tab-switch">
-          <button id="authTabSignIn" class="active" onclick="switchAuthMode('signin')" data-i18n="signInTab">লগইন (Sign In)</button>
-          <button id="authTabSignUp" onclick="switchAuthMode('signup')" data-i18n="signUpTab">নতুন অ্যাকাউন্ট (Sign Up)</button>
+          <div class="tab-switch">
+            <button id="authTabJoin" class="active" onclick="switchAuthMode('join')" data-i18n="joinTab">দোকানে ঢুকুন (User)</button>
+            <button id="authTabSignIn" onclick="switchAuthMode('signin')" data-i18n="signInTab">এডমিন লগইন</button>
+            <button id="authTabSignUp" onclick="switchAuthMode('signup')" data-i18n="signUpTab">নতুন দোকান</button>
+          </div>
+
+          <!-- TAB A: USER JOIN BY SHOP CODE + ANY GMAIL (View Only unless Admin permits) -->
+          <div id="authJoinBox">
+            <div class="form-group">
+              <label>দোকান কোড (এডমিনের কাছ থেকে নেওয়া কোড)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="text" id="joinShopCodeInp" placeholder="যেমন: bmtelecom_102" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>আপনার যেকোনো জিমেইল (Gmail)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="joinGmailInp" placeholder="yourname@gmail.com" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="joinUserBtn" onclick="doManualUserJoin()">দোকানে প্রবেশ করুন</button>
+            <p style="font-size:11px; color:var(--muted); margin:8px 0 0; text-align:center;">ইউজার শুধু সব পার্টস ও দাম দেখতে পারবে; এডমিন পারমিশন দিলে এডিট করতে পারবে।</p>
+          </div>
+
+          <!-- TAB B: ADMIN SIGN IN -->
+          <div id="authSignInBox" style="display:none;">
+            <div class="form-group">
+              <label data-i18n="gmailLbl">জিমেইল (Gmail)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="siEmail" placeholder="example@gmail.com" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="passLbl">পাসওয়ার্ড</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="siPass" placeholder="••••••" />
+              </div>
+            </div>
+            <button class="btn btn-primary" id="siBtn" onclick="doGmailSignIn()" style="margin-top:6px;" data-i18n="signInBtn">প্রবেশ করুন</button>
+          </div>
+
+          <!-- TAB C: CREATE NEW SHOP (ADMIN) -->
+          <div id="authSignUpBox" style="display:none;">
+            <div class="form-group">
+              <label data-i18n="shopNameLbl">দোকানের নাম (যেমন: Bm Telecom)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <input type="text" id="suShopName" value="Bm Telecom" placeholder="Bm Telecom" oninput="document.getElementById('authHeroShopTitle').textContent = this.value || 'Bm Telecom'" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="gmailLbl">জিমেইল (Gmail)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <input type="email" id="suEmail" placeholder="example@gmail.com" />
+              </div>
+            </div>
+            <div class="form-group" id="suPassGroup">
+              <label data-i18n="passMinLbl">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+              <div class="inp-box">
+                <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="suPass" placeholder="••••••" />
+              </div>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text); margin-bottom:10px; cursor:pointer;">
+              <input type="checkbox" id="suStarter" checked style="width:auto;" />
+              <span data-i18n="starterChk">রেডিমেড ডিসপ্লে ও পার্টস লিস্টসহ শুরু করুন</span>
+            </label>
+            <button class="btn btn-primary" id="suBtn" onclick="doGmailSignUp()" data-i18n="signUpBtn">অ্যাকাউন্ট ও দোকান খুলুন</button>
+          </div>
         </div>
 
-        <div id="authSignInBox">
-          <div class="form-group">
-            <label data-i18n="gmailLbl">জিমেইল (Gmail)</label>
-            <div class="inp-box">
-              <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <input type="email" id="siEmail" placeholder="example@gmail.com" />
-            </div>
+        <!-- GOOGLE CODE PROMPT VIEW (When user taps Continue with Google!) -->
+        <div id="googleCodePromptBox" style="display:none;">
+          <div style="text-align:center; margin-bottom:10px;">
+            <div style="font-size:13px; font-weight:700; color:var(--primary);" id="googleSignedEmailLbl"></div>
+            <div style="font-size:12px; color:var(--muted);">দোকানে ঢুকতে এডমিনের দেওয়া দোকান কোড লিখুন:</div>
           </div>
           <div class="form-group">
-            <label data-i18n="passLbl">পাসওয়ার্ড</label>
+            <label>দোকান কোড (Shop Code)</label>
             <div class="inp-box">
               <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <input type="password" id="siPass" placeholder="••••••" />
+              <input type="text" id="googleJoinShopCode" placeholder="যেমন: bmtelecom_102" />
             </div>
           </div>
-          <button class="btn btn-primary" id="siBtn" onclick="doGmailSignIn()" style="margin-top:6px;" data-i18n="signInBtn">প্রবেশ করুন</button>
-        </div>
-
-        <div id="authSignUpBox" style="display:none;">
-          <div class="form-group">
-            <label data-i18n="shopNameLbl">দোকানের নাম (যেমন: Bm Telecom)</label>
-            <div class="inp-box">
-              <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              <input type="text" id="suShopName" value="Bm Telecom" placeholder="Bm Telecom" oninput="document.getElementById('authHeroShopTitle').textContent = this.value || 'Bm Telecom'" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label data-i18n="gmailLbl">জিমেইল (Gmail)</label>
-            <div class="inp-box">
-              <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              <input type="email" id="suEmail" placeholder="example@gmail.com" />
-            </div>
-          </div>
-          <div class="form-group" id="suPassGroup">
-            <label data-i18n="passMinLbl">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
-            <div class="inp-box">
-              <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <input type="password" id="suPass" placeholder="••••••" />
-            </div>
-          </div>
-          <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text); margin-bottom:10px; cursor:pointer;">
-            <input type="checkbox" id="suStarter" checked style="width:auto;" />
-            <span data-i18n="starterChk">রেডিমেড ডিসপ্লে ও পার্টস লিস্টসহ শুরু করুন</span>
-          </label>
-          <button class="btn btn-primary" id="suBtn" onclick="doGmailSignUp()" data-i18n="signUpBtn">অ্যাকাউন্ট ও দোকান খুলুন</button>
+          <button class="btn btn-primary" id="googleJoinBtn" onclick="doGoogleCodeJoin()" style="margin-bottom:8px;">এই কোডের দোকানে ঢুকুন</button>
+          <button class="btn btn-secondary" onclick="showCreateShopAfterGoogle()" style="width:100%; font-size:12px;">অথবা নতুন দোকান তৈরি করুন (Admin)</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FAB & BOTTOM NAV (List replaced by পাইকারি #4) -->
-  <button class="fab" id="fabAdd" onclick="openForm()">
+  <!-- FAB & BOTTOM NAV -->
+  <button class="fab admin-only" id="fabAdd" onclick="openForm()">
     <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     <span data-i18n="addBtn">যোগ করুন</span>
   </button>
@@ -996,12 +1037,11 @@
     </button>
   </nav>
 
-  <!-- 10 PREMIUM THEMES + LOGO + POSTER + CUSTOMIZATION STUDIO MODAL (#8, #9, #11, #13) -->
+  <!-- 10 PREMIUM THEMES + LOGO + POSTER + CUSTOMIZATION STUDIO MODAL -->
   <div class="modal-bg" id="themeStudioModal">
     <div class="modal" style="min-height: 78vh;">
       <h2><span>🎨 থিম, লোগো ও পোস্টার স্টুডিও</span><button class="close-x" onclick="closeModal('themeStudioModal')">&times;</button></h2>
-
-      <label style="margin-bottom:6px; color:var(--text);">১০টি প্রিমিয়াম A-to-Z ডিজাইন থিম (প্রতিটিতে পুরো লেআউট পাল্টাবে):</label>
+      <label style="margin-bottom:6px; color:var(--text);">১০টি সম্পূর্ণ ভিন্ন A-to-Z অ্যাপ ডিজাইন (প্রতিটি একেকটা আলাদা অ্যাপের মতো):</label>
       <div class="theme-grid" id="themeDesignGrid"></div>
 
       <div class="bulk-row">
@@ -1033,17 +1073,46 @@
           <input type="range" id="rngPosterDim" min="5" max="88" value="48" oninput="updateCustomVisuals()" />
         </div>
         <div class="form-row">
-          <div>
-            <label>বাটন / অ্যাকসেন্ট কালার</label>
-            <input type="color" id="clrCustomPrimary" value="#3b82f6" onchange="updateCustomColors()" />
-          </div>
-          <div>
-            <label>ব্যাকগ্রাউন্ড কালার</label>
-            <input type="color" id="clrCustomBg" value="#000000" onchange="updateCustomColors()" />
-          </div>
+          <div><label>বাটন / অ্যাকসেন্ট কালার</label><input type="color" id="clrCustomPrimary" value="#3b82f6" onchange="updateCustomColors()" /></div>
+          <div><label>ব্যাকগ্রাউন্ড কালার</label><input type="color" id="clrCustomBg" value="#000000" onchange="updateCustomColors()" /></div>
         </div>
         <button class="btn btn-secondary" onclick="resetCustomColors()" style="width:100%; margin-top:8px; font-size:12px;">ডিফল্ট থিম কালারে ফিরুন</button>
       </div>
+    </div>
+  </div>
+
+  <!-- BRAND / MODEL EDIT & DELETE MODAL (Fix typos or Delete entire Brand/Model!) -->
+  <div class="modal-bg center top-z" id="groupEditModal">
+    <div class="modal" style="max-width:380px;">
+      <h2><span id="groupEditTitle">এডিট করুন</span><button class="close-x" onclick="closeModal('groupEditModal')">&times;</button></h2>
+      <input type="hidden" id="geMode" />
+      <input type="hidden" id="geOldBrand" />
+      <input type="hidden" id="geOldModel" />
+      <div class="form-group">
+        <label>ব্র্যান্ডের নাম</label>
+        <input type="text" id="geNewBrand" placeholder="Xiaomi / Redmi" />
+      </div>
+      <div class="form-group" id="geModelWrap">
+        <label>মডেলের নাম</label>
+        <input type="text" id="geNewModel" placeholder="Redmi Note 10" />
+      </div>
+      <div class="form-row" style="margin-top:12px;">
+        <button class="btn btn-danger" onclick="deleteGroupAll()" style="flex:1;">সব মুছুন</button>
+        <button class="btn btn-primary" onclick="saveGroupEdit()" style="flex:1.6;">নাম সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RENAME USER MODAL (Admin renames any member) -->
+  <div class="modal-bg center top-z" id="memberRenameModal">
+    <div class="modal" style="max-width:350px;">
+      <h2><span>ইউজারের নাম পরিবর্তন</span><button class="close-x" onclick="closeModal('memberRenameModal')">&times;</button></h2>
+      <input type="hidden" id="renameMemIdx" />
+      <div class="form-group">
+        <label>নতুন নাম লিখুন</label>
+        <input type="text" id="renameMemInp" placeholder="নতুন নাম" />
+      </div>
+      <button class="btn btn-primary" onclick="saveMemberRename()">সেভ করুন</button>
     </div>
   </div>
 
@@ -1052,19 +1121,15 @@
     <div class="modal">
       <h2><span id="formTitle">Product</span><button class="close-x" onclick="closeModal('formModal')">&times;</button></h2>
       <input type="hidden" id="editId" />
-
       <label class="btn btn-secondary" style="display:block; text-align:center; margin-bottom:10px; background:var(--primary-soft); color:var(--primary);">
         <span data-i18n="photoAutoFill">ছবি তুলে অটো নাম, পিস ও দাম বসান</span>
         <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'form')" style="display:none;" />
       </label>
-
       <div class="tab-switch">
         <button id="typePartBtn" class="active" onclick="setItemType('part')" data-i18n="phonePartTab">ফোনের পার্টস (মডেল সহ)</button>
         <button id="typeSingleBtn" onclick="setItemType('single')" data-i18n="singleTab">সিঙ্গেল প্রোডাক্ট</button>
       </div>
-
       <div class="form-group"><label data-i18n="catLbl">Category</label><select id="fCategory"></select></div>
-
       <div id="partFields">
         <div class="form-row form-group">
           <div><label data-i18n="brandLbl">Brand *</label><input type="text" id="fBrand" placeholder="Redmi / Samsung" /></div>
@@ -1072,11 +1137,9 @@
         </div>
         <div class="form-group"><label data-i18n="colorQualLbl">Color / Quality</label><input type="text" id="fQuality" placeholder="White-2, Black-2 / Original" /></div>
       </div>
-
       <div id="singleFields" style="display:none;">
         <div class="form-group"><label data-i18n="itemNameLbl">Product Name *</label><input type="text" id="fSingleName" placeholder="USB Cable / Mobile Cooler" /></div>
       </div>
-
       <div class="form-row form-group">
         <div><label data-i18n="boxLbl">Box / Drawer</label><input type="text" id="fBox" placeholder="Box-2" /></div>
         <div><label data-i18n="buyLbl">Buy Price (৳)</label><input type="number" id="fBuy" placeholder="0" /></div>
@@ -1085,7 +1148,6 @@
         <div><label data-i18n="sellLbl">Sell Price (৳)</label><input type="number" id="fSell" placeholder="0" /></div>
         <div><label data-i18n="qtyLbl">Stock (Pcs)</label><input type="number" id="fStock" value="1" /></div>
       </div>
-
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" id="deleteBtn" onclick="deleteItem()" style="display:none; flex:1;" data-i18n="delete">মুছুন</button>
         <button class="btn btn-primary" onclick="saveItem()" style="flex:2;" data-i18n="save">সেভ করুন</button>
@@ -1102,7 +1164,7 @@
         <span data-i18n="scanBackBtn">ফোনের ব্যাক-সাইড / পার্টস স্ক্যান</span>
         <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'single')" style="display:none;" />
       </label>
-      <label class="btn btn-secondary" style="display:block; text-align:center; margin-bottom:10px; border:1px dashed var(--primary);">
+      <label class="btn btn-secondary admin-only" style="display:block; text-align:center; margin-bottom:10px; border:1px dashed var(--primary);">
         <span data-i18n="scanNotebookBtn">খাতার তালিকা স্ক্যান (একসাথে সব এড)</span>
         <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'list')" style="display:none;" />
       </label>
@@ -1202,38 +1264,32 @@
   ];
 
   const DESIGN_THEMES = [
-    { id: 't1', name: '১. পিওর ব্ল্যাক গ্লাস', sub: 'Full Black OLED', swatch: 'linear-gradient(135deg,#000000,#2563eb)' },
-    { id: 't2', name: '২. মডার্ন বেন্টো গ্রিড', sub: '3-Col Bento & Dock', swatch: 'linear-gradient(135deg,#070b14,#10b981)' },
-    { id: 't3', name: '৩. পোস্টার হিরো লাক্সারি', sub: 'Slider & Purple Glow', swatch: 'linear-gradient(135deg,#180f2e,#a855f7)' },
-    { id: 't4', name: '৪. ক্লাসিক ট্যালি POS', sub: 'Business Ledger', swatch: 'linear-gradient(135deg,#0b111e,#0ea5e9)' },
-    { id: 't5', name: '৫. নিওন সাইবার টেক', sub: 'Glowing Cyan/Pink', swatch: 'linear-gradient(135deg,#03040a,#22d3ee)' },
-    { id: 't6', name: '৬. ক্লিন হোয়াইট কর্পোরেট', sub: 'Bright Minimalist', swatch: 'linear-gradient(135deg,#eef2f9,#2563eb)' },
-    { id: 't7', name: '৭. রয়্যাল গোল্ড চারকোল', sub: 'Luxury Gold Dark', swatch: 'linear-gradient(135deg,#0c0a09,#f59e0b)' },
-    { id: 't8', name: '৮. আল্ট্রা কম্প্যাক্ট প্রো', sub: 'One-Screen Dense', swatch: 'linear-gradient(135deg,#050811,#6366f1)' },
-    { id: 't9', name: '৯. সফট ৩ডি নিউমরফিক', sub: '3D Raised Cards', swatch: 'linear-gradient(135deg,#141824,#38bdf8)' },
-    { id: 't10', name: '১০. সানসেট গ্লাস ডক', sub: 'Rose Indigo Float', swatch: 'linear-gradient(135deg,#11091c,#f43f5e)' }
+    { id: 't1', name: '১. পিওর ব্ল্যাক গ্লাস', sub: 'iOS Frosted OLED', swatch: 'linear-gradient(135deg,#000000,#2563eb)' },
+    { id: 't2', name: '২. বেন্টো স্টুডিও অ্যাপ', sub: 'Split Hero + Dock', swatch: 'linear-gradient(135deg,#060a12,#10b981)' },
+    { id: 't3', name: '৩. পোস্টার শোরুম অ্যাপ', sub: 'Action Bar + Slider', swatch: 'linear-gradient(135deg,#180f2e,#c084fc)' },
+    { id: 't4', name: '৪. ট্যালি খাতা POS', sub: 'Business Ledger', swatch: 'linear-gradient(135deg,#0c121e,#0ea5e9)' },
+    { id: 't5', name: '৫. নিওন সাইবার টেক', sub: 'HUD Cut Corners', swatch: 'linear-gradient(135deg,#03040a,#22d3ee)' },
+    { id: 't6', name: '৬. ক্লিন হোয়াইট অ্যাপ', sub: 'Minimalist Light', swatch: 'linear-gradient(135deg,#f1f5f9,#1e40af)' },
+    { id: 't7', name: '৭. রয়্যাল গোল্ড বুটিক', sub: 'Luxury Serif Gold', swatch: 'linear-gradient(135deg,#0b0907,#fbbf24)' },
+    { id: 't8', name: '৮. আল্ট্রা কম্প্যাক্ট POS', sub: 'Dense 1-Screen', swatch: 'linear-gradient(135deg,#050811,#818cf8)' },
+    { id: 't9', name: '৯. সফট ৩ডি ক্লে অ্যাপ', sub: '3D Tactile Buttons', swatch: 'linear-gradient(135deg,#161b29,#38bdf8)' },
+    { id: 't10', name: '১০. সানসেট পিল ডক', sub: 'Floating Top & Nav', swatch: 'linear-gradient(135deg,#12081f,#fb7185)' }
   ];
 
   const CAT_COLORS = {
-    'lcd': '#2563eb', 'display': '#2563eb',
-    'battery': '#16a34a',
-    'button ribbon': '#ea580c',
-    'logic board': '#7c3aed', 'charging': '#7c3aed',
-    'main ribbon': '#0d9488',
-    'lcd ribbon': '#4f46e5',
-    'back shell': '#e11d48',
-    'motherboard': '#db2777',
-    'camera': '#0284c7',
-    'speaker / mic': '#d97706'
+    'lcd': '#2563eb', 'display': '#2563eb', 'battery': '#16a34a',
+    'button ribbon': '#ea580c', 'logic board': '#7c3aed', 'charging': '#7c3aed',
+    'main ribbon': '#0d9488', 'lcd ribbon': '#4f46e5', 'back shell': '#e11d48',
+    'motherboard': '#db2777', 'camera': '#0284c7', 'speaker / mic': '#d97706'
   };
 
   const PHONE_CODE_MAP = [
-    { keys: ['bn59', 'm2101k7a'], brand: 'Xiaomi', model: 'Redmi Note 10', hint: 'note 10' },
-    { keys: ['bn5a', '2201117t'], brand: 'Xiaomi', model: 'Redmi Note 11', hint: 'note 11' },
-    { keys: ['bn5d'], brand: 'Xiaomi', model: 'Redmi Note 12', hint: 'note 12' },
-    { keys: ['m2102j20sg', 'm2102j20si', 'bn57'], brand: 'Poco', model: 'X3 Pro', hint: 'x3 pro' },
-    { keys: ['sma125', 'a125f', 'hq50s'], brand: 'Samsung', model: 'A12', hint: 'a12' },
-    { keys: ['blp877', 'rmx3511'], brand: 'Realme', model: 'C35', hint: 'c35' }
+    { keys: ['bn59', 'm2101k7a'], brand: 'Xiaomi', model: 'Redmi Note 10' },
+    { keys: ['bn5a', '2201117t'], brand: 'Xiaomi', model: 'Redmi Note 11' },
+    { keys: ['bn5d'], brand: 'Xiaomi', model: 'Redmi Note 12' },
+    { keys: ['m2102j20sg', 'm2102j20si', 'bn57'], brand: 'Poco', model: 'X3 Pro' },
+    { keys: ['sma125', 'a125f', 'hq50s'], brand: 'Samsung', model: 'A12' },
+    { keys: ['blp877', 'rmx3511'], brand: 'Realme', model: 'C35' }
   ];
 
   const STARTER_ITEMS = [
@@ -1251,11 +1307,11 @@
 
   const I18N = {
     bn: {
-      totalItems: 'মোট আইটেম', categories: 'ক্যাটাগরি',
-      todayIn: 'আজ স্টক ইন', todayOut: 'আজ স্টক আউট', totalValuation: 'মোট মালের মূল্য',
-      parts: 'পার্টস', totalQty: 'মোট পিস', searchPh: 'কাস্টমারের নাম, মডেল বা পার্টস খুঁজুন...',
-      scan: 'স্ক্যান', quickAccess: 'দ্রুত দেখুন', viewAll: 'সব দেখুন →',
-      phoneBrands: 'মোবাইল ব্র্যান্ড', allModels: 'সব মডেল →', singleItems: 'সিঙ্গেল প্রোডাক্ট / কেবল',
+      totalItems: 'মোট আইটেম', categories: 'ক্যাটাগরি', todayIn: 'আজ স্টক ইন', todayOut: 'আজ স্টক আউট',
+      totalValuation: 'মোট মালের মূল্য', parts: 'পার্টস', totalQty: 'মোট পিস',
+      searchPh: 'কাস্টমারের নাম, মডেল বা পার্টস খুঁজুন...', scan: 'স্ক্যান',
+      quickAccess: 'দ্রুত দেখুন', viewAll: 'সব দেখুন →', phoneBrands: 'মোবাইল ব্র্যান্ড',
+      allModels: 'সব মডেল →', singleItems: 'সিঙ্গেল প্রোডাক্ট / কেবল',
       allCats: 'সব ক্যাটাগরি', reorderEdit: 'সাজান / এডিট', editDone: 'শেষ', addNewCat: '+ নতুন', backCats: '← ক্যাটাগরি',
       totalCustomers: 'কাস্টমার', totalAmt: 'মোট বিক্রি', totalDue: 'মোট বাকি',
       voiceHintTitle: 'ভয়েস (অ্যাড/রিমুভ) বা লিখে পাইকারি হিসাব', manualAdd: '+ হাতে লিখুন',
@@ -1266,14 +1322,14 @@
       modeCustomers: 'কাস্টমার বাকি খাতা', modeAllEntries: 'সব এন্ট্রি (টেবিল)', backPaikari: '← পাইকারি',
       netDueLbl: 'মোট বর্তমান বাকি', ledgerHistory: 'বাকি ও পরিশোধের সব হিসাব',
       loggedAs: 'লগইন করা অ্যাকাউন্ট', logout: 'লগআউট', shopCodeLbl: 'দোকান কোড:', copyCode: 'কোড কপি',
-      addUserTitle: 'দোকানের ইউজার অ্যাড করুন (জিমেইল দিয়ে)', addUserBtn: '+ ইউজার অ্যাড করুন',
+      addUserTitle: 'দোকানের ইউজার ও পারমিশন কন্ট্রোল', addUserBtn: '+ ইউজার অ্যাড করুন',
       aiSetupTitle: 'AI স্মার্ট স্ক্যান ও ভয়েস রিডার (ফ্রি)',
       aiSetupDesc: 'ছবি স্ক্যান ও বাংলা ভয়েস কথা ১০০% নিখুঁত করতে আপনার ফ্রি Gemini Key সেভ করুন:',
       save: 'সেভ করুন', cancel: 'বাতিল', joinShopTitle: 'অন্য দোকানে যুক্ত হন (দোকান কোড দিয়ে)', joinBtn: 'যুক্ত হন',
       backupTitle: 'ডাটা ব্যাকআপ ও রিস্টোর', downloadBackup: 'ব্যাকআপ ডাউনলোড (.json)',
       restoreBackup: 'ব্যাকআপ রিস্টোর করুন', installApp: 'ফোনে অ্যাপ ইনস্টল করুন', downloadIcon: 'অ্যাপ আইকন (PNG) ডাউনলোড',
-      authSub: 'মোবাইল সার্ভিসিং স্টক ও পাইকারি হিসাব', googleBtn: 'Continue with Google (ফোনের জিমেইল)', orDivider: '— অথবা —',
-      signInTab: 'লগইন (Sign In)', signUpTab: 'নতুন অ্যাকাউন্ট (Sign Up)',
+      authSub: 'মোবাইল সার্ভিসিং স্টক ও পাইকারি হিসাব', googleBtn: 'Continue with Google (দোকান কোড দিয়ে ঢুকুন)', orDivider: '— অথবা —',
+      joinTab: 'দোকানে ঢুকুন (User)', signInTab: 'এডমিন লগইন', signUpTab: 'নতুন দোকান',
       gmailLbl: 'জিমেইল (Gmail)', passLbl: 'পাসওয়ার্ড', signInBtn: 'প্রবেশ করুন',
       shopNameLbl: 'দোকানের নাম (যেমন: Bm Telecom)', passMinLbl: 'পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)',
       starterChk: 'রেডিমেড ডিসপ্লে ও পার্টস লিস্টসহ শুরু করুন', signUpBtn: 'অ্যাকাউন্ট ও দোকান খুলুন',
@@ -1289,29 +1345,28 @@
       bulkSave: 'সবগুলো একসাথে সেভ করুন', pickPhoneTitle: 'ফোন মডেল সিলেক্ট করুন', statusLbl: 'ধরন / অবস্থা'
     },
     en: {
-      totalItems: 'Total Items', categories: 'Categories',
-      todayIn: 'Today Stock In', todayOut: 'Today Stock Out', totalValuation: 'TOTAL INVENTORY VALUATION',
-      parts: 'Parts', totalQty: 'Total Qty', searchPh: 'Search customer, model or part...',
-      scan: 'Scan', quickAccess: 'Quick Access', viewAll: 'View All →',
-      phoneBrands: 'Phone Brands', allModels: 'All Models →', singleItems: 'Single Products / Cables',
+      totalItems: 'Total Items', categories: 'Categories', todayIn: 'Today Stock In', todayOut: 'Today Stock Out',
+      totalValuation: 'TOTAL INVENTORY VALUATION', parts: 'Parts', totalQty: 'Total Qty',
+      searchPh: 'Search customer, model or part...', scan: 'Scan',
+      quickAccess: 'Quick Access', viewAll: 'View All →', phoneBrands: 'Phone Brands',
+      allModels: 'All Models →', singleItems: 'Single Products / Cables',
       allCats: 'All Categories', reorderEdit: 'Reorder / Edit', editDone: 'Done', addNewCat: '+ New', backCats: '← Categories',
       totalCustomers: 'Customers', totalAmt: 'Total Sales', totalDue: 'Total Due',
       voiceHintTitle: 'Voice (Add/Remove) or Manual Paikari', manualAdd: '+ Add Manual',
       voicePh: 'Ex: Anik vai Poco X3 Pro display 1500 taka due / or: Anik vai 500 paid',
-      deductStock: 'Also deduct from shop stock',
-      speakBtn: 'Speak Voice', addListBtn: '+ Process', ordSearchPh: 'Search customer or model...',
-      copyBill: 'Copy Bill', colName: 'Name', colPart: 'Part & Model', colQty: 'Pcs', colPrice: 'Price',
-      modeCustomers: 'Customer Due Book', modeAllEntries: 'All Entries (Table)', backPaikari: '← Paikari',
-      netDueLbl: 'Current Net Due', ledgerHistory: 'All Credit & Payment Records',
+      deductStock: 'Also deduct from shop stock', speakBtn: 'Speak Voice', addListBtn: '+ Process',
+      ordSearchPh: 'Search customer or model...', copyBill: 'Copy Bill', colName: 'Name', colPart: 'Part & Model',
+      colQty: 'Pcs', colPrice: 'Price', modeCustomers: 'Customer Due Book', modeAllEntries: 'All Entries (Table)',
+      backPaikari: '← Paikari', netDueLbl: 'Current Net Due', ledgerHistory: 'All Credit & Payment Records',
       loggedAs: 'Logged In Account', logout: 'Logout', shopCodeLbl: 'Shop Code:', copyCode: 'Copy Code',
-      addUserTitle: 'Add Shop Users (By Gmail)', addUserBtn: '+ Add User',
+      addUserTitle: 'Shop Users & Permission Control', addUserBtn: '+ Add User',
       aiSetupTitle: 'AI Smart Scan & Voice Reader (Free)',
       aiSetupDesc: 'Save your free Gemini API Key for 100% accurate photo & Bengali voice parsing:',
       save: 'Save', cancel: 'Cancel', joinShopTitle: 'Join Another Shop (By Code)', joinBtn: 'Join Shop',
       backupTitle: 'Backup & Restore', downloadBackup: 'Download Backup (.json)',
       restoreBackup: 'Restore Backup (.json)', installApp: 'Install App on Phone', downloadIcon: 'Download App Icon (PNG)',
-      authSub: 'Mobile Servicing Stock & Paikari', googleBtn: 'Continue with Google', orDivider: '— OR —',
-      signInTab: 'Sign In', signUpTab: 'Sign Up',
+      authSub: 'Mobile Servicing Stock & Paikari', googleBtn: 'Continue with Google (Join with Code)', orDivider: '— OR —',
+      joinTab: 'Join Shop (User)', signInTab: 'Admin Sign In', signUpTab: 'New Shop',
       gmailLbl: 'Gmail Address', passLbl: 'Password', signInBtn: 'Sign In',
       shopNameLbl: 'Shop Name (e.g. Bm Telecom)', passMinLbl: 'Password (min 6 chars)',
       starterChk: 'Start with ready-made display & parts list', signUpBtn: 'Create Shop & Account',
@@ -1329,6 +1384,8 @@
   };
 
   let db = null, currentUserAuth = null, currentShopId = '';
+  let currentUserEmail = localStorage.getItem('bm_user_email') || '';
+  let userRole = localStorage.getItem('bm_user_role') || 'owner'; // 'owner' | 'admin' | 'viewer'
   let shopData = { name: 'Bm Telecom', cats: DEFAULT_CATS, members: [], todayIn: 0, todayOut: 0 };
   let itemsList = [], ordersList = [];
   let unsubShop = null, unsubItems = null, unsubOrders = null;
@@ -1341,7 +1398,7 @@
   let selectedCatInTab = null, catEditMode = false, formItemType = 'part';
   let paikariViewMode = 'customers', activeLedgerCustomer = null;
   let renderedBrands = [], renderedModels = [], renderedPartCats = [], renderedPhonePickers = [];
-  let bulkItemsTemp = [], confirmAction = null;
+  let bulkItemsTemp = [], confirmAction = null, forgotVerifiedShopId = '';
   let recognition = null, homeRecognition = null, voicePrefix = '', deferredPrompt = null;
 
   const SVG = {
@@ -1375,17 +1432,162 @@
     deferredPrompt = null; document.getElementById('installPwaBtn').style.display = 'none';
   }
 
+  // ========= CRYPTO HASH & FORGOT PASSWORD UI INJECTOR =========
+  async function sha256(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  function injectForgotPasswordUI() {
+    const siBox = document.getElementById('authSignInBox');
+    if (siBox && !document.getElementById('forgotPassLinkWrap')) {
+      const div = document.createElement('div');
+      div.id = 'forgotPassLinkWrap';
+      div.style.cssText = 'text-align:right; margin-top:8px;';
+      div.innerHTML = `<button type="button" class="link-btn" onclick="openForgotModal()" style="font-size:12px;">পাসওয়ার্ড ভুলে গেছেন? (Forgot Password)</button>`;
+      siBox.appendChild(div);
+    }
+    if (!document.getElementById('forgotPassModal')) {
+      const m = document.createElement('div');
+      m.id = 'forgotPassModal';
+      m.className = 'modal-bg center top-z';
+      m.innerHTML = `
+        <div class="modal" style="max-width:370px;">
+          <h2><span>🔑 পাসওয়ার্ড রিসেট (Forgot)</span><button class="close-x" onclick="closeModal('forgotPassModal')">&times;</button></h2>
+          <div id="fpStep1">
+            <p style="font-size:12px; color:var(--muted); margin-top:0;">আপনার দোকানের কোড ও এডমিন জিমেইল দিয়ে যাচাই করুন:</p>
+            <div class="form-group"><label>দোকান কোড (Shop Code)</label><input type="text" id="fpShopCode" placeholder="যেমন: bmtelecom_102" /></div>
+            <div class="form-group"><label>জিমেইল (Gmail)</label><input type="email" id="fpEmail" placeholder="example@gmail.com" /></div>
+            <button class="btn btn-primary" id="fpVerifyBtn" onclick="verifyForgotShop()">যাচাই করুন</button>
+          </div>
+          <div id="fpStep2" style="display:none;">
+            <p style="font-size:12px; color:var(--green); margin-top:0;">✓ দোকান যাচাই সম্পন্ন! এখন নতুন পাসওয়ার্ড দিন:</p>
+            <div class="form-group"><label>নতুন পাসওয়ার্ড (New Password)</label><input type="password" id="fpNewPass" placeholder="কমপক্ষে ৬ অক্ষর" /></div>
+            <div class="form-group"><label>নিশ্চিত করুন (Confirm Password)</label><input type="password" id="fpConfirmPass" placeholder="আবার লিখুন" /></div>
+            <button class="btn btn-primary" id="fpSaveBtn" onclick="saveForgotNewPass()">নতুন পাসওয়ার্ড সেভ করুন</button>
+          </div>
+        </div>`;
+      document.body.appendChild(m);
+    }
+  }
+
+  function openForgotModal() {
+    forgotVerifiedShopId = '';
+    document.getElementById('fpShopCode').value = localStorage.getItem('bm_offline_shopId') || '';
+    document.getElementById('fpEmail').value = document.getElementById('siEmail').value || '';
+    document.getElementById('fpNewPass').value = '';
+    document.getElementById('fpConfirmPass').value = '';
+    document.getElementById('fpStep1').style.display = 'block';
+    document.getElementById('fpStep2').style.display = 'none';
+    document.getElementById('forgotPassModal').classList.add('open');
+  }
+
+  async function ensureFirebaseAuthSession() {
+    if (firebase.auth().currentUser) return firebase.auth().currentUser;
+    try {
+      const cred = await firebase.auth().signInAnonymously();
+      return cred.user;
+    } catch (e) { return null; }
+  }
+
+  async function verifyForgotShop() {
+    const code = document.getElementById('fpShopCode').value.trim().toLowerCase();
+    const email = document.getElementById('fpEmail').value.trim().toLowerCase();
+    if (!code || !email) { showToast('দোকান কোড ও জিমেইল দিন!'); return; }
+    if (!navigator.onLine) { showToast('পাসওয়ার্ড রিসেট করতে ইন্টারনেট চালু করুন!'); return; }
+
+    const btn = document.getElementById('fpVerifyBtn');
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      await ensureFirebaseAuthSession();
+      const doc = await db.collection('shops').doc(code).get();
+      if (!doc.exists) { showToast('এই কোডের কোনো দোকান পাওয়া যায়নি!'); return; }
+      const d = doc.data();
+      const isOwner = (d.ownerEmail || '').toLowerCase() === email;
+      const isAdminMember = (d.members || []).some(m => (m.email || '').toLowerCase() === email && m.canEdit);
+      if (!isOwner && !isAdminMember) {
+        showToast('এই জিমেইলটি ওই দোকানের এডমিন নয়!');
+        return;
+      }
+      forgotVerifiedShopId = code;
+      document.getElementById('fpStep1').style.display = 'none';
+      document.getElementById('fpStep2').style.display = 'block';
+    } catch (e) {
+      showToast('যাচাই করা যায়নি: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'যাচাই করুন';
+    }
+  }
+
+  async function saveForgotNewPass() {
+    const np = document.getElementById('fpNewPass').value;
+    const cp = document.getElementById('fpConfirmPass').value;
+    const email = document.getElementById('fpEmail').value.trim();
+    if (np.length < 6) { showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!'); return; }
+    if (np !== cp) { showToast('দুটি পাসওয়ার্ড মেলেনি! আবার চেক করুন।'); return; }
+
+    const btn = document.getElementById('fpSaveBtn');
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      const hash = await sha256(np);
+      await db.collection('shops').doc(forgotVerifiedShopId).update({ adminPassHash: hash });
+      firebase.auth().sendPasswordResetEmail(email).catch(() => {});
+      closeModal('forgotPassModal');
+      document.getElementById('siEmail').value = email;
+      document.getElementById('siPass').value = np;
+      showToast('নতুন পাসওয়ার্ড সেট হয়েছে! এখন প্রবেশ করুন চাপুন।');
+    } catch (e) {
+      showToast('সেভ হয়নি: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'নতুন পাসওয়ার্ড সেভ করুন';
+    }
+  }
+
+  // ========= ROLE & PERMISSION CONTROL =========
+  function canEdit() {
+    return userRole === 'owner' || userRole === 'admin';
+  }
+
+  function resolveUserRole() {
+    const em = (currentUserEmail || (currentUserAuth && currentUserAuth.email) || '').toLowerCase();
+    const ownerEm = (shopData.ownerEmail || '').toLowerCase();
+    if (em && ownerEm && em === ownerEm) {
+      userRole = 'owner';
+    } else if (em && Array.isArray(shopData.members)) {
+      const m = shopData.members.find(x => (x.email || '').toLowerCase() === em);
+      userRole = (m && m.canEdit) ? 'admin' : 'viewer';
+    } else if (currentUserAuth && !currentUserAuth.isAnonymous && !ownerEm) {
+      userRole = 'owner';
+    } else {
+      userRole = 'viewer';
+    }
+    localStorage.setItem('bm_user_role', userRole);
+    applyPermissionUI();
+  }
+
+  function applyPermissionUI() {
+    const editable = canEdit();
+    document.body.classList.toggle('read-only-mode', !editable);
+    const rb = document.getElementById('roleBadge');
+    if (rb) {
+      rb.textContent = userRole === 'owner' ? 'Admin' : (userRole === 'admin' ? 'Admin+' : 'View Only');
+      rb.classList.toggle('viewer', !editable);
+    }
+    const adminCard = document.getElementById('adminUsersCard');
+    if (adminCard) adminCard.style.display = (userRole === 'owner' || userRole === 'admin') ? 'block' : 'none';
+  }
+
   // ========= OFFLINE CACHE & NETWORK MONITOR =========
   function updateNetworkStatus() {
-    const off = !navigator.onLine;
-    document.getElementById('offlinePill').classList.toggle('show', off);
+    document.getElementById('offlinePill').classList.toggle('show', !navigator.onLine);
   }
   window.addEventListener('online', () => { updateNetworkStatus(); showToast('ইন্টারনেট সংযোগ ফিরে এসেছে!'); });
-  window.addEventListener('offline', () => { updateNetworkStatus(); showToast('অফলাইন মোড চালু: সার্চ ও হিসাব দেখতে পারবেন'); });
+  window.addEventListener('offline', () => { updateNetworkStatus(); showToast('অফলাইন মোড: সার্চ ও হিসাব দেখতে পারবেন'); });
 
   function saveOfflineSnapshot() {
     try {
       if (currentShopId) localStorage.setItem('bm_offline_shopId', currentShopId);
+      if (currentUserEmail) localStorage.setItem('bm_user_email', currentUserEmail);
       localStorage.setItem('bm_offline_shopData', JSON.stringify(shopData));
       localStorage.setItem('bm_offline_items', JSON.stringify(itemsList));
       localStorage.setItem('bm_offline_orders', JSON.stringify(ordersList));
@@ -1402,7 +1604,8 @@
       if (sd) shopData = JSON.parse(sd);
       if (it) itemsList = JSON.parse(it);
       if (ord) ordersList = JSON.parse(ord);
-      if (sid && (it || ord)) {
+      if (sid && (sd || it || ord)) {
+        resolveUserRole();
         updateShopIdentityUI();
         renderAllViews();
         return true;
@@ -1449,11 +1652,8 @@
       document.documentElement.style.removeProperty('--primary');
       document.documentElement.style.removeProperty('--accent-grad');
     }
-    if (cBg) {
-      document.documentElement.style.setProperty('--bg', cBg);
-    } else {
-      document.documentElement.style.removeProperty('--bg');
-    }
+    if (cBg) document.documentElement.style.setProperty('--bg', cBg);
+    else document.documentElement.style.removeProperty('--bg');
 
     const poster = localStorage.getItem('bm_poster_img');
     document.getElementById('appBgLayer').style.backgroundImage = poster ? `url("${poster}")` : 'none';
@@ -1462,13 +1662,10 @@
     document.getElementById('appBgLogo').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : '';
     const shopInitial = (shopData.name || 'Bm Telecom').charAt(0).toUpperCase();
     document.getElementById('topbarLogoMini').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : shopInitial;
-    document.getElementById('dashAvatar').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : shopInitial;
     document.getElementById('authLogoBox').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : `<svg class="ico" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
 
-    const idx = DESIGN_THEMES.findIndex(t => t.id === curDesign);
-    document.getElementById('activeDesignBadge').textContent = curLang === 'bn' ? `থিম ${idx + 1}` : `Theme ${idx + 1}`;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = (curDesign === 't1') ? '#000000' : (curTheme === 'light' ? '#ffffff' : '#070d19');
+    if (meta) meta.content = (curDesign === 't1') ? '#000000' : (curTheme === 'light' || curDesign === 't6' ? '#ffffff' : '#070d19');
   }
 
   function toggleTheme() {
@@ -1476,6 +1673,7 @@
     curTheme = curTheme === 'dark' ? 'light' : 'dark';
     localStorage.setItem('ms_theme', curTheme);
     applyDesignStudio();
+    renderAllViews();
   }
 
   function openThemeStudio() {
@@ -1508,7 +1706,8 @@
     if (id === 't1') { curTheme = 'dark'; localStorage.setItem('ms_theme', 'dark'); }
     applyDesignStudio();
     renderThemeGrid();
-    showToast('নতুন থিম চালু হয়েছে!');
+    renderAllViews();
+    showToast('নতুন অ্যাপ ডিজাইন চালু হয়েছে!');
   }
 
   function updateCustomVisuals() {
@@ -1546,15 +1745,15 @@
       const dataUrl = c.toDataURL(kind === 'logo' ? 'image/png' : 'image/jpeg', 0.82);
       localStorage.setItem(kind === 'poster' ? 'bm_poster_img' : 'bm_logo_img', dataUrl);
       applyDesignStudio();
+      renderAllViews();
       showToast(kind === 'poster' ? 'পোস্টার সেট হয়েছে!' : 'লোগো সেট হয়েছে!');
-    } catch (e) {
-      showToast('ছবি সেভ করতে সমস্যা হয়েছে (ছোট ছবি দিন)');
-    }
+    } catch (e) { showToast('ছবি সেভ করতে সমস্যা হয়েছে (ছোট ছবি দিন)'); }
   }
 
   function clearBrandAsset(kind) {
     localStorage.removeItem(kind === 'poster' ? 'bm_poster_img' : 'bm_logo_img');
     applyDesignStudio();
+    renderAllViews();
     showToast(kind === 'poster' ? 'পোস্টার সরানো হয়েছে' : 'লোগো সরানো হয়েছে');
   }
 
@@ -1623,18 +1822,20 @@
   function updateShopIdentityUI() {
     const sName = shopData.name || 'Bm Telecom';
     document.getElementById('headerShopName').textContent = sName;
-    document.getElementById('dashHeroTitle').textContent = sName;
-    document.getElementById('dashSubText').textContent = `Admin · ${sName}`;
     applyDesignStudio();
   }
 
-  // ========= FIREBASE AUTH + INSTANT OFFLINE BOOT =========
+  // ========= FIREBASE AUTH + USER JOIN + OFFLINE BOOT =========
   function initApp() {
+    injectForgotPasswordUI();
     updateNetworkStatus();
     applyDesignStudio();
     applyLang();
 
     const hasOfflineCache = loadOfflineSnapshot();
+    if (hasOfflineCache && currentShopId) {
+      document.getElementById('authScreen').classList.remove('open');
+    }
 
     try {
       firebase.initializeApp(firebaseConfig);
@@ -1647,24 +1848,28 @@
 
     firebase.auth().onAuthStateChanged(async (user) => {
       currentUserAuth = user;
-      if (!user || user.isAnonymous) {
-        if (!navigator.onLine && hasOfflineCache) {
+      if (user && user.email && !user.isAnonymous) {
+        currentUserEmail = user.email;
+        localStorage.setItem('bm_user_email', currentUserEmail);
+      }
+
+      if (!user) {
+        if (hasOfflineCache && currentShopId) {
           document.getElementById('authScreen').classList.remove('open');
+          connectToShop(currentShopId);
           return;
         }
-        document.getElementById('suPassGroup').style.display = 'block';
-        document.getElementById('suEmail').readOnly = false;
+        resetAuthUI();
         document.getElementById('authScreen').classList.add('open');
         return;
       }
 
       let sid = localStorage.getItem('ms_shop_uid_' + user.uid) || localStorage.getItem('bm_offline_shopId');
-      if (!sid && navigator.onLine) {
+      if (!sid && navigator.onLine && !user.isAnonymous) {
         try {
           const mapDoc = await db.collection('users_map').doc(user.uid).get();
-          if (mapDoc.exists) {
-            sid = mapDoc.data().shopId;
-          } else if (user.email) {
+          if (mapDoc.exists) sid = mapDoc.data().shopId;
+          else if (user.email) {
             const invDoc = await db.collection('invited_emails').doc(user.email.toLowerCase()).get();
             if (invDoc.exists) {
               sid = invDoc.data().shopId;
@@ -1678,22 +1883,82 @@
       if (sid) {
         document.getElementById('authScreen').classList.remove('open');
         connectToShop(sid);
-      } else {
-        switchAuthMode('signup');
-        document.getElementById('suEmail').value = user.email || '';
-        document.getElementById('suEmail').readOnly = true;
-        document.getElementById('suPassGroup').style.display = 'none';
+      } else if (!user.isAnonymous) {
+        // Logged in with Google for first time -> Ask ONLY for Shop Code!
+        document.getElementById('authMainFlow').style.display = 'none';
+        document.getElementById('googleCodePromptBox').style.display = 'block';
+        document.getElementById('googleSignedEmailLbl').textContent = user.email || '';
         document.getElementById('authScreen').classList.add('open');
-        showToast('দোকানের নাম লিখে "অ্যাকাউন্ট ও দোকান খুলুন" চাপুন!');
+      } else {
+        resetAuthUI();
+        document.getElementById('authScreen').classList.add('open');
       }
     });
   }
 
+  function resetAuthUI() {
+    document.getElementById('authMainFlow').style.display = 'block';
+    document.getElementById('googleCodePromptBox').style.display = 'none';
+    document.getElementById('suPassGroup').style.display = 'block';
+    document.getElementById('suEmail').readOnly = false;
+  }
+
   function switchAuthMode(mode) {
+    document.getElementById('authTabJoin').classList.toggle('active', mode === 'join');
     document.getElementById('authTabSignIn').classList.toggle('active', mode === 'signin');
     document.getElementById('authTabSignUp').classList.toggle('active', mode === 'signup');
+    document.getElementById('authJoinBox').style.display = mode === 'join' ? 'block' : 'none';
     document.getElementById('authSignInBox').style.display = mode === 'signin' ? 'block' : 'none';
     document.getElementById('authSignUpBox').style.display = mode === 'signup' ? 'block' : 'none';
+  }
+
+  // Tab A: User enters ONLY Shop Code + Any Gmail -> enters shop directly!
+  async function doManualUserJoin() {
+    const code = document.getElementById('joinShopCodeInp').value.trim().toLowerCase();
+    const gmail = document.getElementById('joinGmailInp').value.trim().toLowerCase();
+    if (!code || !gmail || !gmail.includes('@')) {
+      showToast('সঠিক দোকান কোড এবং আপনার জিমেইল লিখুন!'); return;
+    }
+
+    if (!navigator.onLine) {
+      if (code === localStorage.getItem('bm_offline_shopId')) {
+        currentUserEmail = gmail;
+        localStorage.setItem('bm_user_email', gmail);
+        document.getElementById('authScreen').classList.remove('open');
+        loadOfflineSnapshot();
+        return;
+      }
+      showToast('প্রথমবার দোকানে ঢুকতে ইন্টারনেট সংযোগ লাগবে!'); return;
+    }
+
+    const btn = document.getElementById('joinUserBtn');
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      const u = await ensureFirebaseAuthSession();
+      const doc = await db.collection('shops').doc(code).get();
+      if (!doc.exists) { showToast('এই কোডের কোনো দোকান পাওয়া যায়নি!'); return; }
+
+      const sData = doc.data();
+      const members = [...(sData.members || [])];
+      if (!members.some(m => (m.email || '').toLowerCase() === gmail) && (sData.ownerEmail || '').toLowerCase() !== gmail) {
+        members.push({ name: gmail.split('@')[0], email: gmail, canEdit: false });
+        await db.collection('shops').doc(code).update({ members }).catch(() => {});
+      }
+
+      currentUserEmail = gmail;
+      localStorage.setItem('bm_user_email', gmail);
+      if (u) {
+        localStorage.setItem('ms_shop_uid_' + u.uid, code);
+        await db.collection('users_map').doc(u.uid).set({ shopId: code, email: gmail }).catch(() => {});
+      }
+      document.getElementById('authScreen').classList.remove('open');
+      connectToShop(code);
+      showToast('দোকানে প্রবেশ করেছেন!');
+    } catch (e) {
+      showToast('এরর: ' + e.message);
+    } finally {
+      btn.disabled = false; btn.textContent = 'দোকানে প্রবেশ করুন';
+    }
   }
 
   async function doGoogleSignIn() {
@@ -1705,21 +1970,76 @@
       await firebase.auth().signInWithPopup(provider);
     } catch (e) {
       showToast('Google লগইন এরর: ' + e.message);
+    } finally { btn.disabled = false; }
+  }
+
+  // After Google Sign In -> User enters ONLY Shop Code to join!
+  async function doGoogleCodeJoin() {
+    const code = document.getElementById('googleJoinShopCode').value.trim().toLowerCase();
+    if (!code) { showToast('দোকান কোড লিখুন!'); return; }
+    const btn = document.getElementById('googleJoinBtn');
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      const doc = await db.collection('shops').doc(code).get();
+      if (!doc.exists) { showToast('এই কোডের দোকান পাওয়া যায়নি!'); return; }
+      const sData = doc.data();
+      const gmail = (currentUserAuth.email || '').toLowerCase();
+      const members = [...(sData.members || [])];
+      if (gmail && !members.some(m => (m.email || '').toLowerCase() === gmail) && (sData.ownerEmail || '').toLowerCase() !== gmail) {
+        members.push({ name: currentUserAuth.displayName || gmail.split('@')[0], email: gmail, canEdit: false });
+        await db.collection('shops').doc(code).update({ members }).catch(() => {});
+      }
+      currentUserEmail = gmail;
+      localStorage.setItem('bm_user_email', gmail);
+      localStorage.setItem('ms_shop_uid_' + currentUserAuth.uid, code);
+      await db.collection('users_map').doc(currentUserAuth.uid).set({ shopId: code, email: gmail });
+      document.getElementById('authScreen').classList.remove('open');
+      connectToShop(code);
+      showToast('দোকানে প্রবেশ করেছেন!');
+    } catch (e) {
+      showToast('এরর: ' + e.message);
     } finally {
-      btn.disabled = false;
+      btn.disabled = false; btn.textContent = 'এই কোডের দোকানে ঢুকুন';
     }
   }
 
+  function showCreateShopAfterGoogle() {
+    document.getElementById('googleCodePromptBox').style.display = 'none';
+    document.getElementById('authMainFlow').style.display = 'block';
+    switchAuthMode('signup');
+    document.getElementById('suEmail').value = (currentUserAuth && currentUserAuth.email) || '';
+    document.getElementById('suEmail').readOnly = true;
+    document.getElementById('suPassGroup').style.display = 'none';
+  }
+
   async function doGmailSignIn() {
-    const email = document.getElementById('siEmail').value.trim();
+    const email = document.getElementById('siEmail').value.trim().toLowerCase();
     const pass = document.getElementById('siPass').value;
     if (!email || !pass) { showToast('জিমেইল ও পাসওয়ার্ড দিন!'); return; }
     const btn = document.getElementById('siBtn');
     btn.disabled = true; btn.textContent = '...';
     try {
       await firebase.auth().signInWithEmailAndPassword(email, pass);
+      currentUserEmail = email;
+      localStorage.setItem('bm_user_email', email);
     } catch (e) {
-      showToast('লগইন হয়নি: ' + e.message);
+      // Fallback: check if password was reset via Forgot Password (Shop Code + Gmail)
+      try {
+        const u = await ensureFirebaseAuthSession();
+        const passHash = await sha256(pass);
+        const snap = await db.collection('shops').where('ownerEmail', '==', email).limit(3).get();
+        const matchDoc = snap.docs.find(d => d.data().adminPassHash === passHash);
+        if (matchDoc) {
+          currentUserEmail = email;
+          localStorage.setItem('bm_user_email', email);
+          if (u) localStorage.setItem('ms_shop_uid_' + u.uid, matchDoc.id);
+          document.getElementById('authScreen').classList.remove('open');
+          connectToShop(matchDoc.id);
+          showToast('লগইন সফল!');
+          return;
+        }
+      } catch (err2) {}
+      showToast('লগইন হয়নি: জিমেইল বা পাসওয়ার্ড ভুল');
     } finally {
       btn.disabled = false; applyLang();
     }
@@ -1727,10 +2047,10 @@
 
   async function doGmailSignUp() {
     const shopName = document.getElementById('suShopName').value.trim() || 'Bm Telecom';
-    const email = document.getElementById('suEmail').value.trim();
+    const email = document.getElementById('suEmail').value.trim().toLowerCase();
     const pass = document.getElementById('suPass').value;
     const useStarter = document.getElementById('suStarter').checked;
-    const isGoogleLogged = currentUserAuth && !currentUserAuth.isAnonymous && currentUserAuth.email === email;
+    const isGoogleLogged = currentUserAuth && !currentUserAuth.isAnonymous && (currentUserAuth.email || '').toLowerCase() === email;
 
     if (!shopName || !email || (!isGoogleLogged && pass.length < 6)) {
       showToast('দোকানের নাম, জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return;
@@ -1743,13 +2063,16 @@
       const slug = shopName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'bmtelecom';
       const sid = `${slug}_${Math.floor(100 + Math.random() * 900)}`;
       const today = new Date().toISOString().slice(0, 10);
+      const passHash = pass ? await sha256(pass) : '';
 
       await db.collection('shops').doc(sid).set({
-        name: shopName, ownerEmail: email, cats: DEFAULT_CATS,
-        members: [{ name: 'Owner', email }],
+        name: shopName, ownerEmail: email, adminPassHash: passHash, cats: DEFAULT_CATS,
+        members: [{ name: 'Owner', email, canEdit: true }],
         todayDate: today, todayIn: 0, todayOut: 0, createdAt: Date.now()
       });
       await db.collection('users_map').doc(cred.user.uid).set({ shopId: sid, email });
+      currentUserEmail = email;
+      localStorage.setItem('bm_user_email', email);
       localStorage.setItem('ms_shop_uid_' + cred.user.uid, sid);
 
       if (useStarter) {
@@ -1770,13 +2093,13 @@
   }
 
   async function signOutAccount() {
-    await firebase.auth().signOut();
+    if (currentUserAuth) localStorage.removeItem('ms_shop_uid_' + currentUserAuth.uid);
+    await firebase.auth().signOut().catch(() => {});
     if (unsubShop) unsubShop(); if (unsubItems) unsubItems(); if (unsubOrders) unsubOrders();
-    currentShopId = ''; itemsList = []; ordersList = [];
+    currentShopId = ''; currentUserEmail = ''; itemsList = []; ordersList = [];
     localStorage.removeItem('bm_offline_shopId');
-    document.getElementById('suEmail').value = '';
-    document.getElementById('suEmail').readOnly = false;
-    document.getElementById('suPassGroup').style.display = 'block';
+    localStorage.removeItem('bm_user_email');
+    resetAuthUI();
     document.getElementById('authScreen').classList.add('open');
   }
 
@@ -1785,10 +2108,12 @@
     localStorage.setItem('bm_offline_shopId', sid);
     if (unsubShop) unsubShop(); if (unsubItems) unsubItems(); if (unsubOrders) unsubOrders();
 
+    if (!db) return;
     const shopRef = db.collection('shops').doc(sid);
     unsubShop = shopRef.onSnapshot((doc) => {
       if (!doc.exists) return;
       shopData = doc.data();
+      resolveUserRole();
       saveOfflineSnapshot();
       updateShopIdentityUI();
       renderAllViews();
@@ -1808,52 +2133,6 @@
     });
   }
 
-  async function addMemberByEmail() {
-    const name = document.getElementById('inviteNameInp').value.trim();
-    const email = document.getElementById('inviteEmailInp').value.trim().toLowerCase();
-    if (!name || !email || !email.includes('@')) { showToast('সঠিক নাম ও জিমেইল লিখুন!'); return; }
-
-    const members = [...(shopData.members || [])];
-    if (!members.some(m => m.email.toLowerCase() === email)) members.push({ name, email });
-    await db.collection('shops').doc(currentShopId).update({ members });
-    await db.collection('invited_emails').doc(email).set({ shopId: currentShopId, name, shopName: shopData.name });
-    document.getElementById('inviteNameInp').value = '';
-    document.getElementById('inviteEmailInp').value = '';
-    showToast(`${name}-কে অ্যাড করা হয়েছে!`);
-  }
-
-  function removeMember(idx) {
-    const members = [...(shopData.members || [])];
-    const m = members[idx];
-    askConfirm(curLang === 'bn' ? 'ইউজার মুছবেন?' : 'Remove User?', `${m.name} (${m.email})`, async () => {
-      members.splice(idx, 1);
-      await db.collection('shops').doc(currentShopId).update({ members });
-      await db.collection('invited_emails').doc(m.email.toLowerCase()).delete().catch(() => {});
-      showToast('ইউজার মুছে ফেলা হয়েছে');
-    });
-  }
-
-  async function joinShopByCode() {
-    const code = document.getElementById('switchShopCodeInp').value.trim().toLowerCase();
-    if (!code) return;
-    const doc = await db.collection('shops').doc(code).get();
-    if (!doc.exists) { showToast('এই কোডের দোকান পাওয়া যায়নি!'); return; }
-    if (currentUserAuth) {
-      await db.collection('users_map').doc(currentUserAuth.uid).set({ shopId: code, email: currentUserAuth.email || '' });
-      localStorage.setItem('ms_shop_uid_' + currentUserAuth.uid, code);
-    }
-    document.getElementById('switchShopCodeInp').value = '';
-    connectToShop(code);
-    showToast('নতুন দোকানে যুক্ত হয়েছেন!');
-  }
-
-  function copyShopCode() {
-    if (navigator.clipboard && currentShopId) {
-      navigator.clipboard.writeText(currentShopId);
-      showToast(`Shop Code "${currentShopId}" copied!`);
-    }
-  }
-
   function switchTab(tab, keepCat = false) {
     activeTab = tab;
     if (tab === 'home') {
@@ -1861,18 +2140,14 @@
       document.getElementById('searchInput').value = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    if (tab === 'cats' && !keepCat) {
-      selectedCatInTab = null;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    if (tab === 'orders') {
-      activeLedgerCustomer = null;
-    }
+    if (tab === 'cats' && !keepCat) { selectedCatInTab = null; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (tab === 'orders') activeLedgerCustomer = null;
+
     ['home', 'cats', 'orders', 'profile'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
       document.getElementById('nav-' + t).classList.toggle('active', t === tab);
     });
-    document.getElementById('fabAdd').style.display = (tab === 'home' || tab === 'cats') ? 'flex' : 'none';
+    document.getElementById('fabAdd').style.display = ((tab === 'home' || tab === 'cats') && canEdit()) ? 'flex' : 'none';
     renderAllViews();
   }
 
@@ -1884,33 +2159,99 @@
 
   function renderAllViews() {
     document.getElementById('eyeBtn').innerHTML = showBuy ? SVG.eye : SVG.eyeOff;
+    applyPermissionUI();
     if (activeTab === 'home') renderHomeView();
     if (activeTab === 'cats') renderCatsTab();
     if (activeTab === 'orders') renderOrdersTable();
     if (activeTab === 'profile') renderProfileTab();
   }
 
-  // ========= CUSTOMER PAIKARI LEDGER AGGREGATOR (#6 & #7) =========
   function getCustomerLedgers() {
     const map = new Map();
     ordersList.forEach(o => {
       const rawName = (o.customer || 'কাস্টমার').trim();
       const key = rawName.toLowerCase();
-      if (!map.has(key)) {
-        map.set(key, { name: rawName, totalBill: 0, totalPaid: 0, dueAmount: 0, entries: [] });
-      }
+      if (!map.has(key)) map.set(key, { name: rawName, totalBill: 0, totalPaid: 0, dueAmount: 0, entries: [] });
       const c = map.get(key);
       const amt = Number(o.price) || 0;
-      if (o.type === 'payment') {
-        c.totalPaid += amt;
-      } else {
-        c.totalBill += amt;
-        if (o.paid) c.totalPaid += amt;
-      }
+      if (o.type === 'payment') c.totalPaid += amt;
+      else { c.totalBill += amt; if (o.paid) c.totalPaid += amt; }
       c.dueAmount = Math.max(0, c.totalBill - c.totalPaid);
       c.entries.push(o);
     });
     return Array.from(map.values()).sort((a, b) => b.dueAmount - a.dueAmount);
+  }
+
+  // ========= 10 A-TO-Z DIFFERENT APP HOME HERO LAYOUTS =========
+  function renderHomeHeroHTML(cats, totalQty, totalVal, tIn, tOut) {
+    const dict = I18N[curLang] || I18N.bn;
+    const sName = esc(shopData.name || 'Bm Telecom');
+    const logo = localStorage.getItem('bm_logo_img');
+    const avHtml = logo ? `<img src="${logo}" alt="Logo" />` : sName.charAt(0).toUpperCase();
+    const tIdx = DESIGN_THEMES.findIndex(t => t.id === curDesign) + 1;
+    const themeLabel = curLang === 'bn' ? `অ্যাপ ${tIdx}` : `App ${tIdx}`;
+    const valStr = `৳${totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+    const statsBlock = `
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-top"><span>${dict.totalItems}</span><span>${SVG.box}</span></div><div class="stat-val">${itemsList.length}</div></div>
+        <div class="stat-card"><div class="stat-top"><span>${dict.categories}</span><span>${SVG.ribbon}</span></div><div class="stat-val">${cats.length}</div></div>
+        <div class="stat-card"><div class="stat-top"><span>${dict.todayIn}</span><span style="color:var(--green);">▲</span></div><div class="stat-val green">${tIn}</div></div>
+        <div class="stat-card"><div class="stat-top"><span>${dict.todayOut}</span><span style="color:var(--orange);">▼</span></div><div class="stat-val orange">${tOut}</div></div>
+      </div>`;
+
+    const valBlock = `
+      <div class="val-card">
+        <div class="val-top">${dict.totalValuation}</div>
+        <div class="val-amount">${valStr}</div>
+        <div class="val-footer">
+          <div><div class="val-sub-lbl">${dict.parts}</div><div class="val-sub-num">${itemsList.length}</div></div>
+          <div><div class="val-sub-lbl">${dict.totalQty}</div><div class="val-sub-num">${totalQty}</div></div>
+          <div><div class="val-sub-lbl">${dict.categories}</div><div class="val-sub-num">${cats.length}</div></div>
+        </div>
+      </div>`;
+
+    const headBlock = `
+      <div class="dash-head">
+        <div class="dash-user">
+          <div class="dash-av">${avHtml}</div>
+          <div>
+            <div class="dash-h-title">${sName}</div>
+            <div class="dash-h-sub">${canEdit() ? 'Admin' : 'Viewer'} · ${sName}</div>
+          </div>
+        </div>
+        <button class="dash-theme-chip" onclick="openThemeStudio()">★ ${themeLabel}</button>
+      </div>`;
+
+    if (curDesign === 't2') {
+      // APP 2: Bento Studio Split Hero
+      return `${headBlock}<div class="bento-split">${valBlock}${statsBlock}</div>`;
+    }
+    if (curDesign === 't3') {
+      // APP 3: Poster Showcase Storefront with 4 Quick Action Buttons
+      return `
+        <div class="poster-hero-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="dash-user">
+              <div class="dash-av">${avHtml}</div>
+              <div><div class="dash-h-title" style="color:#fff;">${sName}</div><div style="font-size:11px; color:rgba(255,255,255,0.8);">${dict.totalValuation}: <b>${valStr}</b></div></div>
+            </div>
+            <button class="dash-theme-chip" onclick="openThemeStudio()">★ ${themeLabel}</button>
+          </div>
+          <div class="quick-action-strip">
+            <button class="qas-btn admin-only" onclick="openForm()">➕<span>নতুন মাল</span></button>
+            <button class="qas-btn" onclick="switchTab('orders')">📒<span>পাইকারি</span></button>
+            <button class="qas-btn" onclick="switchTab('cats')">🗂️<span>ক্যাটাগরি</span></button>
+            <button class="qas-btn" onclick="openThemeStudio()">🎨<span>ডিজাইন</span></button>
+          </div>
+        </div>
+        ${statsBlock}`;
+    }
+    if (curDesign === 't4' || curDesign === 't8') {
+      // APP 4 & APP 8: Compact Ledger / 1-Screen POS
+      return `${headBlock}${statsBlock}${valBlock}`;
+    }
+    return `${headBlock}${statsBlock}${valBlock}`;
   }
 
   function renderHomeView() {
@@ -1921,20 +2262,12 @@
     const tIn = shopData.todayDate === today ? (shopData.todayIn || 0) : 0;
     const tOut = shopData.todayDate === today ? (shopData.todayOut || 0) : 0;
 
-    document.getElementById('dTotalItems').textContent = itemsList.length;
-    document.getElementById('dCatsCount').textContent = cats.length;
-    document.getElementById('dTodayIn').textContent = tIn;
-    document.getElementById('dTodayOut').textContent = tOut;
-    document.getElementById('dValuation').textContent = `৳${totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-    document.getElementById('dValParts').textContent = itemsList.length;
-    document.getElementById('dValQty').textContent = totalQty;
-    document.getElementById('dValCats').textContent = cats.length;
-
     const inDrill = !!(selectedBrand || selectedModel || selectedPartCat);
     document.getElementById('homeDashView').style.display = inDrill ? 'none' : 'block';
     document.getElementById('homeDrillView').style.display = inDrill ? 'block' : 'none';
 
     if (!inDrill) {
+      document.getElementById('homeHeroArea').innerHTML = renderHomeHeroHTML(cats, totalQty, totalVal, tIn, tOut);
       document.getElementById('quickAccessGrid').innerHTML = cats.slice(0, 6).map((c, idx) => renderCatCardHTML(c, idx, false)).join('');
       renderHomeBrandsAndSingles();
       renderHomeSearch();
@@ -1945,16 +2278,19 @@
     const crumbTitle = document.getElementById('homeCrumbTitle');
     const drillTitle = document.getElementById('homeDrillTitle');
     const drillBody = document.getElementById('homeDrillBody');
+    const drillAction = document.getElementById('drillEditAction');
 
     if (selectedBrand && selectedModel && selectedPartCat) {
       crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(selectedModel)}`;
       crumbTitle.textContent = selectedPartCat;
+      drillAction.innerHTML = '';
       const list = itemsList.filter(it => !isSingleItem(it) && it.brand.toLowerCase() === selectedBrand.toLowerCase() && it.model.toLowerCase() === selectedModel.toLowerCase() && it.category.toLowerCase() === selectedPartCat.toLowerCase());
       drillTitle.textContent = `${selectedBrand} ${selectedModel} · ${selectedPartCat} (${list.length})`;
-      drillBody.innerHTML = `<div class="list">${renderItemsHTML(list)}<button class="btn btn-secondary" onclick="openForm(null, {type:'part', brand:selectedBrand, model:selectedModel, category:selectedPartCat})" style="border:1px dashed var(--primary); color:var(--primary);">+ Add ${esc(selectedPartCat)}</button></div>`;
+      drillBody.innerHTML = `<div class="list">${renderItemsHTML(list)}<button class="btn btn-secondary admin-only" onclick="openForm(null, {type:'part', brand:selectedBrand, model:selectedModel, category:selectedPartCat})" style="border:1px dashed var(--primary); color:var(--primary);">+ Add ${esc(selectedPartCat)}</button></div>`;
     } else if (selectedBrand && selectedModel) {
       crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(selectedBrand)}`;
       crumbTitle.textContent = selectedModel;
+      drillAction.innerHTML = `<button class="back-pill" onclick="openGroupEditModal('model', '${esc(selectedBrand)}', '${esc(selectedModel)}')">✎ মডেল এডিট</button>`;
       drillTitle.textContent = `${selectedBrand} ${selectedModel}`;
       const modelItems = itemsList.filter(it => !isSingleItem(it) && it.brand.toLowerCase() === selectedBrand.toLowerCase() && it.model.toLowerCase() === selectedModel.toLowerCase());
       renderedPartCats = [...cats];
@@ -1969,12 +2305,13 @@
               <div class="folder-ico" style="background:${cv.bg}; color:#fff;">${cv.ico}<span class="serial-badge">${idx + 1}</span></div>
               <div style="min-width:0;"><div class="folder-title">${esc(catName)}</div><div class="folder-sub">${esc(sub)}</div></div>
             </div>
-            <span class="${m.length ? 'pill-ok' : 'pill-add'}">${m.length ? stk + ' Pcs' : '+ Add'}</span>
+            <span class="${m.length ? 'pill-ok' : 'pill-add'}">${m.length ? stk + ' Pcs' : (canEdit() ? '+ Add' : '0')}</span>
           </div>`;
       }).join('') + `</div>`;
     } else if (selectedBrand) {
       crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(shopData.name || 'Bm Telecom')}`;
       crumbTitle.textContent = selectedBrand;
+      drillAction.innerHTML = `<button class="back-pill" onclick="openGroupEditModal('brand', '${esc(selectedBrand)}', '')">✎ ব্র্যান্ড এডিট</button>`;
       drillTitle.textContent = `${selectedBrand} Models`;
       const bItems = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase());
       const map = new Map();
@@ -1994,7 +2331,10 @@
               <div class="folder-ico" style="background:${bs.bg}; color:${bs.fg};">${SVG.phone}</div>
               <div style="min-width:0;"><div class="folder-title">${esc(m.name)}</div><div class="folder-sub">${esc(catsStr)} · ${stk} Pcs</div></div>
             </div>
-            <span style="color:var(--muted);">${SVG.chevron}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button class="mini-edit-ico admin-only" onclick="event.stopPropagation(); openGroupEditModal('model', '${esc(selectedBrand)}', '${esc(m.name)}')" title="এডিট/ডিলিট">✎</button>
+              <span style="color:var(--muted);">${SVG.chevron}</span>
+            </div>
           </div>`;
       }).join('') + `</div>`;
     }
@@ -2008,7 +2348,7 @@
     return `
       <div class="qa-card" onclick="openCategoryFromCard(${idx})">
         ${allowEdit ? `
-          <div class="cat-edit-bar">
+          <div class="cat-edit-bar admin-only">
             <button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, -1)" title="আগে নিন">◀</button>
             <button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, 1)" title="পরে নিন">▶</button>
             <button class="cat-mini-btn del" onclick="event.stopPropagation(); deleteCatIdx(${idx})" title="মুছুন">✕</button>
@@ -2038,15 +2378,92 @@
     document.getElementById('homeBrandGrid').innerHTML = renderedBrands.length
       ? renderedBrands.map((b, idx) => {
           const bs = getBrandStyle(b.name);
-          return `<div class="brand-card" onclick="selectBrandIdx(${idx})"><div class="brand-badge" style="background:${bs.bg}; color:${bs.fg};">${esc(bs.code)}</div><div><div style="font-weight:700; font-size:13px;">${esc(b.name)}</div><div style="font-size:11px; color:var(--muted);">${b.models.size} Models · ${b.count} Parts</div></div></div>`;
+          return `
+            <div class="brand-card" onclick="selectBrandIdx(${idx})">
+              <div class="brand-left">
+                <div class="brand-badge" style="background:${bs.bg}; color:${bs.fg};">${esc(bs.code)}</div>
+                <div style="min-width:0;">
+                  <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(b.name)}</div>
+                  <div style="font-size:10px; color:var(--muted);">${b.models.size} Models · ${b.count}</div>
+                </div>
+              </div>
+              <button class="mini-edit-ico admin-only" onclick="event.stopPropagation(); openGroupEditModal('brand', '${esc(b.name)}', '')" title="এডিট বা ডিলিট">✎</button>
+            </div>`;
         }).join('')
-      : `<div class="empty" style="grid-column:1/-1;">No brands yet. Tap + to add!</div>`;
+      : `<div class="empty" style="grid-column:1/-1;">কোনো ব্র্যান্ড নেই।</div>`;
 
     document.getElementById('homeSingleSection').style.display = singles.length ? 'block' : 'none';
     document.getElementById('homeSingleList').innerHTML = renderItemsHTML(singles);
   }
 
-  // ========= HOME SCREEN SEARCH: PAIKARI DUE/PAYMENT + OFFLINE INVENTORY (#7) =========
+  // ========= BRAND & MODEL EDIT / DELETE ALL =========
+  function openGroupEditModal(mode, brand, model) {
+    if (!canEdit()) return;
+    document.getElementById('geMode').value = mode;
+    document.getElementById('geOldBrand').value = brand;
+    document.getElementById('geOldModel').value = model || '';
+    document.getElementById('geNewBrand').value = brand;
+    document.getElementById('geNewModel').value = model || '';
+    document.getElementById('geModelWrap').style.display = mode === 'model' ? 'block' : 'none';
+    document.getElementById('groupEditTitle').textContent = mode === 'brand' ? `ব্র্যান্ড এডিট (${brand})` : `মডেল এডিট (${model})`;
+    document.getElementById('groupEditModal').classList.add('open');
+  }
+
+  async function saveGroupEdit() {
+    const mode = document.getElementById('geMode').value;
+    const oldB = document.getElementById('geOldBrand').value.trim();
+    const oldM = document.getElementById('geOldModel').value.trim();
+    const newB = document.getElementById('geNewBrand').value.trim();
+    const newM = document.getElementById('geNewModel').value.trim();
+    if (!newB || (mode === 'model' && !newM)) { showToast('নাম লিখুন!'); return; }
+
+    closeModal('groupEditModal');
+    const targets = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === oldB.toLowerCase() && (mode === 'brand' || (it.model || '').trim().toLowerCase() === oldM.toLowerCase()));
+    if (!targets.length) return;
+
+    const batch = db ? db.batch() : null;
+    const col = (db && currentShopId) ? db.collection('shops').doc(currentShopId).collection('items') : null;
+    targets.forEach(it => {
+      it.brand = newB;
+      if (mode === 'model') it.model = newM;
+      it.updatedAt = Date.now();
+      if (batch && col) batch.update(col.doc(it.id), { brand: it.brand, model: it.model, updatedAt: it.updatedAt });
+    });
+
+    if (selectedBrand && selectedBrand.toLowerCase() === oldB.toLowerCase()) selectedBrand = newB;
+    if (mode === 'model' && selectedModel && selectedModel.toLowerCase() === oldM.toLowerCase()) selectedModel = newM;
+    saveOfflineSnapshot();
+    renderAllViews();
+    if (batch) await batch.commit().catch(() => {});
+    showToast('নাম পরিবর্তন হয়েছে!');
+  }
+
+  function deleteGroupAll() {
+    const mode = document.getElementById('geMode').value;
+    const oldB = document.getElementById('geOldBrand').value.trim();
+    const oldM = document.getElementById('geOldModel').value.trim();
+    const label = mode === 'brand' ? `${oldB} ব্র্যান্ডের সব পার্টস` : `${oldB} ${oldM} মডেলের সব পার্টস`;
+
+    askConfirm('সবগুলো মুছে ফেলবেন?', label, async () => {
+      closeModal('groupEditModal');
+      const targets = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === oldB.toLowerCase() && (mode === 'brand' || (it.model || '').trim().toLowerCase() === oldM.toLowerCase()));
+      const ids = new Set(targets.map(x => x.id));
+      itemsList = itemsList.filter(x => !ids.has(x.id));
+      if (mode === 'brand') { selectedBrand = null; selectedModel = null; selectedPartCat = null; }
+      else { selectedModel = null; selectedPartCat = null; }
+      saveOfflineSnapshot();
+      renderAllViews();
+
+      if (db && currentShopId && targets.length) {
+        const batch = db.batch();
+        const col = db.collection('shops').doc(currentShopId).collection('items');
+        targets.forEach(it => batch.delete(col.doc(it.id)));
+        await batch.commit().catch(() => {});
+      }
+      showToast('সবগুলো মুছে ফেলা হয়েছে!');
+    });
+  }
+
   function renderHomeSearch() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const area = document.getElementById('homeSearchArea');
@@ -2063,18 +2480,13 @@
       html += `<div class="sec-head"><h3>পাইকারি বাকি ও পরিশোধের হিসাব (${matchedCusts.length})</h3></div>`;
       html += matchedCusts.map(c => {
         const recent = c.entries.slice(0, 4).map(e => {
-          const tag = e.type === 'payment'
-            ? `<span class="status-dot paid">জমা</span>`
-            : `<span class="status-dot ${e.paid ? 'paid' : 'due'}">${e.paid ? 'নগদ' : 'বাকি'}</span>`;
+          const tag = e.type === 'payment' ? `<span class="status-dot paid">জমা</span>` : `<span class="status-dot ${e.paid ? 'paid' : 'due'}">${e.paid ? 'নগদ' : 'বাকি'}</span>`;
           return `<div class="psc-row"><span>${esc(e.item)} ${tag}</span><b>৳${e.price}</b></div>`;
         }).join('');
         return `
           <div class="paikari-search-card" onclick="jumpToCustomerLedger('${esc(c.name)}')">
             <div class="psc-head">
-              <div>
-                <div class="psc-name">${esc(c.name)}</div>
-                <div style="font-size:11px; color:var(--muted);">মোট মাল: ৳${c.totalBill} · পরিশোধ: ৳${c.totalPaid}</div>
-              </div>
+              <div><div class="psc-name">${esc(c.name)}</div><div style="font-size:11px; color:var(--muted);">মোট মাল: ৳${c.totalBill} · পরিশোধ: ৳${c.totalPaid}</div></div>
               <div class="psc-due ${c.dueAmount === 0 ? 'clear' : ''}">${c.dueAmount > 0 ? 'বাকি ৳' + c.dueAmount : 'পরিশোধ ✓'}</div>
             </div>
             <div class="psc-rows">${recent}</div>
@@ -2090,18 +2502,15 @@
     area.innerHTML = html;
   }
 
-  function jumpToCustomerLedger(custName) {
-    switchTab('orders');
-    openCustomerLedger(custName);
-  }
-
+  function jumpToCustomerLedger(custName) { switchTab('orders'); openCustomerLedger(custName); }
   function selectBrandIdx(idx) { selectedBrand = renderedBrands[idx].name; selectedModel = null; selectedPartCat = null; renderHomeView(); }
   function selectModelIdx(idx) { selectedModel = renderedModels[idx].name; selectedPartCat = null; renderHomeView(); }
   function selectPartCatIdx(idx) {
     const cat = renderedPartCats[idx];
     const m = itemsList.filter(it => !isSingleItem(it) && it.brand.toLowerCase() === selectedBrand.toLowerCase() && it.model.toLowerCase() === selectedModel.toLowerCase() && it.category.toLowerCase() === cat.toLowerCase());
     if (m.length) { selectedPartCat = cat; renderHomeView(); }
-    else openForm(null, { type: 'part', brand: selectedBrand, model: selectedModel, category: cat });
+    else if (canEdit()) openForm(null, { type: 'part', brand: selectedBrand, model: selectedModel, category: cat });
+    else showToast('এই পার্টসটি স্টকে নেই');
   }
   function goHomeBack() {
     if (selectedPartCat) selectedPartCat = null;
@@ -2112,11 +2521,12 @@
 
   function renderItemsHTML(list) {
     if (!list.length) return `<div class="empty">কোনো আইটেম পাওয়া যায়নি।</div>`;
+    const editable = canEdit();
     return list.map(it => {
       const single = isSingleItem(it);
       return `
         <div class="item-card">
-          <div class="item-info" onclick="openForm('${esc(it.id)}')">
+          <div class="item-info" onclick="${editable ? `openForm('${esc(it.id)}')` : ''}">
             <div class="item-title">${esc(getItemTitle(it))}</div>
             <div class="badges">
               <span class="badge">${esc(it.category)}</span>
@@ -2128,16 +2538,16 @@
               ${showBuy ? `<span class="buy-price">(Buy: ৳${esc(it.buy)})</span>` : ''}
             </div>
           </div>
-          <div class="stepper">
-            <button class="step-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button>
-            <span class="step-val ${it.stock <= 1 ? 'low' : ''}">${it.stock}</span>
-            <button class="step-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button>
-          </div>
+          ${editable ? `
+            <div class="stepper">
+              <button class="step-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button>
+              <span class="step-val ${it.stock <= 1 ? 'low' : ''}">${it.stock}</span>
+              <button class="step-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button>
+            </div>` : `<span class="pill-ok">${it.stock} Pcs</span>`}
         </div>`;
     }).join('');
   }
 
-  // ========= CATEGORIES: ONE-BY-ONE ADD (#3) & RE-ORDER (#14) =========
   function openCategoryFromCard(idx) {
     if (catEditMode) return;
     selectedCatInTab = getCats()[idx];
@@ -2146,9 +2556,8 @@
   function toggleCatEdit() {
     catEditMode = !catEditMode;
     document.getElementById('catFullGrid').classList.toggle('edit-mode', catEditMode);
-    const btn = document.getElementById('catEditToggleBtn');
     const dict = I18N[curLang] || I18N.bn;
-    btn.textContent = catEditMode ? dict.editDone : dict.reorderEdit;
+    document.getElementById('catEditToggleBtn').textContent = catEditMode ? dict.editDone : dict.reorderEdit;
   }
   function renderCatsTab() {
     const cats = getCats();
@@ -2168,6 +2577,7 @@
   function backToCats() { selectedCatInTab = null; renderCatsTab(); }
 
   function openAddCatModal() {
+    if (!canEdit()) return;
     document.getElementById('newCatNameInp').value = '';
     document.getElementById('catAddModal').classList.add('open');
   }
@@ -2186,6 +2596,7 @@
     }
   }
   async function moveCatIdx(idx, dir) {
+    if (!canEdit()) return;
     const cats = [...getCats()];
     const target = idx + dir;
     if (target < 0 || target >= cats.length) return;
@@ -2196,6 +2607,7 @@
     if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ cats }).catch(() => {});
   }
   function deleteCatIdx(idx) {
+    if (!canEdit()) return;
     const cats = [...getCats()];
     askConfirm(curLang === 'bn' ? 'ক্যাটাগরি মুছবেন?' : 'Delete Category?', cats[idx], async () => {
       cats.splice(idx, 1);
@@ -2228,6 +2640,7 @@
   }
 
   async function changeStock(id, delta) {
+    if (!canEdit()) { showToast('শুধুমাত্র এডমিন পরিবর্তন করতে পারবেন'); return; }
     const it = itemsList.find(i => i.id === id);
     if (!it || it.stock + delta < 0) return;
     it.stock = Number(it.stock) + delta;
@@ -2252,6 +2665,7 @@
   }
 
   function openForm(id = null, prefill = null) {
+    if (!canEdit()) { showToast('এডমিন পারমিশন ছাড়া এডিট করা যাবে না'); return; }
     const cats = getCats();
     document.getElementById('fCategory').innerHTML = cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     const item = id ? itemsList.find(i => i.id === id) : null;
@@ -2273,6 +2687,7 @@
   }
 
   async function saveItem() {
+    if (!canEdit()) return;
     const editId = document.getElementById('editId').value;
     const oldItem = editId ? itemsList.find(x => x.id === editId) : null;
     const category = document.getElementById('fCategory').value;
@@ -2312,6 +2727,7 @@
   }
 
   function deleteItem() {
+    if (!canEdit()) return;
     const id = document.getElementById('editId').value;
     const it = itemsList.find(x => x.id === id);
     if (!id) return;
@@ -2416,7 +2832,7 @@ Return ONLY JSON:
             showToast(`Detected: ${ai.brand} ${ai.model}`);
             openPhonePartsView(ai.brand, ai.model);
             return;
-          } else if (ai.name) {
+          } else if (ai.name && canEdit()) {
             openForm(null, { type: 'single', name: ai.name, category: ai.category, qty: ai.qty, sell_price: ai.sell_price });
             return;
           }
@@ -2450,6 +2866,7 @@ Return ONLY JSON:
   }
 
   function openBulkModal(items) {
+    if (!canEdit()) return;
     bulkItemsTemp = items.map(it => ({
       brand: it.brand || 'Xiaomi', model: it.model || '', category: getCats().includes(it.category) ? it.category : 'Back Shell',
       quality: it.quality || '', qty: Number(it.qty) || 1, sell_price: Number(it.sell_price) || 0, keep: true
@@ -2484,6 +2901,7 @@ Return ONLY JSON:
   }
 
   async function saveBulkItems() {
+    if (!canEdit()) return;
     const toSave = bulkItemsTemp.filter(x => x.keep && x.model.trim());
     if (!toSave.length) { closeModal('bulkModal'); return; }
     const btn = document.getElementById('bulkSaveBtn');
@@ -2554,7 +2972,7 @@ Return ONLY JSON:
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // ========= SMART VOICE PARSER + AUTO ADD & REMOVE (#5) =========
+  // ========= SMART VOICE PARSER + AUTO ADD & REMOVE =========
   function bnToEnDigits(str) { return String(str || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); }
   function normalizePhoneText(str) {
     let s = bnToEnDigits(str).toLowerCase();
@@ -2587,8 +3005,8 @@ Return ONLY JSON:
     return bestScore >= 3 ? best : null;
   }
 
-  // Home Screen Voice Mic: Auto Recognize Name + Add or Remove Stock (or Search!)
   function startHomeVoiceCommand() {
+    if (!canEdit()) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { showToast('কিবোর্ডের মাইক ব্যবহার করুন অথবা সার্চে লিখুন!'); return; }
     const btn = document.getElementById('homeVoiceBtn');
@@ -2609,13 +3027,11 @@ Return ONLY JSON:
       const spoken = (e.results[0][0].transcript || '').trim();
       btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
       homeRecognition = null;
-      if (!spoken) return;
-      await handleHomeVoiceText(spoken);
+      if (spoken) await handleHomeVoiceText(spoken);
     };
     homeRecognition.onerror = () => {
       btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
-      homeRecognition = null;
-      showToast('ভয়েস বোঝা যায়নি — আবার বলুন');
+      homeRecognition = null; showToast('ভয়েস বোঝা যায়নি — আবার বলুন');
     };
     homeRecognition.onend = () => {
       btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
@@ -2643,18 +3059,17 @@ Return ONLY JSON:
         return;
       }
       await changeStock(matchedItem.id, delta);
-      showToast(`ভয়েস ${isRemove ? 'রিমুভ' : 'অ্যাড'}: ${getItemTitle(matchedItem)} (${isRemove ? '-' : '+'}${qty} পিস, মোট: ${matchedItem.stock})`);
+      showToast(`ভয়েস ${isRemove ? 'রিমুভ' : 'অ্যাড'}: ${getItemTitle(matchedItem)} (${isRemove ? '-' : '+'}${qty} পিস)`);
       return;
     }
 
-    // If not matched as Add/Remove inventory, put into Home Search so user sees customer due or items immediately!
     document.getElementById('searchInput').value = cleanName || raw;
     renderHomeSearch();
     showToast(`সার্চ করা হয়েছে: "${cleanName || raw}"`);
   }
 
-  // ========= PAIKARI VOICE ADD / REMOVE / PAYMENT & CUSTOMER LEDGER =========
   function startVoiceOrder() {
+    if (!canEdit()) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { showToast('কিবোর্ডের মাইক বাটন ব্যবহার করুন!'); return; }
     const btn = document.getElementById('micBtn');
@@ -2686,8 +3101,7 @@ Return ONLY JSON:
     recognition.onerror = () => {
       btn.classList.remove('listening');
       lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice';
-      recognition = null;
-      showToast('আবার চেষ্টা করুন বা কিবোর্ডে লিখুন');
+      recognition = null; showToast('আবার চেষ্টা করুন বা কিবোর্ডে লিখুন');
     };
     recognition.onend = () => {
       btn.classList.remove('listening');
@@ -2698,6 +3112,7 @@ Return ONLY JSON:
   }
 
   async function processVoiceOrder() {
+    if (!canEdit()) return;
     if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
     const raw = document.getElementById('voiceOrderInput').value.trim();
     if (!raw) { showToast('আগে মুখে বলুন অথবা লিখুন!'); return; }
@@ -2705,17 +3120,12 @@ Return ONLY JSON:
     const btn = document.getElementById('addVoiceBtn'); btn.disabled = true;
     const tNorm = bnToEnDigits(raw);
 
-    // Check if user wants to REMOVE an existing Paikari order by voice!
     if (/(রিমুভ|বাদ\s*দাও|মুছে\s*দাও|ডিলিট|remove|delete)/i.test(tNorm)) {
       const qWords = normalizePhoneText(tNorm.replace(/(রিমুভ|বাদ\s*দাও|মুছে\s*দাও|ডিলিট|remove|delete|ভাই|সাহেব)/gi, ' ')).split(/\s+/).filter(w => w.length >= 2);
-      const target = ordersList.find(o => {
-        const full = `${o.customer} ${o.item}`.toLowerCase();
-        return qWords.some(w => full.includes(w));
-      });
+      const target = ordersList.find(o => qWords.some(w => `${o.customer} ${o.item}`.toLowerCase().includes(w)));
       if (target) {
         ordersList = ordersList.filter(o => o.id !== target.id);
-        saveOfflineSnapshot();
-        renderOrdersTable();
+        saveOfflineSnapshot(); renderOrdersTable();
         if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(target.id).delete().catch(() => {});
         document.getElementById('voiceOrderInput').value = '';
         btn.disabled = false;
@@ -2730,22 +3140,14 @@ Return ONLY JSON:
     if (gk && navigator.onLine) {
       try {
         const prompt = `Parse this Bengali/Banglish mobile shop wholesale (Paikari) voice command into JSON: "${raw}".
-Rules:
-1) Extract "customer" (clean person name like "অনিক" or "ইমরান").
-2) Extract "item" in clean English or Bengali (e.g. "Poco X3 Pro LCD Display", or "বাকি পরিশোধ" if paying cash towards due).
-3) Extract "qty" (number, default 1) and "price" (number in BDT, 0 if not spoken).
-4) "type": "payment" ONLY if the customer is paying off previous due without buying an item (e.g. "অনিক ভাই ৫০০ টাকা পরিশোধ/জমা দিয়েছে"). Otherwise "order".
-5) "paid": false if due ("বাকি / পরে দিবে"), true if cash/paid ("নগদ / ক্যাশ / পরিশোধ").
-Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type":"order"}`;
+Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type":"order"}
+If paying off due without buying a part, set "type":"payment" and "item":"বাকি পরিশোধ / জমা".`;
         parsed = await callGeminiJSON(prompt, null, gk);
       } catch (e) {}
     }
 
     if (!parsed) {
-      let t = tNorm
-        .replace(/ভাইপো/g, 'ভাই পোকো')
-        .replace(/একটা|একটি/g, '1').replace(/দুইটা|দুইটি/g, '2').replace(/তিনটা|তিনটি/g, '3');
-
+      let t = tNorm.replace(/ভাইপো/g, 'ভাই পোকো').replace(/একটা|একটি/g, '1').replace(/দুইটা|দুইটি/g, '2').replace(/তিনটা|তিনটি/g, '3');
       const isDuePhrase = /(পরে\s*দে|পরে\s*দি|বাকি|বাকিতে|due)/i.test(t);
       const isPayPhrase = /(পরিশোধ|জমা|দিয়েছে|দিছে|পেইড|payment|paid)/i.test(t);
       const isPaidPhrase = !isDuePhrase && (isPayPhrase || /(নগদ|ক্যাশ|cash)/i.test(t));
@@ -2758,16 +3160,11 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
 
       const cm = t.match(/^(.+?)\s*(ভাই|সাহেব|মামা|চাচা)/);
       const partKw = /(ডিসপ্লে|এলসিডি|ব্যাটারি|বেটারি|মাদারবোর্ড|ব্যাকশেল|কেবল|স্যামসাং|রেডমি|শাওমি|পোকো|ভিভো|অপ্পো|রিয়েলমি|display|lcd|battery|motherboard|cable|samsung|redmi|xiaomi|poco|vivo|oppo|realme)/i;
-      if (cm) {
-        customer = cm[1].trim();
-        t = t.slice(cm[0].length).trim();
-      } else {
+      if (cm) { customer = cm[1].trim(); t = t.slice(cm[0].length).trim(); }
+      else {
         const idx = t.search(partKw);
         if (idx > 1) { customer = t.slice(0, idx).trim(); t = t.slice(idx).trim(); }
-        else if (isPayPhrase) {
-          customer = t.replace(/পরিশোধ|জমা|দিয়েছে|দিছে|করেছে|করলো|টাকা|অ্যাড|এড/g, ' ').trim() || 'কাস্টমার';
-          t = '';
-        }
+        else if (isPayPhrase) { customer = t.replace(/পরিশোধ|জমা|দিয়েছে|দিছে|করেছে|করলো|টাকা|অ্যাড|এড/g, ' ').trim() || 'কাস্টমার'; t = ''; }
       }
 
       t = t.replace(/পরে\s*দেবে|পরে\s*দিবে|বাকিতে|বাকি|নগদ|ক্যাশ|টাকা|দিয়ে|দিয়ে|নিয়েছে|নিয়েছে|হয়েছে|হয়েছে|নিবে|পরিশোধ|জমা|করেছে|অ্যাড|এড/g, ' ');
@@ -2785,21 +3182,14 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
 
     const newId = String(Date.now());
     const newEntry = {
-      customer: parsed.customer || 'কাস্টমার',
-      item: parsed.item || raw,
-      qty: Number(parsed.qty) || 1,
-      price: Number(parsed.price) || 0,
-      paid: !!parsed.paid,
-      type: parsed.type || 'order',
-      createdAt: Date.now()
+      customer: parsed.customer || 'কাস্টমার', item: parsed.item || raw,
+      qty: Number(parsed.qty) || 1, price: Number(parsed.price) || 0,
+      paid: !!parsed.paid, type: parsed.type || 'order', createdAt: Date.now()
     };
 
     ordersList.unshift({ id: newId, ...newEntry });
-    saveOfflineSnapshot();
-    renderOrdersTable();
-    if (db && currentShopId) {
-      await db.collection('shops').doc(currentShopId).collection('orders').doc(newId).set(newEntry).catch(() => {});
-    }
+    saveOfflineSnapshot(); renderOrdersTable();
+    if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(newId).set(newEntry).catch(() => {});
     if (document.getElementById('deductStockChk').checked && matched) await changeStock(matched.id, -(Number(parsed.qty) || 1));
 
     document.getElementById('voiceOrderInput').value = '';
@@ -2807,6 +3197,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     showToast(`যুক্ত হয়েছে: ${newEntry.customer} (${newEntry.type === 'payment' ? 'জমা' : (newEntry.paid ? 'নগদ' : 'বাকি')})`);
   }
 
+  // ========= PAIKARI CUSTOMER LEDGER =========
   function setPaikariViewMode(mode) {
     paikariViewMode = mode;
     document.getElementById('paikariModeCustBtn').classList.toggle('active', mode === 'customers');
@@ -2817,10 +3208,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
   }
 
   function renderOrdersTable() {
-    if (activeLedgerCustomer) {
-      renderCustomerLedgerView();
-      return;
-    }
+    if (activeLedgerCustomer) { renderCustomerLedgerView(); return; }
     document.getElementById('paikariMainView').style.display = 'block';
     document.getElementById('paikariCustDetailView').style.display = 'none';
 
@@ -2828,13 +3216,10 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const ledgers = getCustomerLedgers();
     const filteredLedgers = ledgers.filter(c => !q || c.name.toLowerCase().includes(q) || c.entries.some(e => (e.item || '').toLowerCase().includes(q)));
 
-    const totalSales = ledgers.reduce((s, c) => s + c.totalBill, 0);
-    const totalDueAll = ledgers.reduce((s, c) => s + c.dueAmount, 0);
     document.getElementById('ordTotalCount').textContent = ledgers.length;
-    document.getElementById('ordTotalAmount').textContent = '৳' + totalSales;
-    document.getElementById('ordTotalDue').textContent = '৳' + totalDueAll;
+    document.getElementById('ordTotalAmount').textContent = '৳' + ledgers.reduce((s, c) => s + c.totalBill, 0);
+    document.getElementById('ordTotalDue').textContent = '৳' + ledgers.reduce((s, c) => s + c.dueAmount, 0);
 
-    // Customer Due Cards View (#6)
     document.getElementById('paikariCustContainer').innerHTML = filteredLedgers.length
       ? filteredLedgers.map(c => `
           <div class="cust-due-card" onclick="openCustomerLedger('${esc(c.name)}')">
@@ -2851,24 +3236,18 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
           </div>`).join('')
       : `<div class="empty">কোনো পাইকারি হিসাব নেই।</div>`;
 
-    // All Entries Table View
     const list = ordersList.filter(o => !q || `${o.customer} ${o.item}`.toLowerCase().includes(q));
+    const editable = canEdit();
     document.getElementById('ordersTableBody').innerHTML = list.length
       ? list.map(o => {
           const badge = o.type === 'payment' ? `<span class="status-dot paid">জমা</span>` : `<span class="status-dot ${o.paid ? 'paid' : 'due'}">${o.paid ? 'নগদ' : 'বাকি'}</span>`;
-          return `<tr onclick="openOrderModal('${esc(o.id)}')"><td><b>${esc(o.customer)}</b><br>${badge}</td><td>${esc(o.item)}</td><td style="text-align:center;">${o.qty || 1}</td><td style="text-align:right; font-weight:700; color:${(o.paid || o.type === 'payment') ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</td></tr>`;
+          return `<tr onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><td><b>${esc(o.customer)}</b><br>${badge}</td><td>${esc(o.item)}</td><td style="text-align:center;">${o.qty || 1}</td><td style="text-align:right; font-weight:700; color:${(o.paid || o.type === 'payment') ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</td></tr>`;
         }).join('')
       : `<tr><td colspan="4" style="text-align:center; padding:26px; color:var(--muted);">কোনো এন্ট্রি নেই।</td></tr>`;
   }
 
-  function openCustomerLedger(custName) {
-    activeLedgerCustomer = custName;
-    renderCustomerLedgerView();
-  }
-  function closeCustomerLedger() {
-    activeLedgerCustomer = null;
-    renderOrdersTable();
-  }
+  function openCustomerLedger(custName) { activeLedgerCustomer = custName; renderCustomerLedgerView(); }
+  function closeCustomerLedger() { activeLedgerCustomer = null; renderOrdersTable(); }
 
   function renderCustomerLedgerView() {
     document.getElementById('paikariMainView').style.display = 'none';
@@ -2880,13 +3259,14 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     document.getElementById('custLedgerTotalBill').textContent = '৳' + ledger.totalBill;
     document.getElementById('custLedgerTotalPaid').textContent = '৳' + ledger.totalPaid;
 
+    const editable = canEdit();
     document.getElementById('custLedgerList').innerHTML = ledger.entries.length
       ? ledger.entries.map(o => {
           const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString('bn-BD') : '';
           const isPay = o.type === 'payment';
           const tag = isPay ? `<span class="status-dot paid">জমা / পরিশোধ</span>` : `<span class="status-dot ${o.paid ? 'paid' : 'due'}">${o.paid ? 'নগদ' : 'বাকি'}</span>`;
           return `
-            <div class="item-card" onclick="openOrderModal('${esc(o.id)}')">
+            <div class="item-card" onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}">
               <div style="min-width:0;">
                 <div class="item-title">${esc(o.item)}</div>
                 <div class="badges">${tag} <span class="badge muted">${o.qty || 1} পিস</span> ${dt ? `<span class="badge muted">${dt}</span>` : ''}</div>
@@ -2897,30 +3277,24 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
       : `<div class="empty">কোনো হিসাব নেই।</div>`;
   }
 
-  function openQuickPaymentModal() {
-    openOrderModal(null, { customer: activeLedgerCustomer, item: 'বাকি পরিশোধ / জমা', mode: 'payment' });
-  }
-  function openOrderModalForCustomer() {
-    openOrderModal(null, { customer: activeLedgerCustomer, mode: 'due' });
-  }
+  function openQuickPaymentModal() { openOrderModal(null, { customer: activeLedgerCustomer, item: 'বাকি পরিশোধ / জমা', mode: 'payment' }); }
+  function openOrderModalForCustomer() { openOrderModal(null, { customer: activeLedgerCustomer, mode: 'due' }); }
 
   function openOrderModal(id = null, prefill = null) {
+    if (!canEdit()) return;
     const o = id ? ordersList.find(x => x.id === id) : null;
     document.getElementById('editOrdId').value = o ? o.id : '';
     document.getElementById('oCustomer').value = o ? o.customer : (prefill?.customer || '');
     document.getElementById('oItem').value = o ? o.item : (prefill?.item || '');
     document.getElementById('oQty').value = o ? (o.qty || 1) : 1;
     document.getElementById('oPrice').value = o ? o.price : '';
-    if (o) {
-      document.getElementById('oPaid').value = o.type === 'payment' ? 'payment' : (o.paid ? 'paid' : 'due');
-    } else {
-      document.getElementById('oPaid').value = prefill?.mode || 'due';
-    }
+    document.getElementById('oPaid').value = o ? (o.type === 'payment' ? 'payment' : (o.paid ? 'paid' : 'due')) : (prefill?.mode || 'due');
     document.getElementById('delOrdBtn').style.display = o ? 'block' : 'none';
     document.getElementById('orderModal').classList.add('open');
   }
 
   async function saveManualOrder() {
+    if (!canEdit()) return;
     const customer = document.getElementById('oCustomer').value.trim();
     const item = document.getElementById('oItem').value.trim();
     if (!customer || !item) { showToast('নাম ও বিবরণ লিখুন!'); return; }
@@ -2937,33 +3311,27 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const obj = {
       customer, item, qty, price,
       paid: statusVal === 'paid' || statusVal === 'payment',
-      type: statusVal === 'payment' ? 'payment' : 'order',
-      createdAt: Date.now()
+      type: statusVal === 'payment' ? 'payment' : 'order', createdAt: Date.now()
     };
     const idx = ordersList.findIndex(x => x.id === id);
     if (idx >= 0) ordersList[idx] = { id, ...obj };
     else ordersList.unshift({ id, ...obj });
 
-    saveOfflineSnapshot();
-    renderOrdersTable();
-    if (db && currentShopId) {
-      await db.collection('shops').doc(currentShopId).collection('orders').doc(id).set(obj).catch(() => {});
-    }
+    saveOfflineSnapshot(); renderOrdersTable();
+    if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(id).set(obj).catch(() => {});
     showToast('হিসাব সেভ হয়েছে!');
   }
 
   function deleteOrder() {
+    if (!canEdit()) return;
     const id = document.getElementById('editOrdId').value;
     const o = ordersList.find(x => x.id === id);
     if (!id) return;
     askConfirm(curLang === 'bn' ? 'এন্ট্রি মুছে ফেলবেন?' : 'Delete Entry?', o ? `${o.customer} - ${o.item}` : '', async () => {
       closeModal('orderModal');
       ordersList = ordersList.filter(x => x.id !== id);
-      saveOfflineSnapshot();
-      renderOrdersTable();
-      if (db && currentShopId) {
-        await db.collection('shops').doc(currentShopId).collection('orders').doc(id).delete().catch(() => {});
-      }
+      saveOfflineSnapshot(); renderOrdersTable();
+      if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(id).delete().catch(() => {});
       showToast('মুছে ফেলা হয়েছে');
     });
   }
@@ -2985,22 +3353,141 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('কাস্টমারের বিল কপি হয়েছে!'); }
   }
 
-  // ========= PROFILE, BACKUP & ICONS =========
+  // ========= PROFILE: USER RENAME, PERMISSION ON/OFF & SHOP SWITCH =========
   function renderProfileTab() {
     document.getElementById('profShopName').textContent = shopData.name || 'Bm Telecom';
-    document.getElementById('profEmail').textContent = currentUserAuth ? (currentUserAuth.email || '') : 'Offline Mode';
+    document.getElementById('profEmail').textContent = currentUserEmail || (currentUserAuth ? currentUserAuth.email : '') || 'Offline Mode';
+    document.getElementById('profRoleText').textContent = canEdit() ? '🛡️ এডমিন (সব পরিবর্তনের অনুমতি আছে)' : '👁️ ইউজার (শুধু দেখার অনুমতি)';
     document.getElementById('profShopCode').textContent = currentShopId || '-';
 
     const members = shopData.members || [];
-    document.getElementById('membersList').innerHTML = members.map((m, idx) => `
-      <div class="member-row">
-        <div><b>${esc(m.name)}</b><br><span style="font-size:11px; color:var(--muted);">${esc(m.email)}</span></div>
-        ${members.length > 1 ? `<button class="btn btn-danger" style="padding:5px 10px; font-size:11px;" onclick="removeMember(${idx})">✕</button>` : ''}
-      </div>`).join('');
+    const ownerEm = (shopData.ownerEmail || '').toLowerCase();
+    document.getElementById('membersList').innerHTML = members.map((m, idx) => {
+      const isMainOwner = (m.email || '').toLowerCase() === ownerEm;
+      const hasPerm = isMainOwner || !!m.canEdit;
+      return `
+        <div class="member-row">
+          <div style="min-width:0; flex:1;">
+            <b style="font-size:13px;">${esc(m.name)}</b>
+            <span class="role-badge ${hasPerm ? '' : 'viewer'}" style="margin-left:5px;">${isMainOwner ? 'Owner' : (hasPerm ? 'Admin ✓' : 'View Only')}</span>
+            <br><span style="font-size:11px; color:var(--muted);">${esc(m.email)}</span>
+          </div>
+          <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+            <button class="mini-edit-ico" onclick="openMemberRenameModal(${idx})" title="নাম বদলান">✎</button>
+            ${!isMainOwner ? `
+              <button class="back-pill" onclick="toggleMemberPerm(${idx})" style="padding:4px 8px; font-size:10px; ${hasPerm ? 'background:var(--green-soft); color:var(--green);' : 'background:var(--orange-soft); color:var(--orange);'}">
+                ${hasPerm ? '🔓 পারমিশন ✓' : '🔒 অনুমতি দিন'}
+              </button>
+              <button class="btn btn-danger" style="padding:4px 8px; font-size:11px;" onclick="removeMember(${idx})">✕</button>
+            ` : ''}
+          </div>
+        </div>`;
+    }).join('');
 
     const gk = localStorage.getItem('ms_gemini_key') || '';
     document.getElementById('geminiKeyInput').value = gk;
     document.getElementById('aiStatusText').textContent = gk ? '✅ AI Scanner & Voice Active' : '⚪ Not configured yet';
+  }
+
+  async function addMemberByEmail() {
+    if (!canEdit()) return;
+    const name = document.getElementById('inviteNameInp').value.trim();
+    const email = document.getElementById('inviteEmailInp').value.trim().toLowerCase();
+    if (!name || !email || !email.includes('@')) { showToast('সঠিক নাম ও জিমেইল লিখুন!'); return; }
+
+    const members = [...(shopData.members || [])];
+    if (!members.some(m => (m.email || '').toLowerCase() === email)) {
+      members.push({ name, email, canEdit: false });
+    }
+    shopData.members = members;
+    saveOfflineSnapshot(); renderProfileTab();
+    if (db && currentShopId) {
+      await db.collection('shops').doc(currentShopId).update({ members });
+      await db.collection('invited_emails').doc(email).set({ shopId: currentShopId, name, shopName: shopData.name });
+    }
+    document.getElementById('inviteNameInp').value = '';
+    document.getElementById('inviteEmailInp').value = '';
+    showToast(`${name}-কে অ্যাড করা হয়েছে!`);
+  }
+
+  function openMemberRenameModal(idx) {
+    if (!canEdit()) return;
+    const m = (shopData.members || [])[idx];
+    if (!m) return;
+    document.getElementById('renameMemIdx').value = idx;
+    document.getElementById('renameMemInp').value = m.name || '';
+    document.getElementById('memberRenameModal').classList.add('open');
+  }
+
+  async function saveMemberRename() {
+    const idx = Number(document.getElementById('renameMemIdx').value);
+    const newName = document.getElementById('renameMemInp').value.trim();
+    if (!newName) return;
+    const members = [...(shopData.members || [])];
+    if (!members[idx]) return;
+    members[idx].name = newName;
+    closeModal('memberRenameModal');
+    shopData.members = members;
+    saveOfflineSnapshot(); renderProfileTab();
+    if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ members }).catch(() => {});
+    showToast('ইউজারের নাম পরিবর্তন হয়েছে!');
+  }
+
+  async function toggleMemberPerm(idx) {
+    if (!canEdit()) return;
+    const members = [...(shopData.members || [])];
+    if (!members[idx]) return;
+    members[idx].canEdit = !members[idx].canEdit;
+    shopData.members = members;
+    saveOfflineSnapshot(); renderProfileTab();
+    if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ members }).catch(() => {});
+    showToast(members[idx].canEdit ? `${members[idx].name}-কে এডমিন পারমিশন দেওয়া হয়েছে!` : `${members[idx].name} এখন শুধু দেখতে পারবে`);
+  }
+
+  function removeMember(idx) {
+    if (!canEdit()) return;
+    const members = [...(shopData.members || [])];
+    const m = members[idx];
+    askConfirm(curLang === 'bn' ? 'ইউজার মুছবেন?' : 'Remove User?', `${m.name} (${m.email})`, async () => {
+      members.splice(idx, 1);
+      shopData.members = members;
+      saveOfflineSnapshot(); renderProfileTab();
+      if (db && currentShopId) {
+        await db.collection('shops').doc(currentShopId).update({ members });
+        await db.collection('invited_emails').doc((m.email || '').toLowerCase()).delete().catch(() => {});
+      }
+      showToast('ইউজার মুছে ফেলা হয়েছে');
+    });
+  }
+
+  async function joinShopByCode() {
+    const code = document.getElementById('switchShopCodeInp').value.trim().toLowerCase();
+    if (!code || !db) return;
+    const doc = await db.collection('shops').doc(code).get();
+    if (!doc.exists) { showToast('এই কোডের দোকান পাওয়া যায়নি!'); return; }
+    const sData = doc.data();
+    const em = (currentUserEmail || (currentUserAuth && currentUserAuth.email) || '').toLowerCase();
+    if (em && (sData.ownerEmail || '').toLowerCase() !== em) {
+      const members = [...(sData.members || [])];
+      if (!members.some(m => (m.email || '').toLowerCase() === em)) {
+        members.push({ name: em.split('@')[0], email: em, canEdit: false });
+        await db.collection('shops').doc(code).update({ members }).catch(() => {});
+      }
+    }
+    if (currentUserAuth) {
+      await db.collection('users_map').doc(currentUserAuth.uid).set({ shopId: code, email: em }).catch(() => {});
+      localStorage.setItem('ms_shop_uid_' + currentUserAuth.uid, code);
+    }
+    document.getElementById('switchShopCodeInp').value = '';
+    connectToShop(code);
+    showToast('নতুন দোকানে যুক্ত হয়েছেন!');
+  }
+
+  function copyShopCode() {
+    if (navigator.clipboard && currentShopId) {
+      navigator.clipboard.writeText(currentShopId);
+      showToast(`দোকান কোড "${currentShopId}" কপি হয়েছে!`);
+    }
   }
 
   function saveGeminiKey() {
@@ -3017,6 +3504,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
   }
 
   function importBackup(e) {
+    if (!canEdit()) return;
     const f = e.target.files[0]; if (!f) return;
     const r = new FileReader();
     r.onload = async (ev) => {
@@ -3034,8 +3522,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
         }
         if (arr.length) itemsList = arr;
         if (ordArr.length) ordersList = ordArr;
-        saveOfflineSnapshot();
-        renderAllViews();
+        saveOfflineSnapshot(); renderAllViews();
         showToast('ব্যাকআপ রিস্টোর হয়েছে!');
       } catch { showToast('সঠিক ফাইল নয়!'); }
     };
