@@ -17,9 +17,9 @@
   <style>
     :root {
       --bg: #000000;
-      --surface: rgba(12, 16, 26, 0.78);
+      --surface: rgba(12, 16, 26, 0.8);
       --card: rgba(18, 24, 38, 0.72);
-      --card-alt: rgba(28, 36, 56, 0.85);
+      --card-alt: rgba(28, 36, 56, 0.88);
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.12);
@@ -33,344 +33,305 @@
       --orange-soft: rgba(249, 115, 22, 0.16);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.18);
-      --input-bg: rgba(10, 14, 24, 0.84);
-      --nav-bg: rgba(8, 11, 18, 0.9);
+      --input-bg: rgba(10, 14, 24, 0.86);
+      --nav-bg: rgba(8, 11, 18, 0.92);
       --card-blur: 14px;
-      --card-radius: 15px;
-      --btn-radius: 11px;
+      --card-radius: 16px;
+      --btn-radius: 12px;
       --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
-      --poster-dim: 0.48;
-      --card-alpha: 0.68;
-      --font-head: 'Hind Siliguri', sans-serif;
+      --poster-dim: 0.45;
+      --card-alpha: 0.72;
     }
 
-    /* ========= 10 TRULY DIFFERENT A-TO-Z APP ARCHITECTURES ========= */
+    /* ========= 10 COMPLETELY DIFFERENT APP ARCHITECTURES ========= */
 
-    /* APP 1 (t1): Pure Black OLED iOS Glass */
+    /* APP 1 (t1): Pure Black OLED Glass */
     [data-design="t1"] {
       --bg: #000000;
       --surface: rgba(8, 8, 10, var(--card-alpha));
-      --card: rgba(16, 16, 20, var(--card-alpha));
-      --card-alt: rgba(28, 28, 36, 0.9);
+      --card: rgba(16, 16, 22, var(--card-alpha));
+      --card-alt: rgba(28, 28, 38, 0.9);
+      --text: #ffffff; --muted: #9ca3af;
       --border: rgba(255, 255, 255, 0.14);
       --primary: #3b82f6;
-      --accent-grad: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(37, 99, 235, 0.82));
-      --card-radius: 18px;
-      --btn-radius: 22px;
+      --accent-grad: linear-gradient(135deg, #0f172a, #2563eb);
+      --card-radius: 18px; --btn-radius: 20px;
     }
-    [data-design="t1"] .topbar { border-radius: 0 0 18px 18px; margin: 0 6px; border: 1px solid var(--border); border-top: none; }
+    [data-design="t1"] .topbar { margin: 0 8px; border-radius: 0 0 18px 18px; border: 1px solid var(--border); border-top: none; }
 
-    /* APP 2 (t2): Bento Studio App (Asymmetric Split Hero + Floating Dock) */
+    /* APP 2 (t2): CapCut Studio Style (Dark Hero Banner + 2 Giant Action Tiles + Borderless 3-Col Tool Grid) */
     [data-design="t2"] {
-      --bg: #060a12;
-      --surface: rgba(13, 20, 36, var(--card-alpha));
-      --card: rgba(17, 26, 46, var(--card-alpha));
-      --primary: #10b981;
-      --primary-deep: #059669;
-      --primary-soft: rgba(16, 185, 129, 0.18);
-      --accent-grad: linear-gradient(135deg, #065f46, #10b981, #0ea5e9);
-      --card-radius: 22px;
-      --btn-radius: 14px;
+      --bg: #f6f7fb;
+      --surface: rgba(255, 255, 255, var(--card-alpha));
+      --card: rgba(255, 255, 255, var(--card-alpha));
+      --card-alt: #eef2f6;
+      --text: #0f172a; --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.08);
+      --primary: #0f172a;
+      --primary-soft: rgba(15, 23, 42, 0.08);
+      --accent-grad: linear-gradient(135deg, #090d16, #1e293b);
+      --input-bg: #ffffff; --nav-bg: rgba(255,255,255,0.96);
+      --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --poster-dim: 0.18; --card-radius: 16px; --btn-radius: 12px;
     }
-    [data-design="t2"] .bento-split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; padding: 6px 14px; align-items: stretch; }
-    [data-design="t2"] .bento-split .val-card { margin: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
-    [data-design="t2"] .bento-split .val-amount { font-size: 20px; margin: 4px 0; }
-    [data-design="t2"] .bento-split .stat-grid { padding: 0; grid-template-columns: 1fr 1fr; gap: 6px; }
-    [data-design="t2"] .bento-split .stat-card { padding: 7px 8px; display: flex; flex-direction: column; justify-content: center; }
-    [data-design="t2"] .bento-split .stat-top span:last-child { display: none; }
-    [data-design="t2"] .bento-split .stat-val { font-size: 15px; }
-    [data-design="t2"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    [data-design="t2"] .qa-card { text-align: center; padding: 10px 6px; }
-    [data-design="t2"] .qa-top { justify-content: center; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 4px; }
-    [data-design="t2"] .bottom-nav { left: 14px; right: 14px; bottom: 10px; border-radius: 24px; border: 1px solid var(--border); height: 58px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); }
-    [data-design="t2"] .fab { bottom: 80px; border-radius: 20px; }
+    .cc-hero {
+      position: relative; padding: 14px 14px 48px; color: #fff;
+      background: linear-gradient(180deg, rgba(8,12,24,0.88) 0%, rgba(15,23,42,0.95) 100%);
+      border-radius: 0 0 24px 24px; overflow: hidden;
+    }
+    .cc-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0.35; pointer-events: none; }
+    .cc-actions-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 14px; margin-top: -32px; position: relative; z-index: 3; }
+    .cc-big-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 15px 12px; text-align: center; cursor: pointer; box-shadow: 0 8px 24px rgba(15,23,42,0.1);
+      backdrop-filter: blur(var(--card-blur));
+    }
+    .cc-big-ico { width: 34px; height: 34px; border-radius: 10px; margin: 0 auto 7px; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; }
+    .cc-tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; padding: 8px 14px 14px; }
+    .cc-tool-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px; cursor: pointer; padding: 6px 2px; border-radius: 12px; }
+    .cc-tool-item:active { background: var(--primary-soft); }
+    .cc-tool-ico { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--text); background: var(--card); border: 1px solid var(--border); }
 
-    /* APP 3 (t3): Poster Showcase E-Commerce App (Action Strip + Horizontal Stories) */
+    /* APP 3 (t3): Google Play Books Material Style (Top Floating Search Pill + Underline Tabs + Horizontal Carousel) */
     [data-design="t3"] {
-      --bg: #090612;
-      --surface: rgba(20, 14, 34, var(--card-alpha));
-      --card: rgba(26, 18, 44, var(--card-alpha));
-      --primary: #c084fc;
-      --primary-deep: #9333ea;
-      --primary-soft: rgba(192, 132, 252, 0.2);
-      --accent-grad: linear-gradient(135deg, #6b21a8, #c026d3, #ec4899);
-      --card-radius: 20px;
-      --btn-radius: 26px;
+      --bg: #ffffff;
+      --surface: rgba(255, 255, 255, var(--card-alpha));
+      --card: rgba(248, 250, 252, var(--card-alpha));
+      --card-alt: #f1f5f9;
+      --text: #1f2937; --muted: #5f6368;
+      --border: rgba(0, 0, 0, 0.08);
+      --primary: #0b57d0;
+      --primary-soft: #d3e3fd;
+      --accent-grad: linear-gradient(135deg, #0b57d0, #1a73e8);
+      --input-bg: #eef2f8; --nav-bg: rgba(243, 246, 252, 0.96);
+      --card-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      --poster-dim: 0.14; --card-radius: 16px; --btn-radius: 24px;
     }
-    [data-design="t3"] .poster-hero-box {
-      margin: 8px 14px; border-radius: 20px; padding: 14px; border: 1px solid rgba(255,255,255,0.2);
-      background: linear-gradient(135deg, rgba(88,28,135,0.72), rgba(15,23,42,0.75));
-      backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(147,51,234,0.25);
+    .gp-top-wrap { padding: 10px 14px 0; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 25; backdrop-filter: blur(14px); }
+    .gp-search-pill {
+      display: flex; align-items: center; gap: 8px; background: var(--input-bg);
+      border-radius: 28px; padding: 5px 7px 5px 14px; border: 1px solid var(--border);
     }
-    [data-design="t3"] .quick-action-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-    [data-design="t3"] .qas-btn {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); color: #fff;
-      border-radius: 14px; padding: 8px 4px; font-size: 10px; font-weight: 700; cursor: pointer;
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    [data-design="t3"] .qa-grid { display: flex; overflow-x: auto; gap: 9px; padding: 4px 14px 10px; scrollbar-width: none; }
-    [data-design="t3"] .qa-grid::-webkit-scrollbar { display: none; }
-    [data-design="t3"] .qa-card { min-width: 128px; flex-shrink: 0; }
-    [data-design="t3"] .brand-grid { display: flex; overflow-x: auto; gap: 9px; scrollbar-width: none; }
-    [data-design="t3"] .brand-card { min-width: 160px; flex-shrink: 0; }
+    .gp-search-pill input { border: none; background: transparent; padding: 6px 0; font-size: 13px; color: var(--text); outline: none; flex: 1; }
+    .gp-tabs-row { display: flex; gap: 18px; overflow-x: auto; padding: 10px 4px 0; scrollbar-width: none; }
+    .gp-tabs-row::-webkit-scrollbar { display: none; }
+    .gp-tab { border: none; background: none; font-size: 13px; font-weight: 700; color: var(--muted); padding: 0 2px 9px; cursor: pointer; white-space: nowrap; border-bottom: 3px solid transparent; }
+    .gp-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .gp-carousel { display: flex; gap: 10px; overflow-x: auto; padding: 6px 14px 12px; scrollbar-width: none; }
+    .gp-carousel::-webkit-scrollbar { display: none; }
+    .gp-poster-card { min-width: 118px; max-width: 118px; flex-shrink: 0; cursor: pointer; }
+    .gp-poster-cover { height: 122px; border-radius: 14px; padding: 11px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 14px rgba(0,0,0,0.14); }
 
-    /* APP 4 (t4): Tally / Hisab Khata Business Ledger App (Sharp Tabular UI) */
+    /* APP 4 (t4): Xiaomi Themes Store Style (Segmented Tabs + 5 Colorful Shortcuts + 3-Col Tall Cards) */
     [data-design="t4"] {
-      --bg: #0c121e;
-      --surface: rgba(16, 25, 42, var(--card-alpha));
-      --card: rgba(20, 31, 52, var(--card-alpha));
-      --border: rgba(56, 189, 248, 0.22);
-      --primary: #0ea5e9;
-      --primary-deep: #0284c7;
-      --primary-soft: rgba(14, 165, 233, 0.18);
-      --accent-grad: linear-gradient(90deg, #0369a1, #0ea5e9);
-      --card-radius: 5px;
-      --btn-radius: 5px;
-      --font-head: 'JetBrains Mono', 'Hind Siliguri', monospace;
+      --bg: #f4f4f6;
+      --surface: rgba(255, 255, 255, var(--card-alpha));
+      --card: rgba(255, 255, 255, var(--card-alpha));
+      --card-alt: #eceef2;
+      --text: #111827; --muted: #6b7280;
+      --border: rgba(0, 0, 0, 0.06);
+      --primary: #f97316;
+      --primary-soft: rgba(249, 115, 22, 0.14);
+      --accent-grad: linear-gradient(135deg, #ea580c, #f97316);
+      --input-bg: #ebedf0; --nav-bg: rgba(255, 255, 255, 0.96);
+      --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      --poster-dim: 0.16; --card-radius: 14px; --btn-radius: 20px;
     }
-    [data-design="t4"] .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    [data-design="t4"] .stat-card { padding: 7px 5px; border-left: 3px solid var(--primary); text-align: left; }
-    [data-design="t4"] .stat-top { font-size: 9px; }
-    [data-design="t4"] .stat-top span:last-child { display: none; }
-    [data-design="t4"] .stat-val { font-size: 15px; font-family: 'JetBrains Mono', monospace; }
-    [data-design="t4"] .qa-grid { grid-template-columns: 1fr; gap: 4px; }
-    [data-design="t4"] .qa-card { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-left: 3px solid var(--primary); }
-    [data-design="t4"] .qa-top { margin-bottom: 0; gap: 9px; align-items: center; }
-    [data-design="t4"] .qa-top-price, [data-design="t4"] .qa-meta br { display: none; }
-    [data-design="t4"] .brand-grid { grid-template-columns: 1fr; gap: 5px; }
-    [data-design="t4"] .nav-pill { border-radius: 4px; }
+    .mi-shortcut-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 8px 12px 10px; }
+    .mi-sc-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; border: none; background: none; color: var(--text); font-size: 10px; font-weight: 700; cursor: pointer; padding: 0; }
+    .mi-sc-ico { width: 42px; height: 42px; border-radius: 14px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.12); }
+    .mi-tall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 4px 14px 12px; }
+    .mi-tall-card { border-radius: 13px; overflow: hidden; background: var(--card); border: 1px solid var(--border); cursor: pointer; box-shadow: var(--card-shadow); }
+    .mi-tall-top { height: 84px; padding: 9px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    .mi-tall-bot { padding: 7px 8px; }
 
-    /* APP 5 (t5): Neon Cyber Tech App (Chamfered Corners + HUD Glow + Orbitron) */
+    /* APP 5 (t5): Neon Cyber HUD App (Chamfered Cut Corners + Glowing HUD Bars + Orbitron) */
     [data-design="t5"] {
       --bg: #03040a;
       --surface: rgba(7, 11, 24, var(--card-alpha));
       --card: rgba(9, 14, 32, var(--card-alpha));
-      --border: rgba(34, 211, 238, 0.42);
+      --card-alt: rgba(16, 24, 52, 0.9);
+      --text: #ecfeff; --muted: #7dd3fc;
+      --border: rgba(34, 211, 238, 0.45);
       --primary: #22d3ee;
-      --primary-deep: #0891b2;
       --primary-soft: rgba(34, 211, 238, 0.16);
       --accent-grad: linear-gradient(135deg, #0891b2, #c026d3);
-      --card-radius: 2px;
-      --btn-radius: 2px;
-      --font-head: 'Orbitron', 'Hind Siliguri', sans-serif;
+      --input-bg: rgba(5, 8, 20, 0.92); --nav-bg: rgba(4, 6, 16, 0.95);
+      --card-radius: 2px; --btn-radius: 2px;
+      --card-shadow: 0 0 18px rgba(34, 211, 238, 0.16);
     }
     [data-design="t5"] .stat-card, [data-design="t5"] .val-card, [data-design="t5"] .qa-card, [data-design="t5"] .brand-card, [data-design="t5"] .item-card {
       clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
-      box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
     }
-    [data-design="t5"] .stat-val, [data-design="t5"] .val-amount, [data-design="t5"] .dash-h-title, [data-design="t5"] .topbar-title {
-      font-family: var(--font-head); letter-spacing: 0.5px; text-shadow: 0 0 10px rgba(34,211,238,0.4);
+    [data-design="t5"] .stat-val, [data-design="t5"] .val-amount, [data-design="t5"] .topbar-title {
+      font-family: 'Orbitron', 'Hind Siliguri', sans-serif; text-shadow: 0 0 10px rgba(34,211,238,0.45);
     }
-    [data-design="t5"] .fab { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+    .hud-bar-track { height: 5px; background: rgba(255,255,255,0.1); margin-top: 6px; overflow: hidden; }
+    .hud-bar-fill { height: 100%; background: linear-gradient(90deg, #22d3ee, #c026d3); }
 
-    /* APP 6 (t6): Clean Minimalist Corporate App (Crisp Airy White) */
+    /* APP 6 (t6): Apple iOS Minimalist App (Inset Grouped List Rows - Zero Cluttered Boxes!) */
     [data-design="t6"] {
-      --bg: #f1f5f9;
+      --bg: #f2f2f7;
       --surface: rgba(255, 255, 255, var(--card-alpha));
       --card: rgba(255, 255, 255, var(--card-alpha));
-      --card-alt: rgba(241, 245, 249, 0.94);
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: rgba(15, 23, 42, 0.08);
-      --primary: #1e40af;
-      --primary-deep: #1e3a8a;
-      --primary-soft: rgba(30, 64, 175, 0.1);
-      --accent-grad: linear-gradient(135deg, #0f172a, #1e40af);
-      --input-bg: rgba(248, 250, 252, 0.95);
-      --nav-bg: rgba(255, 255, 255, 0.95);
-      --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
-      --poster-dim: 0.18;
-      --card-radius: 16px;
-      --btn-radius: 10px;
+      --card-alt: #e5e5ea;
+      --text: #000000; --muted: #6c6c70;
+      --border: rgba(60, 60, 67, 0.12);
+      --primary: #007aff;
+      --primary-soft: rgba(0, 122, 255, 0.12);
+      --accent-grad: linear-gradient(135deg, #007aff, #5856d6);
+      --input-bg: rgba(118, 118, 128, 0.12); --nav-bg: rgba(249, 249, 249, 0.88);
+      --card-shadow: none; --poster-dim: 0.15; --card-radius: 14px; --btn-radius: 12px;
     }
-    [data-design="t6"] .topbar { box-shadow: 0 2px 12px rgba(15,23,42,0.05); }
-    [data-design="t6"] .stat-card { border: none; border-bottom: 2px solid var(--primary); }
+    .ios-group { margin: 6px 14px 12px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); overflow: hidden; backdrop-filter: blur(var(--card-blur)); }
+    .ios-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .ios-row:last-child { border-bottom: none; }
+    .ios-row:active { background: var(--primary-soft); }
+    .ios-ico { width: 30px; height: 30px; border-radius: 8px; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
-    /* APP 7 (t7): Royal Gold Luxury Boutique App (Serif + Gold Frames) */
+    /* APP 7 (t7): Royal Gold Boutique (Espresso Black + 24K Gold Frames + Serif) */
     [data-design="t7"] {
       --bg: #0b0907;
-      --surface: rgba(22, 18, 13, var(--card-alpha));
-      --card: rgba(28, 22, 16, var(--card-alpha));
-      --border: rgba(245, 158, 11, 0.36);
+      --surface: rgba(20, 16, 11, var(--card-alpha));
+      --card: rgba(26, 21, 15, var(--card-alpha));
+      --card-alt: #2d2418;
+      --text: #fef3c7; --muted: #d6b87c;
+      --border: rgba(251, 191, 36, 0.35);
       --primary: #fbbf24;
-      --primary-deep: #d97706;
       --primary-soft: rgba(251, 191, 36, 0.16);
       --accent-grad: linear-gradient(135deg, #78350f, #d97706, #fbbf24);
-      --card-radius: 12px;
-      --btn-radius: 8px;
-      --font-head: 'Playfair Display', 'Hind Siliguri', serif;
+      --input-bg: rgba(16, 13, 9, 0.9); --nav-bg: rgba(14, 11, 8, 0.95);
+      --card-radius: 12px; --btn-radius: 8px;
     }
-    [data-design="t7"] .dash-h-title, [data-design="t7"] .topbar-title { font-family: var(--font-head); color: #fde68a; }
-    [data-design="t7"] .dash-head { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-    [data-design="t7"] .dash-user { flex-direction: column; }
-    [data-design="t7"] .val-card { border: 1.5px solid #fbbf24; color: #fff; }
-    [data-design="t7"] .fab { color: #000; font-weight: 800; }
+    .royal-banner { margin: 10px 14px; padding: 16px; border: 1.5px solid #fbbf24; border-radius: 14px; text-align: center; background: radial-gradient(circle at top, rgba(251,191,36,0.18), rgba(20,16,11,0.88)); box-shadow: inset 0 0 0 3px rgba(251,191,36,0.12); }
+    .royal-banner h2 { margin: 4px 0 2px; font-family: 'Playfair Display', 'Hind Siliguri', serif; color: #fde68a; font-size: 21px; }
 
-    /* APP 8 (t8): Ultra-Compact One-Screen POS App (Max Data Density) */
+    /* APP 8 (t8): Tally / Business Accounting Khata App (Joined Ledger Grid + Flat Spreadsheet Rows) */
     [data-design="t8"] {
-      --bg: #050811;
-      --surface: rgba(12, 18, 32, var(--card-alpha));
-      --card: rgba(16, 24, 42, var(--card-alpha));
-      --primary: #818cf8;
-      --primary-deep: #4f46e5;
-      --primary-soft: rgba(129, 140, 248, 0.18);
-      --accent-grad: linear-gradient(135deg, #312e81, #4f46e5);
-      --card-radius: 10px;
-      --btn-radius: 9px;
+      --bg: #0a101d;
+      --surface: rgba(15, 23, 42, var(--card-alpha));
+      --card: rgba(20, 30, 50, var(--card-alpha));
+      --card-alt: #1e293b;
+      --text: #f1f5f9; --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.24);
+      --primary: #0ea5e9;
+      --primary-soft: rgba(14, 165, 233, 0.16);
+      --accent-grad: linear-gradient(90deg, #0369a1, #0284c7);
+      --input-bg: #0f172a; --nav-bg: #0f172a;
+      --card-radius: 4px; --btn-radius: 4px;
     }
-    [data-design="t8"] .dash-head { padding: 6px 14px 2px; }
-    [data-design="t8"] .stat-grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    [data-design="t8"] .stat-card { padding: 6px 4px; text-align: center; }
-    [data-design="t8"] .stat-top { font-size: 9px; justify-content: center; }
-    [data-design="t8"] .stat-top span:last-child { display: none; }
-    [data-design="t8"] .stat-val { font-size: 14px; margin-top: 2px; }
-    [data-design="t8"] .val-card { padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; }
-    [data-design="t8"] .val-amount { font-size: 18px; margin: 0; }
-    [data-design="t8"] .val-footer { border-top: none; padding-top: 0; gap: 10px; display: flex; }
-    [data-design="t8"] .qa-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    [data-design="t8"] .qa-card { padding: 7px; }
-    [data-design="t8"] .qa-ico { width: 26px; height: 26px; }
-    [data-design="t8"] .qa-bottom-price { display: none; }
+    .tally-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin: 8px 14px; border: 1px solid var(--border); background: var(--card); }
+    .tally-cell { padding: 8px 5px; border-right: 1px solid var(--border); text-align: center; }
+    .tally-cell:last-child { border-right: none; }
+    .tally-ledger { margin: 4px 14px 10px; border: 1px solid var(--border); background: var(--card); }
+    .tally-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 13px; }
+    .tally-row:nth-child(even) { background: rgba(255,255,255,0.03); }
+    .tally-row:last-child { border-bottom: none; }
 
-    /* APP 9 (t9): Soft 3D Claymorphic / Neumorphic App (Squishy Tactile 3D) */
+    /* APP 9 (t9): Soft 3D Clay / Tactile Bubble App (Chunky 3D Pill Shadows + Round Bubble Icons) */
     [data-design="t9"] {
-      --bg: #161b29;
-      --surface: rgba(25, 31, 46, var(--card-alpha));
-      --card: rgba(28, 35, 52, var(--card-alpha));
-      --border: rgba(255, 255, 255, 0.05);
+      --bg: #171c2b;
+      --surface: rgba(26, 32, 48, var(--card-alpha));
+      --card: rgba(30, 37, 56, var(--card-alpha));
+      --card-alt: #28324d;
+      --text: #f8fafc; --muted: #9aa8c7;
+      --border: rgba(255, 255, 255, 0.06);
       --primary: #38bdf8;
-      --primary-deep: #0284c7;
       --primary-soft: rgba(56, 189, 248, 0.18);
       --accent-grad: linear-gradient(145deg, #0ea5e9, #6366f1);
-      --card-radius: 26px;
-      --btn-radius: 20px;
-      --card-shadow: 7px 7px 16px rgba(0, 0, 0, 0.52), -5px -5px 12px rgba(255, 255, 255, 0.045), inset 0 1px 1px rgba(255,255,255,0.08);
+      --input-bg: #1c2235; --nav-bg: rgba(23, 28, 43, 0.94);
+      --card-radius: 26px; --btn-radius: 24px;
+      --card-shadow: 8px 8px 18px rgba(0, 0, 0, 0.55), -5px -5px 12px rgba(255, 255, 255, 0.05), inset 0 1px 1px rgba(255,255,255,0.1);
     }
-    [data-design="t9"] .t-btn, [data-design="t9"] .step-btn, [data-design="t9"] .btn {
-      box-shadow: 3px 3px 8px rgba(0,0,0,0.4), -2px -2px 6px rgba(255,255,255,0.04);
-    }
+    [data-design="t9"] .qa-ico, [data-design="t9"] .brand-badge { border-radius: 50%; box-shadow: inset 0 -3px 6px rgba(0,0,0,0.35), 0 4px 10px rgba(0,0,0,0.3); }
 
-    /* APP 10 (t10): Sunset Dynamic Pill App (Floating Top & Bottom Bars + Gradient Cards) */
+    /* APP 10 (t10): Split-Rail Sidebar App (Vertical Category Rail on Left + Main View on Right + Floating Capsule Dock) */
     [data-design="t10"] {
-      --bg: #12081f;
-      --surface: rgba(30, 15, 48, var(--card-alpha));
-      --card: rgba(38, 19, 60, var(--card-alpha));
+      --bg: #11081c;
+      --surface: rgba(28, 15, 45, var(--card-alpha));
+      --card: rgba(35, 19, 56, var(--card-alpha));
+      --card-alt: #341b54;
+      --text: #fdf4ff; --muted: #d8b4fe;
       --border: rgba(244, 114, 182, 0.28);
       --primary: #fb7185;
-      --primary-deep: #e11d48;
       --primary-soft: rgba(251, 113, 133, 0.2);
       --accent-grad: linear-gradient(135deg, #e11d48, #9333ea, #4f46e5);
-      --card-radius: 22px;
-      --btn-radius: 30px;
+      --input-bg: rgba(22, 11, 36, 0.9); --nav-bg: rgba(24, 12, 40, 0.94);
+      --card-radius: 20px; --btn-radius: 28px;
     }
-    [data-design="t10"] .topbar { margin: 8px 12px 0; border-radius: 30px; border: 1px solid var(--border); top: 8px; }
-    [data-design="t10"] .bottom-nav { left: 16px; right: 16px; bottom: 12px; border-radius: 32px; border: 1px solid var(--border); height: 58px; }
-    [data-design="t10"] .fab { bottom: 82px; border-radius: 30px; }
+    .split-shell { display: flex; gap: 8px; padding: 6px 10px 6px 8px; align-items: flex-start; }
+    .split-rail {
+      width: 62px; flex-shrink: 0; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 7px 4px; display: flex; flex-direction: column; gap: 7px;
+      position: sticky; top: 58px; max-height: calc(100vh - 140px); overflow-y: auto; scrollbar-width: none;
+    }
+    .split-rail::-webkit-scrollbar { display: none; }
+    .rail-btn {
+      border: none; background: none; color: var(--muted); font-size: 9px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 12px; cursor: pointer; text-align: center;
+    }
+    .rail-btn.active, .rail-btn:active { background: var(--primary-soft); color: var(--primary); }
+    .rail-ico { width: 32px; height: 32px; border-radius: 10px; color: #fff; display: flex; align-items: center; justify-content: center; }
+    .split-main { flex: 1; min-width: 0; }
+    [data-design="t10"] .bottom-nav { left: 16px; right: 16px; bottom: 10px; border-radius: 32px; border: 1px solid var(--border); height: 56px; }
+    [data-design="t10"] .fab { bottom: 78px; border-radius: 30px; }
 
-    /* Light Mode Override (when user clicks topbar Sun/Moon) */
-    [data-theme="light"]:not([data-design="t6"]) {
-      --bg: #f1f5f9;
-      --surface: rgba(255, 255, 255, var(--card-alpha));
-      --card: rgba(255, 255, 255, var(--card-alpha));
-      --card-alt: rgba(248, 250, 252, 0.94);
-      --text: #0f172a;
-      --muted: #475569;
-      --border: rgba(15, 23, 42, 0.12);
-      --input-bg: rgba(248, 250, 252, 0.95);
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --card-shadow: 0 5px 18px rgba(15, 23, 42, 0.08);
-      --poster-dim: 0.22;
+    /* Optional Manual Light/Dark Inverter ONLY when user clicks topbar Sun/Moon */
+    [data-theme="light"].manual-theme-override {
+      --bg: #f1f5f9; --surface: rgba(255,255,255,0.88); --card: rgba(255,255,255,0.85);
+      --text: #0f172a; --muted: #475569; --border: rgba(15,23,42,0.12); --input-bg: #f8fafc; --nav-bg: rgba(255,255,255,0.95);
+    }
+    [data-theme="dark"].manual-theme-override {
+      --bg: #070b14; --surface: rgba(15,23,42,0.85); --card: rgba(20,29,49,0.8);
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(255,255,255,0.14); --input-bg: #0b1222; --nav-bg: rgba(12,18,32,0.94);
     }
 
     /* ========= ROLE / PERMISSION LOCK ========= */
     .read-only-mode .admin-only { display: none !important; }
-    .role-badge {
-      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px;
-      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    .role-badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border); white-space: nowrap; }
     .role-badge.viewer { background: var(--orange-soft); color: var(--orange); }
 
     * { box-sizing: border-box; font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding-bottom: 138px; min-height: 100vh; position: relative;
-      transition: background 0.25s, color 0.25s;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 136px; min-height: 100vh; position: relative; transition: background 0.25s, color 0.25s; }
 
     /* Background Poster & Watermark Logo */
     #appBgLayer { position: fixed; inset: 0; z-index: -3; background-color: var(--bg); background-size: cover; background-position: center; background-repeat: no-repeat; transition: background-image 0.3s ease; }
     #appBgOverlay { position: fixed; inset: 0; z-index: -2; background: rgba(0, 0, 0, var(--poster-dim)); pointer-events: none; }
-    [data-theme="light"] #appBgOverlay { background: rgba(255, 255, 255, var(--poster-dim)); }
+    [data-design="t2"] #appBgOverlay, [data-design="t3"] #appBgOverlay, [data-design="t4"] #appBgOverlay, [data-design="t6"] #appBgOverlay { background: rgba(255, 255, 255, var(--poster-dim)); }
     #appBgLogo { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: flex; align-items: center; justify-content: center; opacity: 0.13; overflow: hidden; }
     #appBgLogo img { max-width: 68%; max-height: 45%; object-fit: contain; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.4)); }
 
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    /* Topbar */
-    .topbar {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 9px 12px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 25;
-      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-    }
+    /* Standard Topbar */
+    .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 25; backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur)); }
     .topbar-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
-    .topbar-logo-mini {
-      width: 30px; height: 30px; border-radius: 9px; overflow: hidden;
-      background: var(--accent-grad); color: #fff; font-weight: 800; font-size: 13px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer;
-    }
+    .topbar-logo-mini { width: 30px; height: 30px; border-radius: 9px; overflow: hidden; background: var(--accent-grad); color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; }
     .topbar-logo-mini img { width: 100%; height: 100%; object-fit: cover; }
     .topbar-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .offline-pill {
-      font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px;
-      background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(249,115,22,0.35);
-      display: none; white-space: nowrap;
-    }
+    .offline-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(249,115,22,0.35); display: none; white-space: nowrap; }
     .offline-pill.show { display: inline-flex; align-items: center; gap: 3px; }
     .topbar-actions { display: flex; align-items: center; gap: 5px; }
-    .t-btn {
-      background: var(--card); border: 1px solid var(--border); color: var(--text);
-      height: 31px; padding: 0 9px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
-      backdrop-filter: blur(8px);
-    }
+    .t-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); height: 31px; padding: 0 9px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; backdrop-filter: blur(8px); }
     .t-btn.icon-only { width: 31px; padding: 0; }
 
-    /* Compact Dashboard Header & Boxes */
+    /* Shared Compact Dashboard & Cards */
     .dash-head { padding: 10px 14px 4px; display: flex; align-items: center; justify-content: space-between; }
     .dash-user { display: flex; align-items: center; gap: 10px; }
-    .dash-av {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--accent-grad);
-      color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); overflow: hidden; flex-shrink: 0;
-    }
+    .dash-av { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-grad); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); overflow: hidden; flex-shrink: 0; }
     .dash-av img { width: 100%; height: 100%; object-fit: cover; }
     .dash-h-title { font-size: 17px; font-weight: 700; line-height: 1.1; }
     .dash-h-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
-    .dash-theme-chip {
-      background: var(--card); border: 1px solid var(--border); color: var(--primary);
-      padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; gap: 4px; backdrop-filter: blur(var(--card-blur));
-    }
+    .dash-theme-chip { background: var(--card); border: 1px solid var(--border); color: var(--primary); padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 4px 14px; }
-    .stat-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 8px 10px; box-shadow: var(--card-shadow);
-      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-    }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 8px 10px; box-shadow: var(--card-shadow); backdrop-filter: blur(var(--card-blur)); }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--muted); font-weight: 600; }
     .stat-val { font-size: 17px; font-weight: 700; margin-top: 3px; line-height: 1.05; }
     .stat-val.green { color: var(--green); }
     .stat-val.orange { color: var(--orange); }
 
-    .val-card {
-      margin: 7px 14px; border-radius: var(--card-radius); padding: 11px 14px; color: #fff;
-      position: relative; overflow: hidden; background: var(--accent-grad);
-      border: 1px solid rgba(255,255,255,0.18); box-shadow: var(--card-shadow);
-      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-    }
+    .val-card { margin: 7px 14px; border-radius: var(--card-radius); padding: 11px 14px; color: #fff; position: relative; overflow: hidden; background: var(--accent-grad); border: 1px solid rgba(255,255,255,0.18); box-shadow: var(--card-shadow); }
     .val-card::after { content: ""; position: absolute; width: 100px; height: 100px; border-radius: 50%; background: rgba(255,255,255,0.09); top: -38px; right: -25px; pointer-events: none; }
     .val-top { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.92; text-transform: uppercase; }
     .val-amount { font-size: 21px; font-weight: 700; margin: 3px 0 8px; line-height: 1.1; }
@@ -378,30 +339,17 @@
     .val-sub-lbl { font-size: 10px; opacity: 0.85; }
     .val-sub-num { font-size: 13px; font-weight: 700; margin-top: 1px; }
 
-    /* Search & Scan */
     .search-panel { margin: 8px 14px; display: flex; gap: 7px; }
-    .search-box {
-      flex: 1; display: flex; align-items: center; gap: 7px;
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--btn-radius); padding: 0 11px;
-      backdrop-filter: blur(var(--card-blur));
-    }
+    .search-box { flex: 1; display: flex; align-items: center; gap: 7px; background: var(--card); border: 1px solid var(--border); border-radius: var(--btn-radius); padding: 0 11px; backdrop-filter: blur(var(--card-blur)); }
     .search-box:focus-within { border-color: var(--primary); }
     .search-box input { border: none; background: transparent; color: var(--text); padding: 9px 0; font-size: 13px; outline: none; width: 100%; }
-    .scan-btn {
-      background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: var(--btn-radius);
-      padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; gap: 5px; white-space: nowrap;
-    }
+    .scan-btn { background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: var(--btn-radius); padding: 0 12px; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
 
     .sec-head { padding: 8px 14px 5px; display: flex; justify-content: space-between; align-items: center; }
     .sec-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
     .link-btn { background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; padding: 0; }
 
-    .paikari-search-card {
-      background: var(--card); border: 1px solid var(--primary); border-radius: var(--card-radius);
-      padding: 11px 13px; margin: 0 14px 10px; backdrop-filter: blur(var(--card-blur));
-      box-shadow: var(--card-shadow); cursor: pointer;
-    }
+    .paikari-search-card { background: var(--card); border: 1px solid var(--primary); border-radius: var(--card-radius); padding: 11px 13px; margin: 0 14px 10px; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); cursor: pointer; }
     .psc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
     .psc-name { font-size: 14px; font-weight: 700; color: var(--text); }
     .psc-due { font-size: 12px; font-weight: 800; color: var(--orange); background: var(--orange-soft); padding: 3px 9px; border-radius: 8px; }
@@ -409,16 +357,11 @@
     .psc-rows { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 5px; }
     .psc-row { display: flex; justify-content: space-between; align-items: center; }
 
-    /* Quick Access & Category Cards */
     .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 10px; }
-    .qa-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px;
-      cursor: pointer; transition: 0.15s; position: relative; box-shadow: var(--card-shadow);
-      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-    }
+    .qa-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px; cursor: pointer; transition: 0.15s; position: relative; box-shadow: var(--card-shadow); backdrop-filter: blur(var(--card-blur)); }
     .qa-card:active { border-color: var(--primary); transform: scale(0.98); }
     .qa-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 7px; }
-    .qa-ico { width: 32px; height: 32px; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+    .qa-ico { width: 32px; height: 32px; border-radius: 9px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
     .qa-top-price { font-size: 11px; color: var(--muted); font-weight: 600; }
     .qa-name { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .qa-meta { font-size: 11px; color: var(--muted); line-height: 1.35; }
@@ -426,47 +369,20 @@
 
     .cat-edit-bar { position: absolute; top: 6px; right: 6px; display: none; gap: 4px; z-index: 5; }
     .qa-grid.edit-mode .cat-edit-bar { display: flex; }
-    .cat-mini-btn {
-      width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--card-alt); color: var(--text); font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
+    .cat-mini-btn { width: 24px; height: 24px; border-radius: 7px; border: 1px solid var(--border); background: var(--card-alt); color: var(--text); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .cat-mini-btn.del { background: var(--red-soft); color: var(--red); border-color: var(--red); }
 
-    /* Brand Grid & Edit Actions */
     .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 4px 14px 10px; }
-    .brand-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer;
-      backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); position: relative;
-    }
-    .brand-card:active { border-color: var(--primary); }
+    .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 9px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); }
     .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
     .brand-badge { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; flex-shrink: 0; }
-    .mini-edit-ico {
-      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--muted); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; flex-shrink: 0; font-size: 12px;
-    }
-    .mini-edit-ico:active { color: var(--primary); border-color: var(--primary); }
+    .mini-edit-ico { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--input-bg); color: var(--muted); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 12px; }
 
     .list { padding: 4px 14px; display: flex; flex-direction: column; gap: 8px; }
-    .nav-crumb {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; margin: 8px 14px;
-      background: var(--card); border-radius: var(--card-radius); border: 1px solid var(--border);
-      backdrop-filter: blur(var(--card-blur));
-    }
-    .back-pill {
-      background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(59,130,246,0.22);
-      padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
+    .nav-crumb { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; margin: 8px 14px; background: var(--card); border-radius: var(--card-radius); border: 1px solid var(--border); backdrop-filter: blur(var(--card-blur)); }
+    .back-pill { background: var(--primary-soft); color: var(--primary); border: 1px solid rgba(59,130,246,0.22); padding: 5px 10px; border-radius: var(--btn-radius); font-size: 11px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 
-    .folder-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px;
-      backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
-    }
+    .folder-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 8px; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); }
     .folder-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
     .folder-ico { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
     .serial-badge { position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); }
@@ -475,11 +391,7 @@
     .pill-ok { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
     .pill-add { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-soft); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
 
-    .item-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 9px;
-      backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
-    }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 9px; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); }
     .item-info { flex: 1; cursor: pointer; min-width: 0; }
     .item-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
     .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
@@ -494,26 +406,14 @@
     .step-val { min-width: 24px; text-align: center; font-size: 13px; font-weight: 700; }
     .step-val.low { color: var(--red); }
 
-    /* Paikari / Voice Orders & Customer Cards */
-    .panel-card {
-      background: var(--card); margin: 9px 14px; padding: 13px; border-radius: var(--card-radius);
-      border: 1px solid var(--border); box-shadow: var(--card-shadow);
-      backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-    }
+    .panel-card { background: var(--card); margin: 9px 14px; padding: 13px; border-radius: var(--card-radius); border: 1px solid var(--border); box-shadow: var(--card-shadow); backdrop-filter: blur(var(--card-blur)); }
     .panel-card textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: var(--btn-radius); background: var(--input-bg); color: var(--text); font-size: 13px; min-height: 56px; resize: none; outline: none; }
     .mic-btn { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; padding: 10px 12px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; }
     .mic-btn.listening { background: linear-gradient(135deg, #dc2626, #ef4444); animation: pulseMic 1s infinite; }
     @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
 
-    .cust-due-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius);
-      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      cursor: pointer; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow);
-    }
-    .cust-av {
-      width: 36px; height: 36px; border-radius: 10px; background: var(--primary-soft); color: var(--primary);
-      font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .cust-due-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--card-radius); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); }
+    .cust-av { width: 36px; height: 36px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
     table.order-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
     table.order-tbl th { background: var(--surface); color: var(--muted); font-weight: 700; text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); font-size: 11px; }
@@ -522,82 +422,40 @@
     .status-dot.paid { background: var(--green-soft); color: var(--green); }
     .status-dot.due { background: var(--red-soft); color: var(--red); }
 
-    /* Theme Studio Grid */
     .theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .theme-tile {
-      background: var(--input-bg); border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 9px 10px; cursor: pointer; text-align: left; color: var(--text);
-      display: flex; align-items: center; gap: 8px; transition: 0.15s;
-    }
+    .theme-tile { background: var(--input-bg); border: 1.5px solid var(--border); border-radius: 12px; padding: 9px 10px; cursor: pointer; text-align: left; color: var(--text); display: flex; align-items: center; gap: 8px; transition: 0.15s; }
     .theme-tile.active { border-color: var(--primary); background: var(--primary-soft); }
     .theme-swatch { width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); }
 
-    /* Login & Quick Join Screen */
-    .auth-screen {
-      display: none; position: fixed; inset: 0; z-index: 95;
-      background: radial-gradient(circle at top right, rgba(79,70,229,0.28), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(37,99,235,0.22), transparent 45%),
-                  var(--bg);
-      align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
-    }
+    /* Auth Screen */
+    .auth-screen { display: none; position: fixed; inset: 0; z-index: 95; background: radial-gradient(circle at top right, rgba(79,70,229,0.28), transparent 45%), var(--bg); align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
     .auth-screen.open { display: flex; }
     .auth-wrap { width: 100%; max-width: 410px; margin: auto; }
-    .auth-banner {
-      background: var(--accent-grad);
-      border-radius: 24px 24px 0 0; padding: 16px 18px 32px; text-align: center; color: #fff;
-      position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
-    }
-    .auth-logo {
-      width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 8px;
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
-      border: 1.5px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
+    .auth-banner { background: var(--accent-grad); border-radius: 24px 24px 0 0; padding: 16px 18px 32px; text-align: center; color: #fff; position: relative; overflow: hidden; }
+    .auth-logo { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 8px; background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .auth-logo img { width: 100%; height: 100%; object-fit: cover; }
-    .auth-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 18px 16px; margin-top: -20px; position: relative; z-index: 2;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.4); backdrop-filter: blur(16px);
-    }
-    .google-btn {
-      width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
-      padding: 10px 14px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
-    }
+    .auth-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 18px 16px; margin-top: -20px; position: relative; z-index: 2; box-shadow: 0 16px 40px rgba(0,0,0,0.4); backdrop-filter: blur(16px); }
+    .google-btn { width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 10px 14px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer; }
     .tab-switch { display: flex; gap: 4px; margin-bottom: 12px; background: var(--input-bg); padding: 4px; border-radius: 11px; border: 1px solid var(--border); }
     .tab-switch button { flex: 1; padding: 7px 4px; border: none; border-radius: 8px; background: transparent; font-weight: 700; font-size: 11px; cursor: pointer; color: var(--muted); }
     .tab-switch button.active { background: var(--primary); color: #fff; }
     .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: var(--btn-radius); padding: 0 10px; }
-    .inp-box:focus-within { border-color: var(--primary); }
     .inp-box input { border: none; background: transparent; color: var(--text); padding: 9px 0; outline: none; font-size: 13px; width: 100%; }
 
     /* FAB & Bottom Nav */
-    .fab {
-      position: fixed; bottom: 72px; right: 14px; z-index: 30;
-      background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 11px 16px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); cursor: pointer; display: flex; align-items: center; gap: 5px;
-    }
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 60px;
-      background: var(--nav-bg); backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
-      border-top: 1px solid var(--border); display: flex; z-index: 40;
-    }
+    .fab { position: fixed; bottom: 72px; right: 14px; z-index: 30; background: var(--accent-grad); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 11px 16px; border-radius: var(--btn-radius); font-size: 13px; font-weight: 700; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); cursor: pointer; display: flex; align-items: center; gap: 5px; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: var(--nav-bg); backdrop-filter: blur(var(--card-blur)); border-top: 1px solid var(--border); display: flex; z-index: 40; }
     .nav-item { flex: 1; border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .nav-pill { width: 42px; height: 26px; border-radius: 13px; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .nav-item.active .nav-pill { background: var(--primary-soft); }
 
-    /* Modals */
+    /* Modals & Inputs */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.74); backdrop-filter: blur(4px); z-index: 60; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
     .modal-bg.center { align-items: center; padding: 14px; }
     .modal-bg.top-z { z-index: 105; }
-    .modal {
-      background: var(--card); color: var(--text); width: 100%; max-width: 500px;
-      border-radius: 22px 22px 0 0; padding: 16px; max-height: 92vh; overflow-y: auto;
-      border: 1px solid var(--border); box-shadow: 0 18px 45px rgba(0,0,0,0.45);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
+    .modal { background: var(--card); color: var(--text); width: 100%; max-width: 500px; border-radius: 22px 22px 0 0; padding: 16px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border); box-shadow: 0 18px 45px rgba(0,0,0,0.45); backdrop-filter: blur(18px); }
     .modal-bg.center .modal { border-radius: 20px; }
     .modal h2 { margin: 0 0 12px; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
     .close-x { width: 28px; height: 28px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); font-size: 17px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
@@ -630,65 +488,20 @@
   <div id="appBgOverlay"></div>
   <div id="appBgLogo"></div>
 
-  <!-- Topbar -->
-  <header class="topbar">
-    <div class="topbar-left">
-      <div class="topbar-logo-mini" id="topbarLogoMini" onclick="switchTab('home')" title="Bm Telecom">B</div>
-      <div class="topbar-title" id="headerShopName">Bm Telecom</div>
-      <span class="role-badge" id="roleBadge">Admin</span>
-      <span class="offline-pill" id="offlinePill">● অফলাইন</span>
-    </div>
-    <div class="topbar-actions">
-      <button class="t-btn icon-only" onclick="openThemeStudio()" title="Theme & Poster Studio">
-        <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-      </button>
-      <button class="t-btn" id="langBtn" onclick="toggleLang()">EN</button>
-      <button class="t-btn icon-only" id="eyeBtn" onclick="toggleBuyPrice()" title="Price"></button>
-      <button class="t-btn icon-only" id="themeBtn" onclick="toggleTheme()" title="Light/Black"></button>
-    </div>
-  </header>
+  <!-- DYNAMIC TOPBAR SLOT (Changes A-to-Z across all 10 Apps!) -->
+  <div id="appTopbarSlot"></div>
 
   <!-- TAB 1: HOME -->
   <div id="tab-home">
     <div id="homeDashView">
-      <!-- Dynamic Hero + Stats + Valuation Area (Changes A-to-Z across all 10 App Designs!) -->
-      <div id="homeHeroArea"></div>
+      <!-- Dynamic Top Hero + Stats + Search Slot (10 Unique Structures) -->
+      <div id="homeHeroAndSearchSlot"></div>
 
-      <!-- Home Search + Voice Command + Scan -->
-      <div class="search-panel">
-        <div class="search-box">
-          <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" id="searchInput" data-i18n-ph="searchPh" placeholder="কাস্টমারের নাম, মডেল বা পার্টস খুঁজুন..." oninput="renderHomeSearch()" />
-        </div>
-        <button class="t-btn icon-only admin-only" id="homeVoiceBtn" onclick="startHomeVoiceCommand()" title="ভয়েস Add/Remove" style="height:38px; width:38px; border-radius:var(--btn-radius); background:var(--green-soft); color:var(--green); border-color:rgba(34,197,94,0.35);">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-        </button>
-        <button class="scan-btn" onclick="openPhotoScanModal()">
-          <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          <span data-i18n="scan">Scan</span>
-        </button>
-      </div>
-
+      <!-- Live Search Results Area (Paikari Due + Offline Inventory) -->
       <div id="homeSearchArea" style="display:none;"></div>
 
-      <div id="homeMainSections">
-        <div class="sec-head">
-          <h3 data-i18n="quickAccess">Quick Access</h3>
-          <button class="link-btn" onclick="switchTab('cats')" data-i18n="viewAll">View All →</button>
-        </div>
-        <div class="qa-grid" id="quickAccessGrid"></div>
-
-        <div class="sec-head">
-          <h3 data-i18n="phoneBrands">Phone Brands</h3>
-          <button class="link-btn" onclick="openPhonePickerModal()" data-i18n="allModels">All Models →</button>
-        </div>
-        <div class="brand-grid" id="homeBrandGrid"></div>
-
-        <div id="homeSingleSection" style="display:none;">
-          <div class="sec-head"><h3 data-i18n="singleItems">Single Products / Accessories</h3></div>
-          <div class="list" id="homeSingleList"></div>
-        </div>
-      </div>
+      <!-- Dynamic Main Sections (Categories, Brands, Singles - Layout & Icons change per App!) -->
+      <div id="homeMainSections"></div>
     </div>
 
     <!-- Home Drill Down View (Brands -> Models -> Parts) -->
@@ -709,7 +522,7 @@
   <div id="tab-cats" style="display:none;">
     <div id="catGridView">
       <div class="sec-head" style="padding: 12px 14px 6px;">
-        <h3 data-i18n="allCats">All Categories</h3>
+        <h3 data-i18n="allCats">সব ক্যাটাগরি</h3>
         <div style="display:flex; gap:6px;" class="admin-only">
           <button class="back-pill" id="catEditToggleBtn" onclick="toggleCatEdit()" data-i18n="reorderEdit">সাজান / এডিট</button>
           <button class="back-pill" onclick="openAddCatModal()" data-i18n="addNewCat">+ নতুন</button>
@@ -719,7 +532,7 @@
     </div>
     <div id="catItemsView" style="display:none;">
       <div class="nav-crumb">
-        <button class="back-pill" onclick="backToCats()" data-i18n="backCats">← Categories</button>
+        <button class="back-pill" onclick="backToCats()" data-i18n="backCats">← ক্যাটাগরি</button>
         <strong id="activeCatTitle" style="font-size:14px;"></strong>
       </div>
       <div class="list" id="catProductList"></div>
@@ -824,7 +637,7 @@
     </div>
   </div>
 
-  <!-- TAB 4: PROFILE & ADMIN USER PERMISSION MANAGEMENT -->
+  <!-- TAB 4: PROFILE & ADMIN USER PERMISSION CONTROL -->
   <div id="tab-profile" style="display:none;">
     <div class="val-card" style="margin-top:12px;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -843,15 +656,14 @@
     </div>
 
     <div class="panel-card">
-      <h3 style="margin:0 0 6px; font-size:14px;">🎨 থিম, লোগো ও ব্যাকগ্রাউন্ড পোস্টার স্টুডিও</h3>
-      <p style="font-size:11px; color:var(--muted); margin:0 0 9px;">১০টি সম্পূর্ণ আলাদা A-to-Z অ্যাপ ডিজাইন, ফুল ব্ল্যাক, লোগো ও পোস্টার সেট করুন:</p>
+      <h3 style="margin:0 0 6px; font-size:14px;">🎨 ১০টি আলাদা অ্যাপ থিম, লোগো ও পোস্টার স্টুডিও</h3>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 9px;">১০টি সম্পূর্ণ ভিন্ন ডিজাইনের অ্যাপ থিম, ফুল ব্ল্যাক, লোগো ও পোস্টার সেট করুন:</p>
       <button class="btn btn-primary" onclick="openThemeStudio()">থিম ও ডিজাইন স্টুডিও খুলুন</button>
     </div>
 
-    <!-- Admin Only: User Management (Rename & Toggle Edit Permission!) -->
     <div class="panel-card owner-only" id="adminUsersCard">
       <h3 style="margin:0 0 6px; font-size:14px;" data-i18n="addUserTitle">দোকানের ইউজার ও পারমিশন কন্ট্রোল</h3>
-      <p style="font-size:11px; color:var(--muted); margin:0 0 8px;">ইউজারের নাম চেঞ্জ করতে ✎ চাপুন, আর এডমিন পাওয়ার দিতে "পারমিশন" বাটনে চাপুন:</p>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 8px;">ইউজারের নাম চেঞ্জ করতে ✎ চাপুন, আর এডমিন পাওয়ার দিতে "অনুমতি দিন" বাটনে চাপুন:</p>
       <div class="form-row form-group">
         <input type="text" id="inviteNameInp" placeholder="নাম (যেমন: অনিক)" style="flex:1;" />
         <input type="email" id="inviteEmailInp" placeholder="gmail@gmail.com" style="flex:1.5;" />
@@ -908,7 +720,6 @@
       </div>
 
       <div class="auth-card">
-        <!-- Main Auth Options -->
         <div id="authMainFlow">
           <button type="button" class="google-btn" id="googleBtn" onclick="doGoogleSignIn()">
             <svg style="width:18px;height:18px;flex-shrink:0;" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.7 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.6c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.6-5.2 3.6-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.2 0-5.9-2.1-6.8-5H1.2v3.1C3.2 21.4 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10 0 12s.4 3.8 1.2 5.4l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.6 1.2 6.6l4 3.1c.9-2.9 3.6-5 6.8-5z"/></svg>
@@ -922,7 +733,6 @@
             <button id="authTabSignUp" onclick="switchAuthMode('signup')" data-i18n="signUpTab">নতুন দোকান</button>
           </div>
 
-          <!-- TAB A: USER JOIN BY SHOP CODE + ANY GMAIL (View Only unless Admin permits) -->
           <div id="authJoinBox">
             <div class="form-group">
               <label>দোকান কোড (এডমিনের কাছ থেকে নেওয়া কোড)</label>
@@ -942,7 +752,6 @@
             <p style="font-size:11px; color:var(--muted); margin:8px 0 0; text-align:center;">ইউজার শুধু সব পার্টস ও দাম দেখতে পারবে; এডমিন পারমিশন দিলে এডিট করতে পারবে।</p>
           </div>
 
-          <!-- TAB B: ADMIN SIGN IN -->
           <div id="authSignInBox" style="display:none;">
             <div class="form-group">
               <label data-i18n="gmailLbl">জিমেইল (Gmail)</label>
@@ -959,9 +768,9 @@
               </div>
             </div>
             <button class="btn btn-primary" id="siBtn" onclick="doGmailSignIn()" style="margin-top:6px;" data-i18n="signInBtn">প্রবেশ করুন</button>
+            <div style="text-align:right; margin-top:8px;"><button type="button" class="link-btn" onclick="openForgotModal()" style="font-size:12px;">পাসওয়ার্ড ভুলে গেছেন? (Forgot Password)</button></div>
           </div>
 
-          <!-- TAB C: CREATE NEW SHOP (ADMIN) -->
           <div id="authSignUpBox" style="display:none;">
             <div class="form-group">
               <label data-i18n="shopNameLbl">দোকানের নাম (যেমন: Bm Telecom)</label>
@@ -992,7 +801,6 @@
           </div>
         </div>
 
-        <!-- GOOGLE CODE PROMPT VIEW (When user taps Continue with Google!) -->
         <div id="googleCodePromptBox" style="display:none;">
           <div style="text-align:center; margin-bottom:10px;">
             <div style="font-size:13px; font-weight:700; color:var(--primary);" id="googleSignedEmailLbl"></div>
@@ -1012,49 +820,26 @@
     </div>
   </div>
 
-  <!-- FAB & BOTTOM NAV -->
+  <!-- FAB & DYNAMIC BOTTOM NAV SLOT -->
   <button class="fab admin-only" id="fabAdd" onclick="openForm()">
     <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     <span data-i18n="addBtn">যোগ করুন</span>
   </button>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <div class="nav-pill"><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-      <span data-i18n="navHome">হোম</span>
-    </button>
-    <button class="nav-item" id="nav-cats" onclick="switchTab('cats')">
-      <div class="nav-pill"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></div>
-      <span data-i18n="navCats">ক্যাটাগরি</span>
-    </button>
-    <button class="nav-item" id="nav-orders" onclick="switchTab('orders')">
-      <div class="nav-pill"><svg class="ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-      <span data-i18n="navPaikari">পাইকারি</span>
-    </button>
-    <button class="nav-item" id="nav-profile" onclick="switchTab('profile')">
-      <div class="nav-pill"><svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <span data-i18n="navProfile">প্রোফাইল</span>
-    </button>
-  </nav>
+  <div id="appBottomNavSlot"></div>
 
-  <!-- 10 PREMIUM THEMES + LOGO + POSTER + CUSTOMIZATION STUDIO MODAL -->
+  <!-- MODALS -->
   <div class="modal-bg" id="themeStudioModal">
     <div class="modal" style="min-height: 78vh;">
-      <h2><span>🎨 থিম, লোগো ও পোস্টার স্টুডিও</span><button class="close-x" onclick="closeModal('themeStudioModal')">&times;</button></h2>
-      <label style="margin-bottom:6px; color:var(--text);">১০টি সম্পূর্ণ ভিন্ন A-to-Z অ্যাপ ডিজাইন (প্রতিটি একেকটা আলাদা অ্যাপের মতো):</label>
+      <h2><span>🎨 ১০টি আলাদা অ্যাপ থিম, লোগো ও পোস্টার</span><button class="close-x" onclick="closeModal('themeStudioModal')">&times;</button></h2>
+      <label style="margin-bottom:6px; color:var(--text);">১০টি সম্পূর্ণ ভিন্ন A-to-Z অ্যাপ (প্রতিটিতে টপবার, আইকন, পেজ ও নেভ বার পাল্টাবে):</label>
       <div class="theme-grid" id="themeDesignGrid"></div>
 
       <div class="bulk-row">
         <label style="color:var(--text); margin-bottom:6px;">🖼️ দোকানের ব্যাকগ্রাউন্ড পোস্টার ও লোগো</label>
         <div class="form-row" style="margin-bottom:7px;">
-          <label class="btn btn-secondary" style="text-align:center; margin:0; cursor:pointer;">
-            <span>+ পোস্টার আপলোড</span>
-            <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'poster')" style="display:none;" />
-          </label>
-          <label class="btn btn-secondary" style="text-align:center; margin:0; cursor:pointer;">
-            <span>+ লোগো আপলোড</span>
-            <input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'logo')" style="display:none;" />
-          </label>
+          <label class="btn btn-secondary" style="text-align:center; margin:0; cursor:pointer;"><span>+ পোস্টার আপলোড</span><input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'poster')" style="display:none;" /></label>
+          <label class="btn btn-secondary" style="text-align:center; margin:0; cursor:pointer;"><span>+ লোগো আপলোড</span><input type="file" accept="image/*" onchange="uploadBrandAsset(event, 'logo')" style="display:none;" /></label>
         </div>
         <div class="form-row">
           <button class="btn btn-danger" style="padding:7px; font-size:11px;" onclick="clearBrandAsset('poster')">পোস্টার সরান</button>
@@ -1064,14 +849,8 @@
 
       <div class="bulk-row">
         <label style="color:var(--text); margin-bottom:6px;">✨ ট্রান্সপারেন্ট কার্ড ও কালার কাস্টমাইজ</label>
-        <div class="form-group">
-          <label>কার্ডের স্বচ্ছতা (Transparency): <b id="lblCardAlpha">68%</b></label>
-          <input type="range" id="rngCardAlpha" min="20" max="96" value="68" oninput="updateCustomVisuals()" />
-        </div>
-        <div class="form-group">
-          <label>পোস্টারের অন্ধকার/আলো (Poster Dim): <b id="lblPosterDim">48%</b></label>
-          <input type="range" id="rngPosterDim" min="5" max="88" value="48" oninput="updateCustomVisuals()" />
-        </div>
+        <div class="form-group"><label>কার্ডের স্বচ্ছতা: <b id="lblCardAlpha">72%</b></label><input type="range" id="rngCardAlpha" min="20" max="96" value="72" oninput="updateCustomVisuals()" /></div>
+        <div class="form-group"><label>পোস্টারের অন্ধকার/আলো: <b id="lblPosterDim">45%</b></label><input type="range" id="rngPosterDim" min="5" max="88" value="45" oninput="updateCustomVisuals()" /></div>
         <div class="form-row">
           <div><label>বাটন / অ্যাকসেন্ট কালার</label><input type="color" id="clrCustomPrimary" value="#3b82f6" onchange="updateCustomColors()" /></div>
           <div><label>ব্যাকগ্রাউন্ড কালার</label><input type="color" id="clrCustomBg" value="#000000" onchange="updateCustomColors()" /></div>
@@ -1081,21 +860,30 @@
     </div>
   </div>
 
-  <!-- BRAND / MODEL EDIT & DELETE MODAL (Fix typos or Delete entire Brand/Model!) -->
+  <div class="modal-bg center top-z" id="forgotPassModal">
+    <div class="modal" style="max-width:370px;">
+      <h2><span>🔑 পাসওয়ার্ড রিসেট (Forgot)</span><button class="close-x" onclick="closeModal('forgotPassModal')">&times;</button></h2>
+      <div id="fpStep1">
+        <p style="font-size:12px; color:var(--muted); margin-top:0;">আপনার দোকানের কোড ও এডমিন জিমেইল দিয়ে যাচাই করুন:</p>
+        <div class="form-group"><label>দোকান কোড (Shop Code)</label><input type="text" id="fpShopCode" placeholder="যেমন: bmtelecom_102" /></div>
+        <div class="form-group"><label>জিমেইল (Gmail)</label><input type="email" id="fpEmail" placeholder="example@gmail.com" /></div>
+        <button class="btn btn-primary" id="fpVerifyBtn" onclick="verifyForgotShop()">যাচাই করুন</button>
+      </div>
+      <div id="fpStep2" style="display:none;">
+        <p style="font-size:12px; color:var(--green); margin-top:0;">✓ দোকান যাচাই সম্পন্ন! এখন নতুন পাসওয়ার্ড দিন:</p>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড (New Password)</label><input type="password" id="fpNewPass" placeholder="কমপক্ষে ৬ অক্ষর" /></div>
+        <div class="form-group"><label>নিশ্চিত করুন (Confirm Password)</label><input type="password" id="fpConfirmPass" placeholder="আবার লিখুন" /></div>
+        <button class="btn btn-primary" id="fpSaveBtn" onclick="saveForgotNewPass()">নতুন পাসওয়ার্ড সেভ করুন</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-bg center top-z" id="groupEditModal">
     <div class="modal" style="max-width:380px;">
       <h2><span id="groupEditTitle">এডিট করুন</span><button class="close-x" onclick="closeModal('groupEditModal')">&times;</button></h2>
-      <input type="hidden" id="geMode" />
-      <input type="hidden" id="geOldBrand" />
-      <input type="hidden" id="geOldModel" />
-      <div class="form-group">
-        <label>ব্র্যান্ডের নাম</label>
-        <input type="text" id="geNewBrand" placeholder="Xiaomi / Redmi" />
-      </div>
-      <div class="form-group" id="geModelWrap">
-        <label>মডেলের নাম</label>
-        <input type="text" id="geNewModel" placeholder="Redmi Note 10" />
-      </div>
+      <input type="hidden" id="geMode" /><input type="hidden" id="geOldBrand" /><input type="hidden" id="geOldModel" />
+      <div class="form-group"><label>ব্র্যান্ডের নাম</label><input type="text" id="geNewBrand" placeholder="Xiaomi / Redmi" /></div>
+      <div class="form-group" id="geModelWrap"><label>মডেলের নাম</label><input type="text" id="geNewModel" placeholder="Redmi Note 10" /></div>
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" onclick="deleteGroupAll()" style="flex:1;">সব মুছুন</button>
         <button class="btn btn-primary" onclick="saveGroupEdit()" style="flex:1.6;">নাম সেভ করুন</button>
@@ -1103,20 +891,15 @@
     </div>
   </div>
 
-  <!-- RENAME USER MODAL (Admin renames any member) -->
   <div class="modal-bg center top-z" id="memberRenameModal">
     <div class="modal" style="max-width:350px;">
       <h2><span>ইউজারের নাম পরিবর্তন</span><button class="close-x" onclick="closeModal('memberRenameModal')">&times;</button></h2>
       <input type="hidden" id="renameMemIdx" />
-      <div class="form-group">
-        <label>নতুন নাম লিখুন</label>
-        <input type="text" id="renameMemInp" placeholder="নতুন নাম" />
-      </div>
+      <div class="form-group"><label>নতুন নাম লিখুন</label><input type="text" id="renameMemInp" placeholder="নতুন নাম" /></div>
       <button class="btn btn-primary" onclick="saveMemberRename()">সেভ করুন</button>
     </div>
   </div>
 
-  <!-- ADD / EDIT PRODUCT MODAL -->
   <div class="modal-bg" id="formModal">
     <div class="modal">
       <h2><span id="formTitle">Product</span><button class="close-x" onclick="closeModal('formModal')">&times;</button></h2>
@@ -1137,9 +920,7 @@
         </div>
         <div class="form-group"><label data-i18n="colorQualLbl">Color / Quality</label><input type="text" id="fQuality" placeholder="White-2, Black-2 / Original" /></div>
       </div>
-      <div id="singleFields" style="display:none;">
-        <div class="form-group"><label data-i18n="itemNameLbl">Product Name *</label><input type="text" id="fSingleName" placeholder="USB Cable / Mobile Cooler" /></div>
-      </div>
+      <div id="singleFields" style="display:none;"><div class="form-group"><label data-i18n="itemNameLbl">Product Name *</label><input type="text" id="fSingleName" placeholder="USB Cable / Mobile Cooler" /></div></div>
       <div class="form-row form-group">
         <div><label data-i18n="boxLbl">Box / Drawer</label><input type="text" id="fBox" placeholder="Box-2" /></div>
         <div><label data-i18n="buyLbl">Buy Price (৳)</label><input type="number" id="fBuy" placeholder="0" /></div>
@@ -1155,25 +936,17 @@
     </div>
   </div>
 
-  <!-- PHOTO / LIST SCAN MODAL -->
   <div class="modal-bg center" id="photoScanModal">
     <div class="modal">
       <h2><span data-i18n="scanTitle">স্মার্ট ছবি স্ক্যানার</span><button class="close-x" onclick="closeModal('photoScanModal')">&times;</button></h2>
       <p style="font-size:12px; color:var(--muted); margin-top:0;" data-i18n="scanDesc">ফোনের পেছনের ছবি অথবা হাতের লেখা খাতার তালিকার ছবি তুলুন:</p>
-      <label class="btn btn-primary" style="display:block; text-align:center; margin-bottom:10px;">
-        <span data-i18n="scanBackBtn">ফোনের ব্যাক-সাইড / পার্টস স্ক্যান</span>
-        <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'single')" style="display:none;" />
-      </label>
-      <label class="btn btn-secondary admin-only" style="display:block; text-align:center; margin-bottom:10px; border:1px dashed var(--primary);">
-        <span data-i18n="scanNotebookBtn">খাতার তালিকা স্ক্যান (একসাথে সব এড)</span>
-        <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'list')" style="display:none;" />
-      </label>
+      <label class="btn btn-primary" style="display:block; text-align:center; margin-bottom:10px;"><span data-i18n="scanBackBtn">ফোনের ব্যাক-সাইড / পার্টস স্ক্যান</span><input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'single')" style="display:none;" /></label>
+      <label class="btn btn-secondary admin-only" style="display:block; text-align:center; margin-bottom:10px; border:1px dashed var(--primary);"><span data-i18n="scanNotebookBtn">খাতার তালিকা স্ক্যান (একসাথে সব এড)</span><input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(event, 'list')" style="display:none;" /></label>
       <div id="scanLoaderMsg" style="display:none; text-align:center; font-size:13px; color:var(--primary); margin-bottom:10px;"></div>
       <button class="btn btn-secondary" onclick="closeModal('photoScanModal'); openPhonePickerModal();" style="width:100%;" data-i18n="pickPhoneBtn">ফোন মডেল লিস্ট থেকে খুঁজুন</button>
     </div>
   </div>
 
-  <!-- BULK NOTEBOOK IMPORT MODAL -->
   <div class="modal-bg" id="bulkModal">
     <div class="modal" style="min-height: 75vh;">
       <h2><span data-i18n="bulkTitle">তালিকা থেকে প্রাপ্ত আইটেম</span><button class="close-x" onclick="closeModal('bulkModal')">&times;</button></h2>
@@ -1183,7 +956,6 @@
     </div>
   </div>
 
-  <!-- PHONE MODEL PICKER MODAL -->
   <div class="modal-bg" id="phonePickerModal">
     <div class="modal" style="min-height: 70vh;">
       <h2><span data-i18n="pickPhoneTitle">ফোন মডেল সিলেক্ট করুন</span><button class="close-x" onclick="closeModal('phonePickerModal')">&times;</button></h2>
@@ -1192,7 +964,6 @@
     </div>
   </div>
 
-  <!-- ADD / EDIT PAIKARI ORDER OR PAYMENT MODAL -->
   <div class="modal-bg center" id="orderModal">
     <div class="modal">
       <h2><span id="ordModalTitle">পাইকারি হিসাব</span><button class="close-x" onclick="closeModal('orderModal')">&times;</button></h2>
@@ -1205,11 +976,7 @@
       </div>
       <div class="form-group">
         <label data-i18n="statusLbl">ধরন / অবস্থা</label>
-        <select id="oPaid">
-          <option value="due">বাকি (Due)</option>
-          <option value="paid">নগদ বিক্রি (Cash)</option>
-          <option value="payment">বাকি পরিশোধ / জমা (Payment)</option>
-        </select>
+        <select id="oPaid"><option value="due">বাকি (Due)</option><option value="paid">নগদ বিক্রি (Cash)</option><option value="payment">বাকি পরিশোধ / জমা (Payment)</option></select>
       </div>
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" id="delOrdBtn" onclick="deleteOrder()" style="display:none; flex:1;" data-i18n="delete">মুছুন</button>
@@ -1218,29 +985,19 @@
     </div>
   </div>
 
-  <!-- CUSTOM DELETE CONFIRM MODAL -->
   <div class="modal-bg center top-z" id="confirmModal">
     <div class="modal" style="max-width:340px; text-align:center;">
-      <div class="confirm-ico">
-        <svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      </div>
+      <div class="confirm-ico"><svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
       <h3 id="confirmTitle" style="margin:0 0 6px; font-size:16px;">নিশ্চিত করুন</h3>
       <p id="confirmMsg" style="margin:0 0 16px; font-size:12px; color:var(--muted);"></p>
-      <div class="form-row">
-        <button class="btn btn-secondary" onclick="closeModal('confirmModal')" data-i18n="cancel">বাতিল</button>
-        <button class="btn btn-danger-solid" id="confirmOkBtn" data-i18n="delete">মুছুন</button>
-      </div>
+      <div class="form-row"><button class="btn btn-secondary" onclick="closeModal('confirmModal')" data-i18n="cancel">বাতিল</button><button class="btn btn-danger-solid" id="confirmOkBtn" data-i18n="delete">মুছুন</button></div>
     </div>
   </div>
 
-  <!-- CUSTOM ADD CATEGORY MODAL -->
   <div class="modal-bg center top-z" id="catAddModal">
     <div class="modal" style="max-width:360px;">
       <h2><span data-i18n="addNewCat">+ নতুন ক্যাটাগরি</span><button class="close-x" onclick="closeModal('catAddModal')">&times;</button></h2>
-      <div class="form-group">
-        <label data-i18n="catLbl">ক্যাটাগরির নাম</label>
-        <input type="text" id="newCatNameInp" placeholder="যেমন: Tempered Glass" />
-      </div>
+      <div class="form-group"><label data-i18n="catLbl">ক্যাটাগরির নাম</label><input type="text" id="newCatNameInp" placeholder="যেমন: Tempered Glass" /></div>
       <button class="btn btn-primary" onclick="confirmAddCategory()" data-i18n="save">সেভ করুন</button>
     </div>
   </div>
@@ -1264,16 +1021,16 @@
   ];
 
   const DESIGN_THEMES = [
-    { id: 't1', name: '১. পিওর ব্ল্যাক গ্লাস', sub: 'iOS Frosted OLED', swatch: 'linear-gradient(135deg,#000000,#2563eb)' },
-    { id: 't2', name: '২. বেন্টো স্টুডিও অ্যাপ', sub: 'Split Hero + Dock', swatch: 'linear-gradient(135deg,#060a12,#10b981)' },
-    { id: 't3', name: '৩. পোস্টার শোরুম অ্যাপ', sub: 'Action Bar + Slider', swatch: 'linear-gradient(135deg,#180f2e,#c084fc)' },
-    { id: 't4', name: '৪. ট্যালি খাতা POS', sub: 'Business Ledger', swatch: 'linear-gradient(135deg,#0c121e,#0ea5e9)' },
-    { id: 't5', name: '৫. নিওন সাইবার টেক', sub: 'HUD Cut Corners', swatch: 'linear-gradient(135deg,#03040a,#22d3ee)' },
-    { id: 't6', name: '৬. ক্লিন হোয়াইট অ্যাপ', sub: 'Minimalist Light', swatch: 'linear-gradient(135deg,#f1f5f9,#1e40af)' },
-    { id: 't7', name: '৭. রয়্যাল গোল্ড বুটিক', sub: 'Luxury Serif Gold', swatch: 'linear-gradient(135deg,#0b0907,#fbbf24)' },
-    { id: 't8', name: '৮. আল্ট্রা কম্প্যাক্ট POS', sub: 'Dense 1-Screen', swatch: 'linear-gradient(135deg,#050811,#818cf8)' },
-    { id: 't9', name: '৯. সফট ৩ডি ক্লে অ্যাপ', sub: '3D Tactile Buttons', swatch: 'linear-gradient(135deg,#161b29,#38bdf8)' },
-    { id: 't10', name: '১০. সানসেট পিল ডক', sub: 'Floating Top & Nav', swatch: 'linear-gradient(135deg,#12081f,#fb7185)' }
+    { id: 't1', name: '১. পিওর ব্ল্যাক OLED', sub: 'Frosted Black Glass', swatch: 'linear-gradient(135deg,#000000,#2563eb)' },
+    { id: 't2', name: '২. ক্যাপকাট স্টুডিও', sub: 'Hero + Clean Icon Grid', swatch: 'linear-gradient(135deg,#0f172a,#f8fafc)' },
+    { id: 't3', name: '৩. গুগল প্লে স্টাইল', sub: 'Top Search + Carousel', swatch: 'linear-gradient(135deg,#0b57d0,#d3e3fd)' },
+    { id: 't4', name: '৪. শাওমি থিম স্টোর', sub: '5 Shortcuts + Portrait', swatch: 'linear-gradient(135deg,#f97316,#ffffff)' },
+    { id: 't5', name: '৫. নিওন সাইবার HUD', sub: 'Cut Corners + Sci-Fi', swatch: 'linear-gradient(135deg,#03040a,#22d3ee)' },
+    { id: 't6', name: '৬. অ্যাপল iOS লিস্ট', sub: 'Clean Inset Rows', swatch: 'linear-gradient(135deg,#f2f2f7,#007aff)' },
+    { id: 't7', name: '৭. রয়্যাল গোল্ড বুটিক', sub: '24K Gold Luxury Dark', swatch: 'linear-gradient(135deg,#0b0907,#fbbf24)' },
+    { id: 't8', name: '৮. ট্যালি হিসাব খাতা', sub: 'Accounting Ledger', swatch: 'linear-gradient(135deg,#0a101d,#0ea5e9)' },
+    { id: 't9', name: '৯. সফট ৩ডি বাবল', sub: '3D Clay Pillows', swatch: 'linear-gradient(135deg,#171c2b,#38bdf8)' },
+    { id: 't10', name: '১০. স্প্লিট সাইড-রেইল', sub: 'Left Sidebar + Dock', swatch: 'linear-gradient(135deg,#11081c,#fb7185)' }
   ];
 
   const CAT_COLORS = {
@@ -1307,7 +1064,7 @@
 
   const I18N = {
     bn: {
-      totalItems: 'মোট আইটেম', categories: 'ক্যাটাগরি', todayIn: 'আজ স্টক ইন', todayOut: 'আজ স্টক আউট',
+      totalItems: 'মোট আইটেম', categories: 'ক্যাটাগরি', todayIn: 'আজ ইন', todayOut: 'আজ আউট',
       totalValuation: 'মোট মালের মূল্য', parts: 'পার্টস', totalQty: 'মোট পিস',
       searchPh: 'কাস্টমারের নাম, মডেল বা পার্টস খুঁজুন...', scan: 'স্ক্যান',
       quickAccess: 'দ্রুত দেখুন', viewAll: 'সব দেখুন →', phoneBrands: 'মোবাইল ব্র্যান্ড',
@@ -1345,8 +1102,8 @@
       bulkSave: 'সবগুলো একসাথে সেভ করুন', pickPhoneTitle: 'ফোন মডেল সিলেক্ট করুন', statusLbl: 'ধরন / অবস্থা'
     },
     en: {
-      totalItems: 'Total Items', categories: 'Categories', todayIn: 'Today Stock In', todayOut: 'Today Stock Out',
-      totalValuation: 'TOTAL INVENTORY VALUATION', parts: 'Parts', totalQty: 'Total Qty',
+      totalItems: 'Items', categories: 'Categories', todayIn: 'Stock In', todayOut: 'Stock Out',
+      totalValuation: 'INVENTORY VALUATION', parts: 'Parts', totalQty: 'Qty',
       searchPh: 'Search customer, model or part...', scan: 'Scan',
       quickAccess: 'Quick Access', viewAll: 'View All →', phoneBrands: 'Phone Brands',
       allModels: 'All Models →', singleItems: 'Single Products / Cables',
@@ -1385,13 +1142,13 @@
 
   let db = null, currentUserAuth = null, currentShopId = '';
   let currentUserEmail = localStorage.getItem('bm_user_email') || '';
-  let userRole = localStorage.getItem('bm_user_role') || 'owner'; // 'owner' | 'admin' | 'viewer'
+  let userRole = localStorage.getItem('bm_user_role') || 'owner';
   let shopData = { name: 'Bm Telecom', cats: DEFAULT_CATS, members: [], todayIn: 0, todayOut: 0 };
   let itemsList = [], ordersList = [];
   let unsubShop = null, unsubItems = null, unsubOrders = null;
 
   let curLang = localStorage.getItem('ms_lang') || 'bn';
-  let curTheme = localStorage.getItem('ms_theme') || 'dark';
+  let manualThemeOverride = '';
   let curDesign = localStorage.getItem('bm_design') || 't1';
   let showBuy = false, activeTab = 'home';
   let selectedBrand = null, selectedModel = null, selectedPartCat = null;
@@ -1401,23 +1158,46 @@
   let bulkItemsTemp = [], confirmAction = null, forgotVerifiedShopId = '';
   let recognition = null, homeRecognition = null, voicePrefix = '', deferredPrompt = null;
 
-  const SVG = {
-    eye: `<svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
-    eyeOff: `<svg class="ico" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
-    sun: `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
-    moon: `<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-    phone: `<svg class="ico" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
-    battery: `<svg class="ico" viewBox="0 0 24 24"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>`,
-    cpu: `<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="1" y1="9" x2="4" y2="9"/></svg>`,
-    zap: `<svg class="ico" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-    ribbon: `<svg class="ico" viewBox="0 0 24 24"><path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><path d="M8 7V3"/><path d="M16 7V3"/><path d="M12 13v8"/></svg>`,
-    shield: `<svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
-    camera: `<svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
-    speaker: `<svg class="ico" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
-    box: `<svg class="ico" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`,
-    chevron: `<svg class="ico" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`,
-    arrowLeft: `<svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`
-  };
+  // ========= 10 DISTINCT APP ICON STYLES =========
+  function getAppIcons(design) {
+    const sw = design === 't6' ? '1.5' : (design === 't9' ? '2.4' : '2');
+    const filledNav = (design === 't2' || design === 't4');
+    return {
+      eye: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      eyeOff: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`,
+      sun: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+      moon: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      palette: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+      search: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      mic: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`,
+      scan: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>`,
+      navHome: filledNav
+        ? `<svg class="ico" style="fill:currentColor; stroke:none;" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>`
+        : (design === 't5'
+          ? `<svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 2 9 5 9 5 21 19 21 19 9 22 9 12 2"/></svg>`
+          : `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`),
+      navCats: filledNav
+        ? `<svg class="ico" style="fill:currentColor; stroke:none;" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>`
+        : `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="${design==='t5'?0:2}"/><rect x="14" y="3" width="7" height="7" rx="${design==='t5'?0:2}"/><rect x="14" y="14" width="7" height="7" rx="${design==='t5'?0:2}"/><rect x="3" y="14" width="7" height="7" rx="${design==='t5'?0:2}"/></svg>`,
+      navPaikari: filledNav
+        ? `<svg class="ico" style="fill:currentColor; stroke:none;" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`
+        : `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      navProfile: filledNav
+        ? `<svg class="ico" style="fill:currentColor; stroke:none;" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>`
+        : `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      phone: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="${design==='t5'?0:2}"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+      battery: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/></svg>`,
+      cpu: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>`,
+      zap: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      ribbon: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9z"/><path d="M12 13v8"/></svg>`,
+      shield: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      camera: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+      speaker: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+      box: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`,
+      chevron: `<svg class="ico" style="stroke-width:${sw}" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>`,
+      arrowLeft: `<svg class="ico" style="width:15px;height:15px;stroke-width:${sw}" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`
+    };
+  }
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -1432,45 +1212,12 @@
     deferredPrompt = null; document.getElementById('installPwaBtn').style.display = 'none';
   }
 
-  // ========= CRYPTO HASH & FORGOT PASSWORD UI INJECTOR =========
   async function sha256(str) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(str)));
     return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  function injectForgotPasswordUI() {
-    const siBox = document.getElementById('authSignInBox');
-    if (siBox && !document.getElementById('forgotPassLinkWrap')) {
-      const div = document.createElement('div');
-      div.id = 'forgotPassLinkWrap';
-      div.style.cssText = 'text-align:right; margin-top:8px;';
-      div.innerHTML = `<button type="button" class="link-btn" onclick="openForgotModal()" style="font-size:12px;">পাসওয়ার্ড ভুলে গেছেন? (Forgot Password)</button>`;
-      siBox.appendChild(div);
-    }
-    if (!document.getElementById('forgotPassModal')) {
-      const m = document.createElement('div');
-      m.id = 'forgotPassModal';
-      m.className = 'modal-bg center top-z';
-      m.innerHTML = `
-        <div class="modal" style="max-width:370px;">
-          <h2><span>🔑 পাসওয়ার্ড রিসেট (Forgot)</span><button class="close-x" onclick="closeModal('forgotPassModal')">&times;</button></h2>
-          <div id="fpStep1">
-            <p style="font-size:12px; color:var(--muted); margin-top:0;">আপনার দোকানের কোড ও এডমিন জিমেইল দিয়ে যাচাই করুন:</p>
-            <div class="form-group"><label>দোকান কোড (Shop Code)</label><input type="text" id="fpShopCode" placeholder="যেমন: bmtelecom_102" /></div>
-            <div class="form-group"><label>জিমেইল (Gmail)</label><input type="email" id="fpEmail" placeholder="example@gmail.com" /></div>
-            <button class="btn btn-primary" id="fpVerifyBtn" onclick="verifyForgotShop()">যাচাই করুন</button>
-          </div>
-          <div id="fpStep2" style="display:none;">
-            <p style="font-size:12px; color:var(--green); margin-top:0;">✓ দোকান যাচাই সম্পন্ন! এখন নতুন পাসওয়ার্ড দিন:</p>
-            <div class="form-group"><label>নতুন পাসওয়ার্ড (New Password)</label><input type="password" id="fpNewPass" placeholder="কমপক্ষে ৬ অক্ষর" /></div>
-            <div class="form-group"><label>নিশ্চিত করুন (Confirm Password)</label><input type="password" id="fpConfirmPass" placeholder="আবার লিখুন" /></div>
-            <button class="btn btn-primary" id="fpSaveBtn" onclick="saveForgotNewPass()">নতুন পাসওয়ার্ড সেভ করুন</button>
-          </div>
-        </div>`;
-      document.body.appendChild(m);
-    }
-  }
-
+  // ========= FORGOT PASSWORD LOGIC =========
   function openForgotModal() {
     forgotVerifiedShopId = '';
     document.getElementById('fpShopCode').value = localStorage.getItem('bm_offline_shopId') || '';
@@ -1484,10 +1231,7 @@
 
   async function ensureFirebaseAuthSession() {
     if (firebase.auth().currentUser) return firebase.auth().currentUser;
-    try {
-      const cred = await firebase.auth().signInAnonymously();
-      return cred.user;
-    } catch (e) { return null; }
+    try { return (await firebase.auth().signInAnonymously()).user; } catch (e) { return null; }
   }
 
   async function verifyForgotShop() {
@@ -1495,7 +1239,6 @@
     const email = document.getElementById('fpEmail').value.trim().toLowerCase();
     if (!code || !email) { showToast('দোকান কোড ও জিমেইল দিন!'); return; }
     if (!navigator.onLine) { showToast('পাসওয়ার্ড রিসেট করতে ইন্টারনেট চালু করুন!'); return; }
-
     const btn = document.getElementById('fpVerifyBtn');
     btn.disabled = true; btn.textContent = '...';
     try {
@@ -1504,19 +1247,13 @@
       if (!doc.exists) { showToast('এই কোডের কোনো দোকান পাওয়া যায়নি!'); return; }
       const d = doc.data();
       const isOwner = (d.ownerEmail || '').toLowerCase() === email;
-      const isAdminMember = (d.members || []).some(m => (m.email || '').toLowerCase() === email && m.canEdit);
-      if (!isOwner && !isAdminMember) {
-        showToast('এই জিমেইলটি ওই দোকানের এডমিন নয়!');
-        return;
-      }
+      const isAdminMem = (d.members || []).some(m => (m.email || '').toLowerCase() === email && m.canEdit);
+      if (!isOwner && !isAdminMem) { showToast('এই জিমেইলটি ওই দোকানের এডমিন নয়!'); return; }
       forgotVerifiedShopId = code;
       document.getElementById('fpStep1').style.display = 'none';
       document.getElementById('fpStep2').style.display = 'block';
-    } catch (e) {
-      showToast('যাচাই করা যায়নি: ' + e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = 'যাচাই করুন';
-    }
+    } catch (e) { showToast('যাচাই করা যায়নি: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'যাচাই করুন'; }
   }
 
   async function saveForgotNewPass() {
@@ -1525,64 +1262,46 @@
     const email = document.getElementById('fpEmail').value.trim();
     if (np.length < 6) { showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!'); return; }
     if (np !== cp) { showToast('দুটি পাসওয়ার্ড মেলেনি! আবার চেক করুন।'); return; }
-
     const btn = document.getElementById('fpSaveBtn');
     btn.disabled = true; btn.textContent = '...';
     try {
-      const hash = await sha256(np);
-      await db.collection('shops').doc(forgotVerifiedShopId).update({ adminPassHash: hash });
+      await db.collection('shops').doc(forgotVerifiedShopId).update({ adminPassHash: await sha256(np) });
       firebase.auth().sendPasswordResetEmail(email).catch(() => {});
       closeModal('forgotPassModal');
       document.getElementById('siEmail').value = email;
       document.getElementById('siPass').value = np;
       showToast('নতুন পাসওয়ার্ড সেট হয়েছে! এখন প্রবেশ করুন চাপুন।');
-    } catch (e) {
-      showToast('সেভ হয়নি: ' + e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = 'নতুন পাসওয়ার্ড সেভ করুন';
-    }
+    } catch (e) { showToast('সেভ হয়নি: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'নতুন পাসওয়ার্ড সেভ করুন'; }
   }
 
-  // ========= ROLE & PERMISSION CONTROL =========
-  function canEdit() {
-    return userRole === 'owner' || userRole === 'admin';
-  }
-
+  // ========= ROLE & PERMISSION LOCK =========
+  function canEdit() { return userRole === 'owner' || userRole === 'admin'; }
   function resolveUserRole() {
     const em = (currentUserEmail || (currentUserAuth && currentUserAuth.email) || '').toLowerCase();
     const ownerEm = (shopData.ownerEmail || '').toLowerCase();
-    if (em && ownerEm && em === ownerEm) {
-      userRole = 'owner';
-    } else if (em && Array.isArray(shopData.members)) {
+    if (em && ownerEm && em === ownerEm) userRole = 'owner';
+    else if (em && Array.isArray(shopData.members)) {
       const m = shopData.members.find(x => (x.email || '').toLowerCase() === em);
       userRole = (m && m.canEdit) ? 'admin' : 'viewer';
-    } else if (currentUserAuth && !currentUserAuth.isAnonymous && !ownerEm) {
-      userRole = 'owner';
-    } else {
-      userRole = 'viewer';
-    }
+    } else if (currentUserAuth && !currentUserAuth.isAnonymous && !ownerEm) userRole = 'owner';
+    else userRole = 'viewer';
     localStorage.setItem('bm_user_role', userRole);
     applyPermissionUI();
   }
-
   function applyPermissionUI() {
-    const editable = canEdit();
-    document.body.classList.toggle('read-only-mode', !editable);
-    const rb = document.getElementById('roleBadge');
-    if (rb) {
-      rb.textContent = userRole === 'owner' ? 'Admin' : (userRole === 'admin' ? 'Admin+' : 'View Only');
-      rb.classList.toggle('viewer', !editable);
-    }
+    document.body.classList.toggle('read-only-mode', !canEdit());
     const adminCard = document.getElementById('adminUsersCard');
-    if (adminCard) adminCard.style.display = (userRole === 'owner' || userRole === 'admin') ? 'block' : 'none';
+    if (adminCard) adminCard.style.display = canEdit() ? 'block' : 'none';
   }
 
   // ========= OFFLINE CACHE & NETWORK MONITOR =========
   function updateNetworkStatus() {
-    document.getElementById('offlinePill').classList.toggle('show', !navigator.onLine);
+    const pill = document.getElementById('offlinePill');
+    if (pill) pill.classList.toggle('show', !navigator.onLine);
   }
-  window.addEventListener('online', () => { updateNetworkStatus(); showToast('ইন্টারনেট সংযোগ ফিরে এসেছে!'); });
-  window.addEventListener('offline', () => { updateNetworkStatus(); showToast('অফলাইন মোড: সার্চ ও হিসাব দেখতে পারবেন'); });
+  window.addEventListener('online', () => { updateNetworkStatus(); renderDynamicTopbar(); showToast('ইন্টারনেট সংযোগ ফিরে এসেছে!'); });
+  window.addEventListener('offline', () => { updateNetworkStatus(); renderDynamicTopbar(); showToast('অফলাইন মোড: সার্চ ও হিসাব দেখতে পারবেন'); });
 
   function saveOfflineSnapshot() {
     try {
@@ -1604,12 +1323,7 @@
       if (sd) shopData = JSON.parse(sd);
       if (it) itemsList = JSON.parse(it);
       if (ord) ordersList = JSON.parse(ord);
-      if (sid && (sd || it || ord)) {
-        resolveUserRole();
-        updateShopIdentityUI();
-        renderAllViews();
-        return true;
-      }
+      if (sid && (sd || it || ord)) { resolveUserRole(); applyDesignStudio(); renderAllViews(); return true; }
     } catch (e) {}
     return false;
   }
@@ -1625,21 +1339,19 @@
     document.getElementById('confirmTitle').textContent = title;
     document.getElementById('confirmMsg').textContent = msg;
     confirmAction = onOk;
-    document.getElementById('confirmOkBtn').onclick = async () => {
-      closeModal('confirmModal');
-      if (confirmAction) await confirmAction();
-    };
+    document.getElementById('confirmOkBtn').onclick = async () => { closeModal('confirmModal'); if (confirmAction) await confirmAction(); };
     document.getElementById('confirmModal').classList.add('open');
   }
 
-  // ========= 10 THEMES + LOGO + POSTER + CUSTOMIZATION STUDIO =========
+  // ========= DESIGN STUDIO: 10 TRULY UNIQUE APPS =========
   function applyDesignStudio() {
+    const isLightNative = ['t2', 't3', 't4', 't6'].includes(curDesign);
     document.documentElement.setAttribute('data-design', curDesign);
-    document.documentElement.setAttribute('data-theme', curDesign === 't6' ? 'light' : curTheme);
-    document.getElementById('themeBtn').innerHTML = (curDesign === 't6' || curTheme === 'light') ? SVG.moon : SVG.sun;
+    document.documentElement.classList.toggle('manual-theme-override', !!manualThemeOverride);
+    document.documentElement.setAttribute('data-theme', manualThemeOverride || (isLightNative ? 'light' : 'dark'));
 
-    const alpha = Number(localStorage.getItem('bm_card_alpha') || 68);
-    const dim = Number(localStorage.getItem('bm_poster_dim') || 48);
+    const alpha = Number(localStorage.getItem('bm_card_alpha') || 72);
+    const dim = Number(localStorage.getItem('bm_poster_dim') || 45);
     document.documentElement.style.setProperty('--card-alpha', (alpha / 100).toFixed(2));
     document.documentElement.style.setProperty('--poster-dim', (dim / 100).toFixed(2));
 
@@ -1660,30 +1372,25 @@
 
     const logo = localStorage.getItem('bm_logo_img');
     document.getElementById('appBgLogo').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : '';
-    const shopInitial = (shopData.name || 'Bm Telecom').charAt(0).toUpperCase();
-    document.getElementById('topbarLogoMini').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : shopInitial;
     document.getElementById('authLogoBox').innerHTML = logo ? `<img src="${logo}" alt="Logo" />` : `<svg class="ico" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`;
 
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = (curDesign === 't1') ? '#000000' : (curTheme === 'light' || curDesign === 't6' ? '#ffffff' : '#070d19');
+    if (meta) meta.content = isLightNative ? '#ffffff' : '#000000';
   }
 
   function toggleTheme() {
-    if (curDesign === 't6') { curDesign = 't1'; localStorage.setItem('bm_design', 't1'); }
-    curTheme = curTheme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('ms_theme', curTheme);
+    const isLightNow = document.documentElement.getAttribute('data-theme') === 'light';
+    manualThemeOverride = isLightNow ? 'dark' : 'light';
     applyDesignStudio();
     renderAllViews();
   }
 
   function openThemeStudio() {
     renderThemeGrid();
-    const alpha = Number(localStorage.getItem('bm_card_alpha') || 68);
-    const dim = Number(localStorage.getItem('bm_poster_dim') || 48);
-    document.getElementById('rngCardAlpha').value = alpha;
-    document.getElementById('lblCardAlpha').textContent = alpha + '%';
-    document.getElementById('rngPosterDim').value = dim;
-    document.getElementById('lblPosterDim').textContent = dim + '%';
+    const alpha = Number(localStorage.getItem('bm_card_alpha') || 72);
+    const dim = Number(localStorage.getItem('bm_poster_dim') || 45);
+    document.getElementById('rngCardAlpha').value = alpha; document.getElementById('lblCardAlpha').textContent = alpha + '%';
+    document.getElementById('rngPosterDim').value = dim; document.getElementById('lblPosterDim').textContent = dim + '%';
     document.getElementById('clrCustomPrimary').value = localStorage.getItem('bm_custom_primary') || '#3b82f6';
     document.getElementById('clrCustomBg').value = localStorage.getItem('bm_custom_bg') || '#000000';
     document.getElementById('themeStudioModal').classList.add('open');
@@ -1702,12 +1409,12 @@
 
   function selectDesignTheme(id) {
     curDesign = id;
+    manualThemeOverride = ''; // Enforce native A-to-Z theme palette!
     localStorage.setItem('bm_design', id);
-    if (id === 't1') { curTheme = 'dark'; localStorage.setItem('ms_theme', 'dark'); }
     applyDesignStudio();
     renderThemeGrid();
     renderAllViews();
-    showToast('নতুন অ্যাপ ডিজাইন চালু হয়েছে!');
+    showToast('সম্পূর্ণ নতুন অ্যাপ থিম চালু হয়েছে!');
   }
 
   function updateCustomVisuals() {
@@ -1727,107 +1434,216 @@
   }
 
   function resetCustomColors() {
-    localStorage.removeItem('bm_custom_primary');
-    localStorage.removeItem('bm_custom_bg');
-    localStorage.setItem('bm_card_alpha', '68');
-    localStorage.setItem('bm_poster_dim', '48');
-    applyDesignStudio();
-    openThemeStudio();
-    showToast('ডিফল্ট থিম কালার সেট হয়েছে!');
+    localStorage.removeItem('bm_custom_primary'); localStorage.removeItem('bm_custom_bg');
+    localStorage.setItem('bm_card_alpha', '72'); localStorage.setItem('bm_poster_dim', '45');
+    manualThemeOverride = ''; applyDesignStudio(); openThemeStudio();
+    showToast('ডিফল্ট থিম সেট হয়েছে!');
   }
 
   async function uploadBrandAsset(event, kind) {
-    const file = event.target.files[0];
-    event.target.value = '';
+    const file = event.target.files[0]; event.target.value = '';
     if (!file) return;
     try {
       const c = await resizeImageCanvas(file, kind === 'poster' ? 1080 : 420);
-      const dataUrl = c.toDataURL(kind === 'logo' ? 'image/png' : 'image/jpeg', 0.82);
-      localStorage.setItem(kind === 'poster' ? 'bm_poster_img' : 'bm_logo_img', dataUrl);
-      applyDesignStudio();
-      renderAllViews();
+      localStorage.setItem(kind === 'poster' ? 'bm_poster_img' : 'bm_logo_img', c.toDataURL(kind === 'logo' ? 'image/png' : 'image/jpeg', 0.82));
+      applyDesignStudio(); renderAllViews();
       showToast(kind === 'poster' ? 'পোস্টার সেট হয়েছে!' : 'লোগো সেট হয়েছে!');
-    } catch (e) { showToast('ছবি সেভ করতে সমস্যা হয়েছে (ছোট ছবি দিন)'); }
+    } catch (e) { showToast('ছবি সেভ করতে সমস্যা হয়েছে'); }
   }
 
   function clearBrandAsset(kind) {
     localStorage.removeItem(kind === 'poster' ? 'bm_poster_img' : 'bm_logo_img');
-    applyDesignStudio();
-    renderAllViews();
+    applyDesignStudio(); renderAllViews();
     showToast(kind === 'poster' ? 'পোস্টার সরানো হয়েছে' : 'লোগো সরানো হয়েছে');
   }
 
   function applyLang() {
     const dict = I18N[curLang] || I18N.bn;
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const k = el.getAttribute('data-i18n');
-      if (dict[k]) el.textContent = dict[k];
-    });
-    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-      const k = el.getAttribute('data-i18n-ph');
-      if (dict[k]) el.placeholder = dict[k];
-    });
-    document.getElementById('langBtn').textContent = curLang === 'bn' ? 'EN' : 'বাংলা';
+    document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.getAttribute('data-i18n-ph'); if (dict[k]) el.placeholder = dict[k]; });
     document.getElementById('authLangBtn').textContent = curLang === 'bn' ? 'English' : 'বাংলা';
-    applyDesignStudio();
-    renderAllViews();
+    applyDesignStudio(); renderAllViews();
   }
-  function toggleLang() {
-    curLang = curLang === 'bn' ? 'en' : 'bn';
-    localStorage.setItem('ms_lang', curLang);
-    applyLang();
-  }
+  function toggleLang() { curLang = curLang === 'bn' ? 'en' : 'bn'; localStorage.setItem('ms_lang', curLang); applyLang(); }
 
   function getCatVisual(name) {
+    const icoSet = getAppIcons(curDesign);
     const n = (name || '').toLowerCase();
     const bg = CAT_COLORS[n] || (n.includes('lcd') && !n.includes('ribbon') ? '#2563eb' : n.includes('battery') ? '#16a34a' : n.includes('ribbon') ? '#0d9488' : n.includes('board') ? '#7c3aed' : n.includes('shell') ? '#e11d48' : n.includes('camera') ? '#0284c7' : '#d97706');
-    let ico = SVG.box;
-    if (n.includes('lcd') && !n.includes('ribbon')) ico = SVG.phone;
-    else if (n.includes('battery')) ico = SVG.battery;
-    else if (n.includes('button')) ico = SVG.zap;
-    else if (n.includes('logic') || n.includes('mother')) ico = SVG.cpu;
-    else if (n.includes('ribbon') || n.includes('cable')) ico = SVG.ribbon;
-    else if (n.includes('shell') || n.includes('back')) ico = SVG.shield;
-    else if (n.includes('camera')) ico = SVG.camera;
-    else if (n.includes('speaker') || n.includes('mic')) ico = SVG.speaker;
+    let ico = icoSet.box;
+    if (n.includes('lcd') && !n.includes('ribbon')) ico = icoSet.phone;
+    else if (n.includes('battery')) ico = icoSet.battery;
+    else if (n.includes('button')) ico = icoSet.zap;
+    else if (n.includes('logic') || n.includes('mother')) ico = icoSet.cpu;
+    else if (n.includes('ribbon') || n.includes('cable')) ico = icoSet.ribbon;
+    else if (n.includes('shell') || n.includes('back')) ico = icoSet.shield;
+    else if (n.includes('camera')) ico = icoSet.camera;
+    else if (n.includes('speaker') || n.includes('mic')) ico = icoSet.speaker;
     return { bg, ico };
   }
 
   function getBrandStyle(name) {
     const n = (name || '').toLowerCase();
-    if (n.includes('samsung')) return { code: 'SAM', bg: 'rgba(37,99,235,0.2)', fg: '#60a5fa' };
-    if (n.includes('xiaomi') || n.includes('redmi')) return { code: 'Mi', bg: 'rgba(249,115,22,0.2)', fg: '#fb923c' };
-    if (n.includes('poco')) return { code: 'POCO', bg: 'rgba(234,179,8,0.2)', fg: '#facc15' };
-    if (n.includes('infinix')) return { code: 'IX', bg: 'rgba(34,197,94,0.2)', fg: '#4ade80' };
-    if (n.includes('vivo')) return { code: 'vivo', bg: 'rgba(14,165,233,0.2)', fg: '#38bdf8' };
-    if (n.includes('oppo')) return { code: 'OPPO', bg: 'rgba(22,163,74,0.2)', fg: '#4ade80' };
-    if (n.includes('realme')) return { code: 'R', bg: 'rgba(234,179,8,0.2)', fg: '#facc15' };
-    if (n.includes('iphone')) return { code: 'iOS', bg: 'rgba(148,163,184,0.2)', fg: '#cbd5e1' };
-    return { code: (name || 'BR').slice(0, 2).toUpperCase(), bg: 'rgba(124,58,237,0.2)', fg: '#a78bfa' };
+    if (n.includes('samsung')) return { code: 'SAM', bg: 'rgba(37,99,235,0.2)', fg: '#3b82f6' };
+    if (n.includes('xiaomi') || n.includes('redmi')) return { code: 'Mi', bg: 'rgba(249,115,22,0.2)', fg: '#f97316' };
+    if (n.includes('poco')) return { code: 'POCO', bg: 'rgba(234,179,8,0.2)', fg: '#eab308' };
+    if (n.includes('infinix')) return { code: 'IX', bg: 'rgba(34,197,94,0.2)', fg: '#22c55e' };
+    if (n.includes('vivo')) return { code: 'vivo', bg: 'rgba(14,165,233,0.2)', fg: '#0ea5e9' };
+    if (n.includes('oppo')) return { code: 'OPPO', bg: 'rgba(22,163,74,0.2)', fg: '#16a34a' };
+    if (n.includes('realme')) return { code: 'R', bg: 'rgba(234,179,8,0.2)', fg: '#eab308' };
+    if (n.includes('iphone')) return { code: 'iOS', bg: 'rgba(148,163,184,0.2)', fg: '#64748b' };
+    return { code: (name || 'BR').slice(0, 2).toUpperCase(), bg: 'rgba(124,58,237,0.2)', fg: '#8b5cf6' };
   }
 
-  function isSingleItem(it) {
-    if (it.type === 'single') return true;
-    if (it.type === 'part') return false;
-    return !it.model && !it.brand;
-  }
-  function getItemTitle(it) {
-    return isSingleItem(it) ? (it.name || it.model || it.brand || 'Item') : `${it.brand || ''} ${it.model || ''}`.trim();
-  }
-  function getCats() {
-    const base = shopData.cats || DEFAULT_CATS;
-    return base.length ? base : DEFAULT_CATS;
+  function isSingleItem(it) { return it.type === 'single' ? true : (it.type === 'part' ? false : (!it.model && !it.brand)); }
+  function getItemTitle(it) { return isSingleItem(it) ? (it.name || it.model || it.brand || 'Item') : `${it.brand || ''} ${it.model || ''}`.trim(); }
+  function getCats() { const base = shopData.cats || DEFAULT_CATS; return base.length ? base : DEFAULT_CATS; }
+
+  // ========= 10 COMPLETELY DIFFERENT TOPBARS & BOTTOM NAVS =========
+  function renderDynamicTopbar() {
+    if (document.activeElement && document.activeElement.id === 'searchInput') return;
+    const slot = document.getElementById('appTopbarSlot');
+    const ico = getAppIcons(curDesign);
+    const sName = esc(shopData.name || 'Bm Telecom');
+    const logo = localStorage.getItem('bm_logo_img');
+    const av = logo ? `<img src="${logo}" alt="Logo"/>` : sName.charAt(0).toUpperCase();
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const offHtml = `<span class="offline-pill ${!navigator.onLine ? 'show' : ''}" id="offlinePill">● অফলাইন</span>`;
+    const roleHtml = `<span class="role-badge ${canEdit() ? '' : 'viewer'}">${canEdit() ? 'Admin' : 'Viewer'}</span>`;
+    const stdActs = `
+      <button class="t-btn icon-only" onclick="openThemeStudio()">${ico.palette}</button>
+      <button class="t-btn" onclick="toggleLang()">${curLang === 'bn' ? 'EN' : 'বাংলা'}</button>
+      <button class="t-btn icon-only" onclick="toggleBuyPrice()">${showBuy ? ico.eye : ico.eyeOff}</button>
+      <button class="t-btn icon-only" onclick="toggleTheme()">${isLight ? ico.moon : ico.sun}</button>`;
+
+    const inHomeDash = (activeTab === 'home' && !selectedBrand && !selectedModel && !selectedPartCat);
+
+    if (curDesign === 't2' && inHomeDash) {
+      // CapCut: NO topbar on Home (Hero Banner IS the top!)
+      slot.innerHTML = '';
+      return;
+    }
+
+    if (curDesign === 't3' && inHomeDash) {
+      // Google Play Books: Top Search Pill + Underline Tabs!
+      const dict = I18N[curLang] || I18N.bn;
+      slot.innerHTML = `
+        <div class="gp-top-wrap">
+          <div class="gp-search-pill">
+            <span style="color:var(--muted); display:flex;" onclick="switchTab('home')">${ico.search}</span>
+            <input type="text" id="searchInput" placeholder="${dict.searchPh}" oninput="renderHomeSearch()" />
+            <button class="t-btn icon-only admin-only" style="border:none; background:none;" onclick="startHomeVoiceCommand()">${ico.mic}</button>
+            <button class="t-btn icon-only" style="border:none; background:none;" onclick="openThemeStudio()">${ico.palette}</button>
+            <div class="topbar-logo-mini" style="border-radius:50%; width:30px; height:30px;" onclick="switchTab('profile')">${av}</div>
+          </div>
+          <div class="gp-tabs-row">
+            <button class="gp-tab active" onclick="switchTab('home')">সব স্টক</button>
+            <button class="gp-tab" onclick="switchTab('cats')">ক্যাটাগরি</button>
+            <button class="gp-tab" onclick="openPhonePickerModal()">ফোন মডেল</button>
+            <button class="gp-tab" onclick="switchTab('orders')">পাইকারি বাকি</button>
+            <button class="gp-tab" onclick="toggleBuyPrice()">${showBuy ? 'কেনাদাম ✓' : 'কেনাদাম'}</button>
+          </div>
+        </div>`;
+      return;
+    }
+
+    if (curDesign === 't4') {
+      // Xiaomi Themes Style: Top Segmented Text Tabs + Action Icons
+      slot.innerHTML = `
+        <header class="topbar" style="border-bottom:none; padding:10px 14px 4px;">
+          <div style="display:flex; gap:14px; align-items:baseline; overflow-x:auto;">
+            <span onclick="switchTab('home')" style="font-size:${activeTab==='home'?'18px':'14px'}; font-weight:800; color:${activeTab==='home'?'var(--text)':'var(--muted)'}; cursor:pointer;">${sName}</span>
+            <span onclick="switchTab('cats')" style="font-size:${activeTab==='cats'?'18px':'14px'}; font-weight:700; color:${activeTab==='cats'?'var(--text)':'var(--muted)'}; cursor:pointer;">ক্যাটাগরি</span>
+            <span onclick="switchTab('orders')" style="font-size:${activeTab==='orders'?'18px':'14px'}; font-weight:700; color:${activeTab==='orders'?'var(--text)':'var(--muted)'}; cursor:pointer;">পাইকারি</span>
+          </div>
+          <div class="topbar-actions">${offHtml}<button class="t-btn icon-only" onclick="openThemeStudio()">${ico.palette}</button><button class="t-btn icon-only" onclick="toggleBuyPrice()">${showBuy ? ico.eye : ico.eyeOff}</button></div>
+        </header>`;
+      return;
+    }
+
+    if (curDesign === 't5') {
+      // Cyber HUD Topbar
+      slot.innerHTML = `
+        <header class="topbar" style="border-bottom:1.5px solid var(--primary); box-shadow:0 0 18px rgba(34,211,238,0.2);">
+          <div class="topbar-left">
+            <span style="color:var(--primary); font-family:'Orbitron',monospace; font-size:12px; font-weight:700;">[SYS]</span>
+            <div class="topbar-title" style="font-family:'Orbitron','Hind Siliguri',sans-serif;">${sName}</div>
+            ${roleHtml}${offHtml}
+          </div>
+          <div class="topbar-actions">${stdActs}</div>
+        </header>`;
+      return;
+    }
+
+    if (curDesign === 't7') {
+      // Royal Gold Centered Monogram Header
+      slot.innerHTML = `
+        <header class="topbar" style="border-bottom:1px solid rgba(251,191,36,0.35);">
+          <div class="topbar-left"><div class="topbar-logo-mini" style="border:1px solid #fbbf24;">${av}</div>${roleHtml}${offHtml}</div>
+          <div class="topbar-title" style="font-family:'Playfair Display','Hind Siliguri',serif; color:#fde68a; letter-spacing:0.6px;">✦ ${sName} ✦</div>
+          <div class="topbar-actions"><button class="t-btn icon-only" onclick="openThemeStudio()">${ico.palette}</button><button class="t-btn icon-only" onclick="toggleBuyPrice()">${showBuy ? ico.eye : ico.eyeOff}</button></div>
+        </header>`;
+      return;
+    }
+
+    if (curDesign === 't8') {
+      // Tally Accounting Topbar
+      slot.innerHTML = `
+        <header class="topbar" style="background:#0f172a; border-bottom:2px solid #0ea5e9; border-radius:0;">
+          <div class="topbar-left">
+            <div class="topbar-title" style="font-family:'JetBrains Mono','Hind Siliguri',monospace;">📒 ${sName}</div>
+            ${roleHtml}${offHtml}
+          </div>
+          <div class="topbar-actions">${stdActs}</div>
+        </header>`;
+      return;
+    }
+
+    // Default / t1 / t6 / t9 / t10
+    slot.innerHTML = `
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-logo-mini" onclick="switchTab('home')">${av}</div>
+          <div class="topbar-title">${sName}</div>
+          ${roleHtml}${offHtml}
+        </div>
+        <div class="topbar-actions">${stdActs}</div>
+      </header>`;
   }
 
-  function updateShopIdentityUI() {
-    const sName = shopData.name || 'Bm Telecom';
-    document.getElementById('headerShopName').textContent = sName;
-    applyDesignStudio();
+  function renderDynamicBottomNav() {
+    const slot = document.getElementById('appBottomNavSlot');
+    const ico = getAppIcons(curDesign);
+    const dict = I18N[curLang] || I18N.bn;
+    const tabs = [
+      { id: 'home', label: dict.navHome, icon: ico.navHome },
+      { id: 'cats', label: dict.navCats, icon: ico.navCats },
+      { id: 'orders', label: dict.navPaikari, icon: ico.navPaikari },
+      { id: 'profile', label: dict.navProfile, icon: ico.navProfile }
+    ];
+
+    slot.innerHTML = `
+      <nav class="bottom-nav">
+        ${tabs.map(t => {
+          const act = activeTab === t.id;
+          let extraPillStyle = '';
+          let extraItemStyle = '';
+          if (curDesign === 't4' && act) extraPillStyle = 'background:#f97316; color:#fff; border-radius:10px; width:34px; height:30px;';
+          if (curDesign === 't5' && act) extraItemStyle = 'border-top:2px solid #22d3ee; background:rgba(34,211,238,0.08);';
+          if (curDesign === 't6') extraPillStyle = 'background:transparent;';
+          if (curDesign === 't8' && act) extraItemStyle = 'background:rgba(14,165,233,0.22); border-top:3px solid #0ea5e9;';
+          if (curDesign === 't9' && act) extraPillStyle = 'background:var(--accent-grad); color:#fff; border-radius:50%; width:38px; height:38px; box-shadow:0 4px 12px rgba(0,0,0,0.4);';
+          return `
+            <button class="nav-item ${act ? 'active' : ''}" id="nav-${t.id}" style="${extraItemStyle}" onclick="switchTab('${t.id}')">
+              <div class="nav-pill" style="${extraPillStyle}">${t.icon}</div>
+              <span>${t.label}${curDesign === 't7' && act ? ' ◆' : ''}</span>
+            </button>`;
+        }).join('')}
+      </nav>`;
   }
 
-  // ========= FIREBASE AUTH + USER JOIN + OFFLINE BOOT =========
+  // ========= AUTH & JOIN HANDLERS =========
   function initApp() {
-    injectForgotPasswordUI();
     updateNetworkStatus();
     applyDesignStudio();
     applyLang();
@@ -1884,7 +1700,6 @@
         document.getElementById('authScreen').classList.remove('open');
         connectToShop(sid);
       } else if (!user.isAnonymous) {
-        // Logged in with Google for first time -> Ask ONLY for Shop Code!
         document.getElementById('authMainFlow').style.display = 'none';
         document.getElementById('googleCodePromptBox').style.display = 'block';
         document.getElementById('googleSignedEmailLbl').textContent = user.email || '';
@@ -1912,21 +1727,16 @@
     document.getElementById('authSignUpBox').style.display = mode === 'signup' ? 'block' : 'none';
   }
 
-  // Tab A: User enters ONLY Shop Code + Any Gmail -> enters shop directly!
   async function doManualUserJoin() {
     const code = document.getElementById('joinShopCodeInp').value.trim().toLowerCase();
     const gmail = document.getElementById('joinGmailInp').value.trim().toLowerCase();
-    if (!code || !gmail || !gmail.includes('@')) {
-      showToast('সঠিক দোকান কোড এবং আপনার জিমেইল লিখুন!'); return;
-    }
+    if (!code || !gmail || !gmail.includes('@')) { showToast('সঠিক দোকান কোড এবং আপনার জিমেইল লিখুন!'); return; }
 
     if (!navigator.onLine) {
       if (code === localStorage.getItem('bm_offline_shopId')) {
-        currentUserEmail = gmail;
-        localStorage.setItem('bm_user_email', gmail);
+        currentUserEmail = gmail; localStorage.setItem('bm_user_email', gmail);
         document.getElementById('authScreen').classList.remove('open');
-        loadOfflineSnapshot();
-        return;
+        loadOfflineSnapshot(); return;
       }
       showToast('প্রথমবার দোকানে ঢুকতে ইন্টারনেট সংযোগ লাগবে!'); return;
     }
@@ -1937,16 +1747,13 @@
       const u = await ensureFirebaseAuthSession();
       const doc = await db.collection('shops').doc(code).get();
       if (!doc.exists) { showToast('এই কোডের কোনো দোকান পাওয়া যায়নি!'); return; }
-
       const sData = doc.data();
       const members = [...(sData.members || [])];
       if (!members.some(m => (m.email || '').toLowerCase() === gmail) && (sData.ownerEmail || '').toLowerCase() !== gmail) {
         members.push({ name: gmail.split('@')[0], email: gmail, canEdit: false });
         await db.collection('shops').doc(code).update({ members }).catch(() => {});
       }
-
-      currentUserEmail = gmail;
-      localStorage.setItem('bm_user_email', gmail);
+      currentUserEmail = gmail; localStorage.setItem('bm_user_email', gmail);
       if (u) {
         localStorage.setItem('ms_shop_uid_' + u.uid, code);
         await db.collection('users_map').doc(u.uid).set({ shopId: code, email: gmail }).catch(() => {});
@@ -1954,31 +1761,24 @@
       document.getElementById('authScreen').classList.remove('open');
       connectToShop(code);
       showToast('দোকানে প্রবেশ করেছেন!');
-    } catch (e) {
-      showToast('এরর: ' + e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = 'দোকানে প্রবেশ করুন';
-    }
+    } catch (e) { showToast('এরর: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'দোকানে প্রবেশ করুন'; }
   }
 
   async function doGoogleSignIn() {
-    const btn = document.getElementById('googleBtn');
-    btn.disabled = true;
+    const btn = document.getElementById('googleBtn'); btn.disabled = true;
     try {
       const provider = new firebase.auth.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       await firebase.auth().signInWithPopup(provider);
-    } catch (e) {
-      showToast('Google লগইন এরর: ' + e.message);
-    } finally { btn.disabled = false; }
+    } catch (e) { showToast('Google লগইন এরর: ' + e.message); }
+    finally { btn.disabled = false; }
   }
 
-  // After Google Sign In -> User enters ONLY Shop Code to join!
   async function doGoogleCodeJoin() {
     const code = document.getElementById('googleJoinShopCode').value.trim().toLowerCase();
     if (!code) { showToast('দোকান কোড লিখুন!'); return; }
-    const btn = document.getElementById('googleJoinBtn');
-    btn.disabled = true; btn.textContent = '...';
+    const btn = document.getElementById('googleJoinBtn'); btn.disabled = true; btn.textContent = '...';
     try {
       const doc = await db.collection('shops').doc(code).get();
       if (!doc.exists) { showToast('এই কোডের দোকান পাওয়া যায়নি!'); return; }
@@ -1989,18 +1789,14 @@
         members.push({ name: currentUserAuth.displayName || gmail.split('@')[0], email: gmail, canEdit: false });
         await db.collection('shops').doc(code).update({ members }).catch(() => {});
       }
-      currentUserEmail = gmail;
-      localStorage.setItem('bm_user_email', gmail);
+      currentUserEmail = gmail; localStorage.setItem('bm_user_email', gmail);
       localStorage.setItem('ms_shop_uid_' + currentUserAuth.uid, code);
       await db.collection('users_map').doc(currentUserAuth.uid).set({ shopId: code, email: gmail });
       document.getElementById('authScreen').classList.remove('open');
       connectToShop(code);
       showToast('দোকানে প্রবেশ করেছেন!');
-    } catch (e) {
-      showToast('এরর: ' + e.message);
-    } finally {
-      btn.disabled = false; btn.textContent = 'এই কোডের দোকানে ঢুকুন';
-    }
+    } catch (e) { showToast('এরর: ' + e.message); }
+    finally { btn.disabled = false; btn.textContent = 'এই কোডের দোকানে ঢুকুন'; }
   }
 
   function showCreateShopAfterGoogle() {
@@ -2016,33 +1812,25 @@
     const email = document.getElementById('siEmail').value.trim().toLowerCase();
     const pass = document.getElementById('siPass').value;
     if (!email || !pass) { showToast('জিমেইল ও পাসওয়ার্ড দিন!'); return; }
-    const btn = document.getElementById('siBtn');
-    btn.disabled = true; btn.textContent = '...';
+    const btn = document.getElementById('siBtn'); btn.disabled = true; btn.textContent = '...';
     try {
       await firebase.auth().signInWithEmailAndPassword(email, pass);
-      currentUserEmail = email;
-      localStorage.setItem('bm_user_email', email);
+      currentUserEmail = email; localStorage.setItem('bm_user_email', email);
     } catch (e) {
-      // Fallback: check if password was reset via Forgot Password (Shop Code + Gmail)
       try {
         const u = await ensureFirebaseAuthSession();
         const passHash = await sha256(pass);
         const snap = await db.collection('shops').where('ownerEmail', '==', email).limit(3).get();
         const matchDoc = snap.docs.find(d => d.data().adminPassHash === passHash);
         if (matchDoc) {
-          currentUserEmail = email;
-          localStorage.setItem('bm_user_email', email);
+          currentUserEmail = email; localStorage.setItem('bm_user_email', email);
           if (u) localStorage.setItem('ms_shop_uid_' + u.uid, matchDoc.id);
           document.getElementById('authScreen').classList.remove('open');
-          connectToShop(matchDoc.id);
-          showToast('লগইন সফল!');
-          return;
+          connectToShop(matchDoc.id); showToast('লগইন সফল!'); return;
         }
       } catch (err2) {}
       showToast('লগইন হয়নি: জিমেইল বা পাসওয়ার্ড ভুল');
-    } finally {
-      btn.disabled = false; applyLang();
-    }
+    } finally { btn.disabled = false; applyLang(); }
   }
 
   async function doGmailSignUp() {
@@ -2051,45 +1839,30 @@
     const pass = document.getElementById('suPass').value;
     const useStarter = document.getElementById('suStarter').checked;
     const isGoogleLogged = currentUserAuth && !currentUserAuth.isAnonymous && (currentUserAuth.email || '').toLowerCase() === email;
-
-    if (!shopName || !email || (!isGoogleLogged && pass.length < 6)) {
-      showToast('দোকানের নাম, জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return;
-    }
-
-    const btn = document.getElementById('suBtn');
-    btn.disabled = true; btn.textContent = '...';
+    if (!shopName || !email || (!isGoogleLogged && pass.length < 6)) { showToast('দোকানের নাম, জিমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন!'); return; }
+    const btn = document.getElementById('suBtn'); btn.disabled = true; btn.textContent = '...';
     try {
       const cred = isGoogleLogged ? { user: currentUserAuth } : await firebase.auth().createUserWithEmailAndPassword(email, pass);
       const slug = shopName.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'bmtelecom';
       const sid = `${slug}_${Math.floor(100 + Math.random() * 900)}`;
       const today = new Date().toISOString().slice(0, 10);
       const passHash = pass ? await sha256(pass) : '';
-
       await db.collection('shops').doc(sid).set({
         name: shopName, ownerEmail: email, adminPassHash: passHash, cats: DEFAULT_CATS,
-        members: [{ name: 'Owner', email, canEdit: true }],
-        todayDate: today, todayIn: 0, todayOut: 0, createdAt: Date.now()
+        members: [{ name: 'Owner', email, canEdit: true }], todayDate: today, todayIn: 0, todayOut: 0, createdAt: Date.now()
       });
       await db.collection('users_map').doc(cred.user.uid).set({ shopId: sid, email });
-      currentUserEmail = email;
-      localStorage.setItem('bm_user_email', email);
+      currentUserEmail = email; localStorage.setItem('bm_user_email', email);
       localStorage.setItem('ms_shop_uid_' + cred.user.uid, sid);
-
       if (useStarter) {
         const batch = db.batch();
-        STARTER_ITEMS.forEach((it, idx) => {
-          batch.set(db.collection('shops').doc(sid).collection('items').doc(String(Date.now() + idx)), { ...it, updatedAt: Date.now() });
-        });
+        STARTER_ITEMS.forEach((it, idx) => batch.set(db.collection('shops').doc(sid).collection('items').doc(String(Date.now() + idx)), { ...it, updatedAt: Date.now() }));
         await batch.commit();
       }
       document.getElementById('authScreen').classList.remove('open');
-      connectToShop(sid);
-      showToast('Bm Telecom দোকান তৈরি হয়েছে!');
-    } catch (e) {
-      showToast('এরর: ' + e.message);
-    } finally {
-      btn.disabled = false; applyLang();
-    }
+      connectToShop(sid); showToast('Bm Telecom দোকান তৈরি হয়েছে!');
+    } catch (e) { showToast('এরর: ' + e.message); }
+    finally { btn.disabled = false; applyLang(); }
   }
 
   async function signOutAccount() {
@@ -2097,39 +1870,26 @@
     await firebase.auth().signOut().catch(() => {});
     if (unsubShop) unsubShop(); if (unsubItems) unsubItems(); if (unsubOrders) unsubOrders();
     currentShopId = ''; currentUserEmail = ''; itemsList = []; ordersList = [];
-    localStorage.removeItem('bm_offline_shopId');
-    localStorage.removeItem('bm_user_email');
-    resetAuthUI();
-    document.getElementById('authScreen').classList.add('open');
+    localStorage.removeItem('bm_offline_shopId'); localStorage.removeItem('bm_user_email');
+    resetAuthUI(); document.getElementById('authScreen').classList.add('open');
   }
 
   function connectToShop(sid) {
-    currentShopId = sid;
-    localStorage.setItem('bm_offline_shopId', sid);
+    currentShopId = sid; localStorage.setItem('bm_offline_shopId', sid);
     if (unsubShop) unsubShop(); if (unsubItems) unsubItems(); if (unsubOrders) unsubOrders();
-
     if (!db) return;
     const shopRef = db.collection('shops').doc(sid);
     unsubShop = shopRef.onSnapshot((doc) => {
       if (!doc.exists) return;
-      shopData = doc.data();
-      resolveUserRole();
-      saveOfflineSnapshot();
-      updateShopIdentityUI();
-      renderAllViews();
+      shopData = doc.data(); resolveUserRole(); saveOfflineSnapshot(); renderAllViews();
     });
-
     unsubItems = shopRef.collection('items').orderBy('updatedAt', 'desc').onSnapshot((snap) => {
-      itemsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveOfflineSnapshot();
-      renderAllViews();
+      itemsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveOfflineSnapshot(); renderAllViews();
     });
-
     unsubOrders = shopRef.collection('orders').orderBy('createdAt', 'desc').onSnapshot((snap) => {
-      ordersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      saveOfflineSnapshot();
+      ordersList = snap.docs.map(d => ({ id: d.id, ...d.data() })); saveOfflineSnapshot();
       if (activeTab === 'orders') renderOrdersTable();
-      if (activeTab === 'home' && document.getElementById('searchInput').value.trim()) renderHomeSearch();
+      if (activeTab === 'home' && document.getElementById('searchInput')?.value.trim()) renderHomeSearch();
     });
   }
 
@@ -2137,7 +1897,7 @@
     activeTab = tab;
     if (tab === 'home') {
       selectedBrand = null; selectedModel = null; selectedPartCat = null;
-      document.getElementById('searchInput').value = '';
+      if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     if (tab === 'cats' && !keepCat) { selectedCatInTab = null; window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -2145,21 +1905,17 @@
 
     ['home', 'cats', 'orders', 'profile'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === tab) ? 'block' : 'none';
-      document.getElementById('nav-' + t).classList.toggle('active', t === tab);
     });
     document.getElementById('fabAdd').style.display = ((tab === 'home' || tab === 'cats') && canEdit()) ? 'flex' : 'none';
     renderAllViews();
   }
 
-  function toggleBuyPrice() {
-    showBuy = !showBuy;
-    document.getElementById('eyeBtn').innerHTML = showBuy ? SVG.eye : SVG.eyeOff;
-    renderAllViews();
-  }
+  function toggleBuyPrice() { showBuy = !showBuy; renderAllViews(); }
 
   function renderAllViews() {
-    document.getElementById('eyeBtn').innerHTML = showBuy ? SVG.eye : SVG.eyeOff;
     applyPermissionUI();
+    renderDynamicTopbar();
+    renderDynamicBottomNav();
     if (activeTab === 'home') renderHomeView();
     if (activeTab === 'cats') renderCatsTab();
     if (activeTab === 'orders') renderOrdersTable();
@@ -2172,90 +1928,19 @@
       const rawName = (o.customer || 'কাস্টমার').trim();
       const key = rawName.toLowerCase();
       if (!map.has(key)) map.set(key, { name: rawName, totalBill: 0, totalPaid: 0, dueAmount: 0, entries: [] });
-      const c = map.get(key);
-      const amt = Number(o.price) || 0;
+      const c = map.get(key); const amt = Number(o.price) || 0;
       if (o.type === 'payment') c.totalPaid += amt;
       else { c.totalBill += amt; if (o.paid) c.totalPaid += amt; }
-      c.dueAmount = Math.max(0, c.totalBill - c.totalPaid);
-      c.entries.push(o);
+      c.dueAmount = Math.max(0, c.totalBill - c.totalPaid); c.entries.push(o);
     });
     return Array.from(map.values()).sort((a, b) => b.dueAmount - a.dueAmount);
   }
 
-  // ========= 10 A-TO-Z DIFFERENT APP HOME HERO LAYOUTS =========
-  function renderHomeHeroHTML(cats, totalQty, totalVal, tIn, tOut) {
-    const dict = I18N[curLang] || I18N.bn;
-    const sName = esc(shopData.name || 'Bm Telecom');
-    const logo = localStorage.getItem('bm_logo_img');
-    const avHtml = logo ? `<img src="${logo}" alt="Logo" />` : sName.charAt(0).toUpperCase();
-    const tIdx = DESIGN_THEMES.findIndex(t => t.id === curDesign) + 1;
-    const themeLabel = curLang === 'bn' ? `অ্যাপ ${tIdx}` : `App ${tIdx}`;
-    const valStr = `৳${totalVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-
-    const statsBlock = `
-      <div class="stat-grid">
-        <div class="stat-card"><div class="stat-top"><span>${dict.totalItems}</span><span>${SVG.box}</span></div><div class="stat-val">${itemsList.length}</div></div>
-        <div class="stat-card"><div class="stat-top"><span>${dict.categories}</span><span>${SVG.ribbon}</span></div><div class="stat-val">${cats.length}</div></div>
-        <div class="stat-card"><div class="stat-top"><span>${dict.todayIn}</span><span style="color:var(--green);">▲</span></div><div class="stat-val green">${tIn}</div></div>
-        <div class="stat-card"><div class="stat-top"><span>${dict.todayOut}</span><span style="color:var(--orange);">▼</span></div><div class="stat-val orange">${tOut}</div></div>
-      </div>`;
-
-    const valBlock = `
-      <div class="val-card">
-        <div class="val-top">${dict.totalValuation}</div>
-        <div class="val-amount">${valStr}</div>
-        <div class="val-footer">
-          <div><div class="val-sub-lbl">${dict.parts}</div><div class="val-sub-num">${itemsList.length}</div></div>
-          <div><div class="val-sub-lbl">${dict.totalQty}</div><div class="val-sub-num">${totalQty}</div></div>
-          <div><div class="val-sub-lbl">${dict.categories}</div><div class="val-sub-num">${cats.length}</div></div>
-        </div>
-      </div>`;
-
-    const headBlock = `
-      <div class="dash-head">
-        <div class="dash-user">
-          <div class="dash-av">${avHtml}</div>
-          <div>
-            <div class="dash-h-title">${sName}</div>
-            <div class="dash-h-sub">${canEdit() ? 'Admin' : 'Viewer'} · ${sName}</div>
-          </div>
-        </div>
-        <button class="dash-theme-chip" onclick="openThemeStudio()">★ ${themeLabel}</button>
-      </div>`;
-
-    if (curDesign === 't2') {
-      // APP 2: Bento Studio Split Hero
-      return `${headBlock}<div class="bento-split">${valBlock}${statsBlock}</div>`;
-    }
-    if (curDesign === 't3') {
-      // APP 3: Poster Showcase Storefront with 4 Quick Action Buttons
-      return `
-        <div class="poster-hero-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="dash-user">
-              <div class="dash-av">${avHtml}</div>
-              <div><div class="dash-h-title" style="color:#fff;">${sName}</div><div style="font-size:11px; color:rgba(255,255,255,0.8);">${dict.totalValuation}: <b>${valStr}</b></div></div>
-            </div>
-            <button class="dash-theme-chip" onclick="openThemeStudio()">★ ${themeLabel}</button>
-          </div>
-          <div class="quick-action-strip">
-            <button class="qas-btn admin-only" onclick="openForm()">➕<span>নতুন মাল</span></button>
-            <button class="qas-btn" onclick="switchTab('orders')">📒<span>পাইকারি</span></button>
-            <button class="qas-btn" onclick="switchTab('cats')">🗂️<span>ক্যাটাগরি</span></button>
-            <button class="qas-btn" onclick="openThemeStudio()">🎨<span>ডিজাইন</span></button>
-          </div>
-        </div>
-        ${statsBlock}`;
-    }
-    if (curDesign === 't4' || curDesign === 't8') {
-      // APP 4 & APP 8: Compact Ledger / 1-Screen POS
-      return `${headBlock}${statsBlock}${valBlock}`;
-    }
-    return `${headBlock}${statsBlock}${valBlock}`;
-  }
-
+  // ========= 10 COMPLETELY DIFFERENT HOMEPAGE ARCHITECTURES =========
   function renderHomeView() {
     const cats = getCats();
+    const ico = getAppIcons(curDesign);
+    const dict = I18N[curLang] || I18N.bn;
     const totalQty = itemsList.reduce((s, x) => s + (Number(x.stock) || 0), 0);
     const totalVal = itemsList.reduce((s, x) => s + ((Number(x.stock) || 0) * (Number(x.buy) || Number(x.sell) || 0)), 0);
     const today = new Date().toISOString().slice(0, 10);
@@ -2267,13 +1952,254 @@
     document.getElementById('homeDrillView').style.display = inDrill ? 'block' : 'none';
 
     if (!inDrill) {
-      document.getElementById('homeHeroArea').innerHTML = renderHomeHeroHTML(cats, totalQty, totalVal, tIn, tOut);
-      document.getElementById('quickAccessGrid').innerHTML = cats.slice(0, 6).map((c, idx) => renderCatCardHTML(c, idx, false)).join('');
-      renderHomeBrandsAndSingles();
+      const sName = esc(shopData.name || 'Bm Telecom');
+      const valStr = `৳${totalVal.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`;
+      const poster = localStorage.getItem('bm_poster_img') || '';
+      const logo = localStorage.getItem('bm_logo_img');
+      const avHtml = logo ? `<img src="${logo}" alt="Logo"/>` : sName.charAt(0).toUpperCase();
+
+      // Prepare Brand & Single Data
+      const bMap = new Map(), singles = [];
+      itemsList.forEach(it => {
+        if (isSingleItem(it)) { singles.push(it); return; }
+        const b = (it.brand || '').trim(); if (!b) return;
+        const k = b.toLowerCase();
+        if (!bMap.has(k)) bMap.set(k, { name: b, models: new Set(), count: 0 });
+        bMap.get(k).models.add((it.model || '').trim().toLowerCase());
+        bMap.get(k).count += 1;
+      });
+      renderedBrands = Array.from(bMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+
+      const searchBarHtml = curDesign === 't3' ? '' : `
+        <div class="search-panel">
+          <div class="search-box">
+            <span style="color:var(--muted); display:flex;">${ico.search}</span>
+            <input type="text" id="searchInput" placeholder="${dict.searchPh}" oninput="renderHomeSearch()" />
+          </div>
+          <button class="t-btn icon-only admin-only" id="homeVoiceBtn" onclick="startHomeVoiceCommand()" style="height:38px; width:38px; background:var(--green-soft); color:var(--green); border-color:rgba(34,197,94,0.35);">${ico.mic}</button>
+          <button class="scan-btn" onclick="openPhotoScanModal()">${ico.scan}<span>${dict.scan}</span></button>
+        </div>`;
+
+      const heroSlot = document.getElementById('homeHeroAndSearchSlot');
+      const mainSlot = document.getElementById('homeMainSections');
+
+      // Only rebuild search input if not actively typing in it
+      const keepSearch = document.activeElement && document.activeElement.id === 'searchInput';
+
+      if (!keepSearch) {
+        if (curDesign === 't2') {
+          // APP 2: CAPCUT STUDIO LAYOUT
+          heroSlot.innerHTML = `
+            <div class="cc-hero">
+              <div class="cc-hero-bg" style="${poster ? `background-image:url('${poster}')` : 'background:radial-gradient(circle at top right,#2563eb,transparent)'}"></div>
+              <div style="position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;">
+                <div><div style="font-size:11px; opacity:0.75;">${sName} · ${canEdit()?'Admin':'Viewer'}</div><div style="font-size:24px; font-weight:800;">${valStr}</div></div>
+                <div style="display:flex; gap:6px;">
+                  <button class="t-btn icon-only" style="background:rgba(255,255,255,0.16); color:#fff; border:none;" onclick="openThemeStudio()">${ico.palette}</button>
+                  <button class="t-btn icon-only" style="background:rgba(255,255,255,0.16); color:#fff; border:none;" onclick="toggleBuyPrice()">${showBuy?ico.eye:ico.eyeOff}</button>
+                </div>
+              </div>
+              <div style="position:relative; z-index:2; display:flex; gap:14px; font-size:11px; opacity:0.85; margin-top:6px;">
+                <span>আইটেম: <b>${itemsList.length}</b></span><span>পিস: <b>${totalQty}</b></span><span>ইন: <b style="color:#4ade80">+${tIn}</b></span><span>আউট: <b style="color:#fb923c">-${tOut}</b></span>
+              </div>
+            </div>
+            <div class="cc-actions-2">
+              <div class="cc-big-tile admin-only" onclick="openForm()"><div class="cc-big-ico">${ico.zap}</div><div style="font-size:13px; font-weight:700;">+ নতুন পার্টস</div></div>
+              <div class="cc-big-tile" onclick="switchTab('orders')"><div class="cc-big-ico" style="background:#2563eb;">${ico.navPaikari}</div><div style="font-size:13px; font-weight:700;">পাইকারি খাতা</div></div>
+            </div>
+            ${searchBarHtml}`;
+        } else if (curDesign === 't3') {
+          // APP 3: GOOGLE PLAY BOOKS (No extra hero above carousel; search is in topbar!)
+          heroSlot.innerHTML = '';
+        } else if (curDesign === 't4') {
+          // APP 4: XIAOMI THEMES STORE (Search + 5 Colorful Shortcuts)
+          heroSlot.innerHTML = `
+            ${searchBarHtml}
+            <div class="mi-shortcut-row">
+              <button class="mi-sc-btn admin-only" onclick="openForm()"><div class="mi-sc-ico" style="background:#3b82f6;">${ico.zap}</div><span>নতুন</span></button>
+              <button class="mi-sc-btn" onclick="openPhotoScanModal()"><div class="mi-sc-ico" style="background:#f97316;">${ico.scan}</div><span>স্ক্যান</span></button>
+              <button class="mi-sc-btn" onclick="switchTab('cats')"><div class="mi-sc-ico" style="background:#10b981;">${ico.navCats}</div><span>ক্যাটাগরি</span></button>
+              <button class="mi-sc-btn" onclick="switchTab('orders')"><div class="mi-sc-ico" style="background:#ec4899;">${ico.navPaikari}</div><span>পাইকারি</span></button>
+              <button class="mi-sc-btn" onclick="openThemeStudio()"><div class="mi-sc-ico" style="background:#8b5cf6;">${ico.palette}</div><span>থিম</span></button>
+            </div>`;
+        } else if (curDesign === 't5') {
+          // APP 5: NEON CYBER HUD
+          const inPct = Math.min(100, (tIn + 1) * 15);
+          const outPct = Math.min(100, (tOut + 1) * 15);
+          heroSlot.innerHTML = `
+            <div class="val-card">
+              <div class="val-top">⚡ CYBER INVENTORY CORE</div>
+              <div class="val-amount">${valStr}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div><div style="font-size:10px;">IN: +${tIn} | ITEMS: ${itemsList.length}</div><div class="hud-bar-track"><div class="hud-bar-fill" style="width:${inPct}%"></div></div></div>
+                <div><div style="font-size:10px;">OUT: -${tOut} | QTY: ${totalQty}</div><div class="hud-bar-track"><div class="hud-bar-fill" style="width:${outPct}%"></div></div></div>
+              </div>
+            </div>
+            ${searchBarHtml}`;
+        } else if (curDesign === 't6') {
+          // APP 6: APPLE iOS INSET LISTS
+          heroSlot.innerHTML = `
+            <div style="padding:10px 14px 2px; display:flex; justify-content:space-between; align-items:center;">
+              <h1 style="margin:0; font-size:24px; font-weight:800; letter-spacing:-0.5px;">${sName}</h1>
+              <button class="link-btn" onclick="openThemeStudio()">App 6</button>
+            </div>
+            ${searchBarHtml}
+            <div class="ios-group">
+              <div class="ios-row" onclick="switchTab('cats')"><div style="display:flex; align-items:center; gap:10px;"><div class="ios-ico" style="background:#007aff;">${ico.box}</div><b>মোট মালের মূল্য</b></div><b style="color:var(--green);">${valStr}</b></div>
+              <div class="ios-row"><div style="display:flex; align-items:center; gap:10px;"><div class="ios-ico" style="background:#34c759;">${ico.phone}</div><span>আইটেম / পিস</span></div><span style="color:var(--muted);">${itemsList.length} আইটেম · ${totalQty} পিস</span></div>
+              <div class="ios-row"><div style="display:flex; align-items:center; gap:10px;"><div class="ios-ico" style="background:#ff9500;">${ico.zap}</div><span>আজকের ইন / আউট</span></div><span style="color:var(--muted);">+${tIn} / -${tOut}</span></div>
+            </div>`;
+        } else if (curDesign === 't7') {
+          // APP 7: ROYAL GOLD LUXURY
+          heroSlot.innerHTML = `
+            <div class="royal-banner">
+              <div style="font-size:10px; letter-spacing:2px; color:#fbbf24;">ROYAL TELECOM VAULT</div>
+              <h2>${valStr}</h2>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px;">${itemsList.length} আইটেম · ${totalQty} পিস · ইন +${tIn} · আউট -${tOut}</div>
+            </div>
+            ${searchBarHtml}`;
+        } else if (curDesign === 't8') {
+          // APP 8: TALLY ACCOUNTING KHATA
+          heroSlot.innerHTML = `
+            <div class="tally-strip">
+              <div class="tally-cell"><div style="font-size:9px; color:var(--muted);">মোট মূল্য</div><div style="font-size:13px; font-weight:800; color:var(--green);">${valStr}</div></div>
+              <div class="tally-cell"><div style="font-size:9px; color:var(--muted);">আইটেম</div><div style="font-size:13px; font-weight:800;">${itemsList.length}</div></div>
+              <div class="tally-cell"><div style="font-size:9px; color:var(--muted);">মোট পিস</div><div style="font-size:13px; font-weight:800;">${totalQty}</div></div>
+              <div class="tally-cell"><div style="font-size:9px; color:var(--muted);">ইন/আউট</div><div style="font-size:12px; font-weight:800;">+${tIn}/-${tOut}</div></div>
+            </div>
+            ${searchBarHtml}`;
+        } else if (curDesign === 't10') {
+          // APP 10: SPLIT-RAIL SIDEBAR (Search at top, Split Pane below!)
+          heroSlot.innerHTML = searchBarHtml;
+        } else {
+          // APP 1 (Pure Black Glass) & APP 9 (Soft 3D Clay)
+          heroSlot.innerHTML = `
+            <div class="dash-head">
+              <div class="dash-user"><div class="dash-av">${avHtml}</div><div><div class="dash-h-title">${sName}</div><div class="dash-h-sub">${canEdit()?'Admin':'Viewer'} · ${sName}</div></div></div>
+              <button class="dash-theme-chip" onclick="openThemeStudio()">★ App ${curDesign.slice(1)}</button>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-card"><div class="stat-top"><span>${dict.totalItems}</span><span>${ico.box}</span></div><div class="stat-val">${itemsList.length}</div></div>
+              <div class="stat-card"><div class="stat-top"><span>${dict.categories}</span><span>${ico.ribbon}</span></div><div class="stat-val">${cats.length}</div></div>
+              <div class="stat-card"><div class="stat-top"><span>${dict.todayIn}</span><span style="color:var(--green)">▲</span></div><div class="stat-val green">${tIn}</div></div>
+              <div class="stat-card"><div class="stat-top"><span>${dict.todayOut}</span><span style="color:var(--orange)">▼</span></div><div class="stat-val orange">${tOut}</div></div>
+            </div>
+            <div class="val-card">
+              <div class="val-top">${dict.totalValuation}</div>
+              <div class="val-amount">${valStr}</div>
+              <div class="val-footer"><div><div class="val-sub-lbl">${dict.parts}</div><div class="val-sub-num">${itemsList.length}</div></div><div><div class="val-sub-lbl">${dict.totalQty}</div><div class="val-sub-num">${totalQty}</div></div><div><div class="val-sub-lbl">${dict.categories}</div><div class="val-sub-num">${cats.length}</div></div></div>
+            </div>
+            ${searchBarHtml}`;
+        }
+      }
+
+      // ======== BUILD DIFFERENT MAIN SECTIONS PER APP ========
+      let mainHtml = '';
+      const getCatMetrics = (c) => {
+        const m = itemsList.filter(i => (i.category || '').toLowerCase() === c.toLowerCase());
+        return { count: m.length, pcs: m.reduce((s, x) => s + (Number(x.stock) || 0), 0), val: m.reduce((s, x) => s + ((Number(x.stock) || 0) * (Number(x.buy) || Number(x.sell) || 0)), 0), cv: getCatVisual(c) };
+      };
+
+      if (curDesign === 't2') {
+        // CAPCUT: Borderless 3-Col Clean Tool Icons + Horizontal Brand Pills
+        mainHtml = `
+          <div class="sec-head"><h3>${dict.quickAccess}</h3><button class="link-btn" onclick="switchTab('cats')">${dict.viewAll}</button></div>
+          <div class="cc-tool-grid">
+            ${cats.slice(0, 9).map((c, idx) => { const k = getCatMetrics(c); return `<div class="cc-tool-item" onclick="openCategoryFromCard(${idx})"><div class="cc-tool-ico" style="color:${k.cv.bg};">${k.cv.ico}</div><div style="font-size:11px; font-weight:700;">${esc(c)}</div><div style="font-size:10px; color:var(--muted);">${k.pcs} Pcs</div></div>`; }).join('')}
+          </div>
+          <div class="sec-head"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">${dict.allModels}</button></div>
+          <div class="gp-carousel">
+            ${renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="brand-card" style="min-width:148px;" onclick="selectBrandIdx(${idx})"><div class="brand-left"><div class="brand-badge" style="background:${bs.bg};color:${bs.fg};">${esc(bs.code)}</div><div><div style="font-weight:700;font-size:12px;">${esc(b.name)}</div><div style="font-size:10px;color:var(--muted);">${b.models.size} Models</div></div></div><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button></div>`; }).join('')}
+          </div>`;
+      } else if (curDesign === 't3') {
+        // GOOGLE PLAY BOOKS: Tall Horizontal Cover Carousel + Feature Card + Horizontal Brands
+        mainHtml = `
+          <div class="sec-head"><h3>ক্যাটাগরি কালেকশন</h3><button class="link-btn" onclick="switchTab('cats')">→</button></div>
+          <div class="gp-carousel">
+            ${cats.map((c, idx) => { const k = getCatMetrics(c); return `<div class="gp-poster-card" onclick="openCategoryFromCard(${idx})"><div class="gp-poster-cover" style="background:linear-gradient(155deg,${k.cv.bg},#0f172a);"><div>${k.cv.ico}</div><div><div style="font-size:13px;font-weight:700;">${esc(c)}</div><div style="font-size:10px;opacity:0.85;">${k.pcs} Pcs · ৳${k.val}</div></div></div></div>`; }).join('')}
+          </div>
+          <div class="val-card" style="background:linear-gradient(135deg,#0f766e,#0b57d0);">
+            <div class="val-top">BM TELECOM · ওভারভিউ</div>
+            <div class="val-amount">${valStr}</div>
+            <div style="font-size:12px; opacity:0.9;">মোট ${itemsList.length} আইটেম · ${totalQty} পিস · ইন +${tIn} · আউট -${tOut}</div>
+          </div>
+          <div class="sec-head"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">→</button></div>
+          <div class="gp-carousel">
+            ${renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="brand-card" style="min-width:150px;" onclick="selectBrandIdx(${idx})"><div class="brand-left"><div class="brand-badge" style="background:${bs.bg};color:${bs.fg};">${esc(bs.code)}</div><div><div style="font-weight:700;font-size:13px;">${esc(b.name)}</div><div style="font-size:10px;color:var(--muted);">${b.models.size} Models</div></div></div><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button></div>`; }).join('')}
+          </div>`;
+      } else if (curDesign === 't4') {
+        // XIAOMI THEMES STORE: 3-Col Tall Portrait Gradient Cards
+        mainHtml = `
+          <div class="sec-head"><h3>সুপারিশকৃত ক্যাটাগরি</h3><button class="link-btn" onclick="switchTab('cats')">আরো &gt;</button></div>
+          <div class="mi-tall-grid">
+            ${cats.slice(0, 6).map((c, idx) => { const k = getCatMetrics(c); return `<div class="mi-tall-card" onclick="openCategoryFromCard(${idx})"><div class="mi-tall-top" style="background:linear-gradient(160deg,${k.cv.bg},#111827);"><span>${k.cv.ico}</span><b style="font-size:14px;">৳${k.val}</b></div><div class="mi-tall-bot"><div style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c)}</div><div style="font-size:10px;color:var(--muted);">${k.pcs} Pcs</div></div></div>`; }).join('')}
+          </div>
+          <div class="sec-head"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">সব &gt;</button></div>
+          <div class="mi-tall-grid">
+            ${renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="mi-tall-card" onclick="selectBrandIdx(${idx})"><div style="padding:10px; text-align:center;"><div class="brand-badge" style="background:${bs.bg};color:${bs.fg};margin:0 auto 5px;">${esc(bs.code)}</div><div style="font-size:12px;font-weight:700;">${esc(b.name)}</div><div style="font-size:10px;color:var(--muted);">${b.models.size} Mod</div></div></div>`; }).join('')}
+          </div>`;
+      } else if (curDesign === 't6') {
+        // APPLE iOS: Grouped Inset Lists (Zero Grid Boxes!)
+        mainHtml = `
+          <div class="sec-head"><h3>${dict.quickAccess}</h3><button class="link-btn" onclick="switchTab('cats')">${dict.viewAll}</button></div>
+          <div class="ios-group">
+            ${cats.slice(0, 6).map((c, idx) => { const k = getCatMetrics(c); return `<div class="ios-row" onclick="openCategoryFromCard(${idx})"><div style="display:flex;align-items:center;gap:10px;"><div class="ios-ico" style="background:${k.cv.bg};">${k.cv.ico}</div><div><div style="font-size:14px;font-weight:600;">${esc(c)}</div><div style="font-size:11px;color:var(--muted);">${k.count} parts · ${k.pcs} Pcs</div></div></div><div style="display:flex;align-items:center;gap:6px;"><b style="font-size:13px;">৳${k.val}</b><span style="color:var(--muted);">${ico.chevron}</span></div></div>`; }).join('')}
+          </div>
+          <div class="sec-head"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">${dict.allModels}</button></div>
+          <div class="ios-group">
+            ${renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="ios-row" onclick="selectBrandIdx(${idx})"><div style="display:flex;align-items:center;gap:10px;"><div class="brand-badge" style="width:30px;height:30px;background:${bs.bg};color:${bs.fg};">${esc(bs.code)}</div><div><div style="font-size:14px;font-weight:600;">${esc(b.name)}</div><div style="font-size:11px;color:var(--muted);">${b.models.size} Models</div></div></div><div style="display:flex;align-items:center;gap:6px;"><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button><span style="color:var(--muted);">${ico.chevron}</span></div></div>`; }).join('')}
+          </div>`;
+      } else if (curDesign === 't8') {
+        // TALLY KHATA: Accounting Table Rows
+        mainHtml = `
+          <div class="sec-head"><h3>ক্যাটাগরি হিসাব খাতা</h3><button class="link-btn" onclick="switchTab('cats')">সব দেখুন</button></div>
+          <div class="tally-ledger">
+            ${cats.slice(0, 6).map((c, idx) => { const k = getCatMetrics(c); return `<div class="tally-row" onclick="openCategoryFromCard(${idx})"><span><b>${idx+1}.</b> ${esc(c)}</span><span><span style="color:var(--muted); margin-right:10px;">${k.pcs} পিস</span><b style="color:var(--green);">৳${k.val}</b></span></div>`; }).join('')}
+          </div>
+          <div class="sec-head"><h3>ব্র্যান্ড খাতা</h3><button class="link-btn" onclick="openPhonePickerModal()">মডেল</button></div>
+          <div class="tally-ledger">
+            ${renderedBrands.map((b, idx) => `<div class="tally-row" onclick="selectBrandIdx(${idx})"><span><b>${esc(b.name)}</b> (${b.models.size} Mod)</span><div style="display:flex;align-items:center;gap:8px;"><span>${b.count} টি</span><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button></div></div>`).join('')}
+          </div>`;
+      } else if (curDesign === 't10') {
+        // SPLIT-RAIL SIDEBAR APP: Vertical Rail on Left + Content on Right!
+        mainHtml = `
+          <div class="split-shell">
+            <aside class="split-rail">
+              ${cats.map((c, idx) => { const k = getCatMetrics(c); return `<button class="rail-btn" onclick="openCategoryFromCard(${idx})"><div class="rail-ico" style="background:${k.cv.bg};">${k.cv.ico}</div><span>${esc(c.split(' ')[0])}</span></button>`; }).join('')}
+            </aside>
+            <div class="split-main">
+              <div class="val-card" style="margin:0 0 8px;">
+                <div class="val-top">${sName} · ${dict.totalValuation}</div>
+                <div class="val-amount">${valStr}</div>
+                <div class="val-footer"><div><div class="val-sub-lbl">আইটেম</div><div class="val-sub-num">${itemsList.length}</div></div><div><div class="val-sub-lbl">পিস</div><div class="val-sub-num">${totalQty}</div></div><div><div class="val-sub-lbl">ইন/আউট</div><div class="val-sub-num">+${tIn}/-${tOut}</div></div></div>
+              </div>
+              <div class="sec-head" style="padding:4px 2px;"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">সব →</button></div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                ${renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="brand-card" onclick="selectBrandIdx(${idx})"><div class="brand-left"><div class="brand-badge" style="background:${bs.bg};color:${bs.fg};">${esc(bs.code)}</div><div><div style="font-weight:700;font-size:13px;">${esc(b.name)}</div><div style="font-size:10px;color:var(--muted);">${b.models.size} Mod · ${b.count}</div></div></div><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button></div>`; }).join('')}
+              </div>
+            </div>
+          </div>`;
+      } else {
+        // APP 1, 5, 7, 9: Distinct Visual Cards (Pure Black Glass, Cyber Cut-Corner, Royal Gold, 3D Clay)
+        mainHtml = `
+          <div class="sec-head"><h3>${dict.quickAccess}</h3><button class="link-btn" onclick="switchTab('cats')">${dict.viewAll}</button></div>
+          <div class="qa-grid">${cats.slice(0, 6).map((c, idx) => renderCatCardHTML(c, idx, false)).join('')}</div>
+          <div class="sec-head"><h3>${dict.phoneBrands}</h3><button class="link-btn" onclick="openPhonePickerModal()">${dict.allModels}</button></div>
+          <div class="brand-grid">
+            ${renderedBrands.length ? renderedBrands.map((b, idx) => { const bs = getBrandStyle(b.name); return `<div class="brand-card" onclick="selectBrandIdx(${idx})"><div class="brand-left"><div class="brand-badge" style="background:${bs.bg};color:${bs.fg};">${esc(bs.code)}</div><div style="min-width:0;"><div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(b.name)}</div><div style="font-size:10px;color:var(--muted);">${b.models.size} Models · ${b.count}</div></div></div><button class="mini-edit-ico admin-only" onclick="event.stopPropagation();openGroupEditModal('brand','${esc(b.name)}','')">✎</button></div>`; }).join('') : `<div class="empty" style="grid-column:1/-1;">কোনো ব্র্যান্ড নেই।</div>`}
+          </div>`;
+      }
+
+      if (singles.length) {
+        mainHtml += `<div class="sec-head"><h3>${dict.singleItems}</h3></div><div class="list">${renderItemsHTML(singles)}</div>`;
+      }
+
+      mainSlot.innerHTML = mainHtml;
       renderHomeSearch();
       return;
     }
 
+    // ======== DRILL DOWN VIEW (Brand -> Model -> Part) ========
     const crumbBtn = document.getElementById('homeBackBtn');
     const crumbTitle = document.getElementById('homeCrumbTitle');
     const drillTitle = document.getElementById('homeDrillTitle');
@@ -2281,14 +2207,14 @@
     const drillAction = document.getElementById('drillEditAction');
 
     if (selectedBrand && selectedModel && selectedPartCat) {
-      crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(selectedModel)}`;
+      crumbBtn.innerHTML = `${ico.arrowLeft} ${esc(selectedModel)}`;
       crumbTitle.textContent = selectedPartCat;
       drillAction.innerHTML = '';
       const list = itemsList.filter(it => !isSingleItem(it) && it.brand.toLowerCase() === selectedBrand.toLowerCase() && it.model.toLowerCase() === selectedModel.toLowerCase() && it.category.toLowerCase() === selectedPartCat.toLowerCase());
       drillTitle.textContent = `${selectedBrand} ${selectedModel} · ${selectedPartCat} (${list.length})`;
       drillBody.innerHTML = `<div class="list">${renderItemsHTML(list)}<button class="btn btn-secondary admin-only" onclick="openForm(null, {type:'part', brand:selectedBrand, model:selectedModel, category:selectedPartCat})" style="border:1px dashed var(--primary); color:var(--primary);">+ Add ${esc(selectedPartCat)}</button></div>`;
     } else if (selectedBrand && selectedModel) {
-      crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(selectedBrand)}`;
+      crumbBtn.innerHTML = `${ico.arrowLeft} ${esc(selectedBrand)}`;
       crumbTitle.textContent = selectedModel;
       drillAction.innerHTML = `<button class="back-pill" onclick="openGroupEditModal('model', '${esc(selectedBrand)}', '${esc(selectedModel)}')">✎ মডেল এডিট</button>`;
       drillTitle.textContent = `${selectedBrand} ${selectedModel}`;
@@ -2301,25 +2227,18 @@
         const sub = m.length ? m.map(x => `${x.quality ? x.quality + ' ' : ''}৳${x.sell}`).join(' · ') : (curLang === 'bn' ? 'স্টকে নেই' : 'Not added');
         return `
           <div class="folder-card" onclick="selectPartCatIdx(${idx})">
-            <div class="folder-left">
-              <div class="folder-ico" style="background:${cv.bg}; color:#fff;">${cv.ico}<span class="serial-badge">${idx + 1}</span></div>
-              <div style="min-width:0;"><div class="folder-title">${esc(catName)}</div><div class="folder-sub">${esc(sub)}</div></div>
-            </div>
+            <div class="folder-left"><div class="folder-ico" style="background:${cv.bg}; color:#fff;">${cv.ico}<span class="serial-badge">${idx + 1}</span></div><div style="min-width:0;"><div class="folder-title">${esc(catName)}</div><div class="folder-sub">${esc(sub)}</div></div></div>
             <span class="${m.length ? 'pill-ok' : 'pill-add'}">${m.length ? stk + ' Pcs' : (canEdit() ? '+ Add' : '0')}</span>
           </div>`;
       }).join('') + `</div>`;
     } else if (selectedBrand) {
-      crumbBtn.innerHTML = `${SVG.arrowLeft} ${esc(shopData.name || 'Bm Telecom')}`;
+      crumbBtn.innerHTML = `${ico.arrowLeft} ${esc(shopData.name || 'Bm Telecom')}`;
       crumbTitle.textContent = selectedBrand;
       drillAction.innerHTML = `<button class="back-pill" onclick="openGroupEditModal('brand', '${esc(selectedBrand)}', '')">✎ ব্র্যান্ড এডিট</button>`;
       drillTitle.textContent = `${selectedBrand} Models`;
       const bItems = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === selectedBrand.toLowerCase());
       const map = new Map();
-      bItems.forEach(it => {
-        const k = it.model.trim().toLowerCase();
-        if (!map.has(k)) map.set(k, { name: it.model.trim(), items: [] });
-        map.get(k).items.push(it);
-      });
+      bItems.forEach(it => { const k = it.model.trim().toLowerCase(); if (!map.has(k)) map.set(k, { name: it.model.trim(), items: [] }); map.get(k).items.push(it); });
       renderedModels = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
       const bs = getBrandStyle(selectedBrand);
       drillBody.innerHTML = `<div class="list">` + renderedModels.map((m, idx) => {
@@ -2327,13 +2246,10 @@
         const catsStr = [...new Set(m.items.map(x => x.category))].join(', ');
         return `
           <div class="folder-card" onclick="selectModelIdx(${idx})">
-            <div class="folder-left">
-              <div class="folder-ico" style="background:${bs.bg}; color:${bs.fg};">${SVG.phone}</div>
-              <div style="min-width:0;"><div class="folder-title">${esc(m.name)}</div><div class="folder-sub">${esc(catsStr)} · ${stk} Pcs</div></div>
-            </div>
+            <div class="folder-left"><div class="folder-ico" style="background:${bs.bg}; color:${bs.fg};">${ico.phone}</div><div style="min-width:0;"><div class="folder-title">${esc(m.name)}</div><div class="folder-sub">${esc(catsStr)} · ${stk} Pcs</div></div></div>
             <div style="display:flex; align-items:center; gap:6px;">
               <button class="mini-edit-ico admin-only" onclick="event.stopPropagation(); openGroupEditModal('model', '${esc(selectedBrand)}', '${esc(m.name)}')" title="এডিট/ডিলিট">✎</button>
-              <span style="color:var(--muted);">${SVG.chevron}</span>
+              <span style="color:var(--muted);">${ico.chevron}</span>
             </div>
           </div>`;
       }).join('') + `</div>`;
@@ -2347,53 +2263,12 @@
     const cv = getCatVisual(catName);
     return `
       <div class="qa-card" onclick="openCategoryFromCard(${idx})">
-        ${allowEdit ? `
-          <div class="cat-edit-bar admin-only">
-            <button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, -1)" title="আগে নিন">◀</button>
-            <button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, 1)" title="পরে নিন">▶</button>
-            <button class="cat-mini-btn del" onclick="event.stopPropagation(); deleteCatIdx(${idx})" title="মুছুন">✕</button>
-          </div>` : ''}
-        <div class="qa-top">
-          <div class="qa-ico" style="background:${cv.bg};">${cv.ico}</div>
-          <span class="qa-top-price">৳${val}</span>
-        </div>
+        ${allowEdit ? `<div class="cat-edit-bar admin-only"><button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, -1)">◀</button><button class="cat-mini-btn" onclick="event.stopPropagation(); moveCatIdx(${idx}, 1)">▶</button><button class="cat-mini-btn del" onclick="event.stopPropagation(); deleteCatIdx(${idx})">✕</button></div>` : ''}
+        <div class="qa-top"><div class="qa-ico" style="background:${cv.bg};">${cv.ico}</div><span class="qa-top-price">৳${val}</span></div>
         <div class="qa-name">${esc(catName)}</div>
         <div class="qa-meta">${matched.length} parts<br>${pcs} Pcs</div>
         <div class="qa-bottom-price">৳${val}</div>
       </div>`;
-  }
-
-  function renderHomeBrandsAndSingles() {
-    const bMap = new Map();
-    const singles = [];
-    itemsList.forEach(it => {
-      if (isSingleItem(it)) { singles.push(it); return; }
-      const b = (it.brand || '').trim(); if (!b) return;
-      const k = b.toLowerCase();
-      if (!bMap.has(k)) bMap.set(k, { name: b, models: new Set(), count: 0 });
-      bMap.get(k).models.add((it.model || '').trim().toLowerCase());
-      bMap.get(k).count += 1;
-    });
-    renderedBrands = Array.from(bMap.values()).sort((a, b) => a.name.localeCompare(b.name));
-    document.getElementById('homeBrandGrid').innerHTML = renderedBrands.length
-      ? renderedBrands.map((b, idx) => {
-          const bs = getBrandStyle(b.name);
-          return `
-            <div class="brand-card" onclick="selectBrandIdx(${idx})">
-              <div class="brand-left">
-                <div class="brand-badge" style="background:${bs.bg}; color:${bs.fg};">${esc(bs.code)}</div>
-                <div style="min-width:0;">
-                  <div style="font-weight:700; font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(b.name)}</div>
-                  <div style="font-size:10px; color:var(--muted);">${b.models.size} Models · ${b.count}</div>
-                </div>
-              </div>
-              <button class="mini-edit-ico admin-only" onclick="event.stopPropagation(); openGroupEditModal('brand', '${esc(b.name)}', '')" title="এডিট বা ডিলিট">✎</button>
-            </div>`;
-        }).join('')
-      : `<div class="empty" style="grid-column:1/-1;">কোনো ব্র্যান্ড নেই।</div>`;
-
-    document.getElementById('homeSingleSection').style.display = singles.length ? 'block' : 'none';
-    document.getElementById('homeSingleList').innerHTML = renderItemsHTML(singles);
   }
 
   // ========= BRAND & MODEL EDIT / DELETE ALL =========
@@ -2416,24 +2291,18 @@
     const newB = document.getElementById('geNewBrand').value.trim();
     const newM = document.getElementById('geNewModel').value.trim();
     if (!newB || (mode === 'model' && !newM)) { showToast('নাম লিখুন!'); return; }
-
     closeModal('groupEditModal');
     const targets = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === oldB.toLowerCase() && (mode === 'brand' || (it.model || '').trim().toLowerCase() === oldM.toLowerCase()));
     if (!targets.length) return;
-
     const batch = db ? db.batch() : null;
     const col = (db && currentShopId) ? db.collection('shops').doc(currentShopId).collection('items') : null;
     targets.forEach(it => {
-      it.brand = newB;
-      if (mode === 'model') it.model = newM;
-      it.updatedAt = Date.now();
+      it.brand = newB; if (mode === 'model') it.model = newM; it.updatedAt = Date.now();
       if (batch && col) batch.update(col.doc(it.id), { brand: it.brand, model: it.model, updatedAt: it.updatedAt });
     });
-
     if (selectedBrand && selectedBrand.toLowerCase() === oldB.toLowerCase()) selectedBrand = newB;
     if (mode === 'model' && selectedModel && selectedModel.toLowerCase() === oldM.toLowerCase()) selectedModel = newM;
-    saveOfflineSnapshot();
-    renderAllViews();
+    saveOfflineSnapshot(); renderAllViews();
     if (batch) await batch.commit().catch(() => {});
     showToast('নাম পরিবর্তন হয়েছে!');
   }
@@ -2443,20 +2312,15 @@
     const oldB = document.getElementById('geOldBrand').value.trim();
     const oldM = document.getElementById('geOldModel').value.trim();
     const label = mode === 'brand' ? `${oldB} ব্র্যান্ডের সব পার্টস` : `${oldB} ${oldM} মডেলের সব পার্টস`;
-
     askConfirm('সবগুলো মুছে ফেলবেন?', label, async () => {
       closeModal('groupEditModal');
       const targets = itemsList.filter(it => !isSingleItem(it) && (it.brand || '').trim().toLowerCase() === oldB.toLowerCase() && (mode === 'brand' || (it.model || '').trim().toLowerCase() === oldM.toLowerCase()));
       const ids = new Set(targets.map(x => x.id));
       itemsList = itemsList.filter(x => !ids.has(x.id));
-      if (mode === 'brand') { selectedBrand = null; selectedModel = null; selectedPartCat = null; }
-      else { selectedModel = null; selectedPartCat = null; }
-      saveOfflineSnapshot();
-      renderAllViews();
-
+      if (mode === 'brand') { selectedBrand = null; selectedModel = null; selectedPartCat = null; } else { selectedModel = null; selectedPartCat = null; }
+      saveOfflineSnapshot(); renderAllViews();
       if (db && currentShopId && targets.length) {
-        const batch = db.batch();
-        const col = db.collection('shops').doc(currentShopId).collection('items');
+        const batch = db.batch(); const col = db.collection('shops').doc(currentShopId).collection('items');
         targets.forEach(it => batch.delete(col.doc(it.id)));
         await batch.commit().catch(() => {});
       }
@@ -2465,16 +2329,14 @@
   }
 
   function renderHomeSearch() {
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const inp = document.getElementById('searchInput');
+    const q = (inp ? inp.value : '').trim().toLowerCase();
     const area = document.getElementById('homeSearchArea');
     const main = document.getElementById('homeMainSections');
     if (!q) { area.style.display = 'none'; main.style.display = 'block'; return; }
     area.style.display = 'block'; main.style.display = 'none';
 
-    const matchedCusts = getCustomerLedgers().filter(c =>
-      c.name.toLowerCase().includes(q) || c.entries.some(e => (e.item || '').toLowerCase().includes(q))
-    );
-
+    const matchedCusts = getCustomerLedgers().filter(c => c.name.toLowerCase().includes(q) || c.entries.some(e => (e.item || '').toLowerCase().includes(q)));
     let html = '';
     if (matchedCusts.length) {
       html += `<div class="sec-head"><h3>পাইকারি বাকি ও পরিশোধের হিসাব (${matchedCusts.length})</h3></div>`;
@@ -2483,32 +2345,23 @@
           const tag = e.type === 'payment' ? `<span class="status-dot paid">জমা</span>` : `<span class="status-dot ${e.paid ? 'paid' : 'due'}">${e.paid ? 'নগদ' : 'বাকি'}</span>`;
           return `<div class="psc-row"><span>${esc(e.item)} ${tag}</span><b>৳${e.price}</b></div>`;
         }).join('');
-        return `
-          <div class="paikari-search-card" onclick="jumpToCustomerLedger('${esc(c.name)}')">
-            <div class="psc-head">
-              <div><div class="psc-name">${esc(c.name)}</div><div style="font-size:11px; color:var(--muted);">মোট মাল: ৳${c.totalBill} · পরিশোধ: ৳${c.totalPaid}</div></div>
-              <div class="psc-due ${c.dueAmount === 0 ? 'clear' : ''}">${c.dueAmount > 0 ? 'বাকি ৳' + c.dueAmount : 'পরিশোধ ✓'}</div>
-            </div>
-            <div class="psc-rows">${recent}</div>
-          </div>`;
+        return `<div class="paikari-search-card" onclick="jumpToCustomerLedger('${esc(c.name)}')"><div class="psc-head"><div><div class="psc-name">${esc(c.name)}</div><div style="font-size:11px; color:var(--muted);">মোট মাল: ৳${c.totalBill} · পরিশোধ: ৳${c.totalPaid}</div></div><div class="psc-due ${c.dueAmount === 0 ? 'clear' : ''}">${c.dueAmount > 0 ? 'বাকি ৳' + c.dueAmount : 'পরিশোধ ✓'}</div></div><div class="psc-rows">${recent}</div></div>`;
       }).join('');
     }
-
     const res = itemsList.filter(it => `${getItemTitle(it)} ${it.category} ${it.quality || ''} ${it.box || ''}`.toLowerCase().includes(q));
     if (res.length || !matchedCusts.length) {
-      html += `<div class="sec-head"><h3>দোকানের স্টক ও পার্টস (${res.length})</h3></div>`;
-      html += `<div class="list">${renderItemsHTML(res)}</div>`;
+      html += `<div class="sec-head"><h3>দোকানের স্টক ও পার্টস (${res.length})</h3></div><div class="list">${renderItemsHTML(res)}</div>`;
     }
     area.innerHTML = html;
   }
 
   function jumpToCustomerLedger(custName) { switchTab('orders'); openCustomerLedger(custName); }
-  function selectBrandIdx(idx) { selectedBrand = renderedBrands[idx].name; selectedModel = null; selectedPartCat = null; renderHomeView(); }
-  function selectModelIdx(idx) { selectedModel = renderedModels[idx].name; selectedPartCat = null; renderHomeView(); }
+  function selectBrandIdx(idx) { selectedBrand = renderedBrands[idx].name; selectedModel = null; selectedPartCat = null; renderAllViews(); }
+  function selectModelIdx(idx) { selectedModel = renderedModels[idx].name; selectedPartCat = null; renderAllViews(); }
   function selectPartCatIdx(idx) {
     const cat = renderedPartCats[idx];
     const m = itemsList.filter(it => !isSingleItem(it) && it.brand.toLowerCase() === selectedBrand.toLowerCase() && it.model.toLowerCase() === selectedModel.toLowerCase() && it.category.toLowerCase() === cat.toLowerCase());
-    if (m.length) { selectedPartCat = cat; renderHomeView(); }
+    if (m.length) { selectedPartCat = cat; renderAllViews(); }
     else if (canEdit()) openForm(null, { type: 'part', brand: selectedBrand, model: selectedModel, category: cat });
     else showToast('এই পার্টসটি স্টকে নেই');
   }
@@ -2516,7 +2369,7 @@
     if (selectedPartCat) selectedPartCat = null;
     else if (selectedModel) selectedModel = null;
     else selectedBrand = null;
-    renderHomeView();
+    renderAllViews();
   }
 
   function renderItemsHTML(list) {
@@ -2528,31 +2381,15 @@
         <div class="item-card">
           <div class="item-info" onclick="${editable ? `openForm('${esc(it.id)}')` : ''}">
             <div class="item-title">${esc(getItemTitle(it))}</div>
-            <div class="badges">
-              <span class="badge">${esc(it.category)}</span>
-              ${(!single && it.quality) ? `<span class="badge muted">${esc(it.quality)}</span>` : ''}
-              ${it.box ? `<span class="badge amber">${esc(it.box)}</span>` : ''}
-            </div>
-            <div>
-              <span class="sell-price">৳${esc(it.sell)}</span>
-              ${showBuy ? `<span class="buy-price">(Buy: ৳${esc(it.buy)})</span>` : ''}
-            </div>
+            <div class="badges"><span class="badge">${esc(it.category)}</span>${(!single && it.quality) ? `<span class="badge muted">${esc(it.quality)}</span>` : ''}${it.box ? `<span class="badge amber">${esc(it.box)}</span>` : ''}</div>
+            <div><span class="sell-price">৳${esc(it.sell)}</span>${showBuy ? `<span class="buy-price">(Buy: ৳${esc(it.buy)})</span>` : ''}</div>
           </div>
-          ${editable ? `
-            <div class="stepper">
-              <button class="step-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button>
-              <span class="step-val ${it.stock <= 1 ? 'low' : ''}">${it.stock}</span>
-              <button class="step-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button>
-            </div>` : `<span class="pill-ok">${it.stock} Pcs</span>`}
+          ${editable ? `<div class="stepper"><button class="step-btn" onclick="changeStock('${esc(it.id)}', -1)">-</button><span class="step-val ${it.stock <= 1 ? 'low' : ''}">${it.stock}</span><button class="step-btn" onclick="changeStock('${esc(it.id)}', 1)">+</button></div>` : `<span class="pill-ok">${it.stock} Pcs</span>`}
         </div>`;
     }).join('');
   }
 
-  function openCategoryFromCard(idx) {
-    if (catEditMode) return;
-    selectedCatInTab = getCats()[idx];
-    switchTab('cats', true);
-  }
+  function openCategoryFromCard(idx) { if (catEditMode) return; selectedCatInTab = getCats()[idx]; switchTab('cats', true); }
   function toggleCatEdit() {
     catEditMode = !catEditMode;
     document.getElementById('catFullGrid').classList.toggle('edit-mode', catEditMode);
@@ -2562,58 +2399,36 @@
   function renderCatsTab() {
     const cats = getCats();
     if (selectedCatInTab) {
-      document.getElementById('catGridView').style.display = 'none';
-      document.getElementById('catItemsView').style.display = 'block';
+      document.getElementById('catGridView').style.display = 'none'; document.getElementById('catItemsView').style.display = 'block';
       document.getElementById('activeCatTitle').textContent = selectedCatInTab;
       document.getElementById('catProductList').innerHTML = renderItemsHTML(itemsList.filter(i => (i.category || '').toLowerCase() === selectedCatInTab.toLowerCase()));
     } else {
-      document.getElementById('catGridView').style.display = 'block';
-      document.getElementById('catItemsView').style.display = 'none';
-      const grid = document.getElementById('catFullGrid');
-      grid.classList.toggle('edit-mode', catEditMode);
+      document.getElementById('catGridView').style.display = 'block'; document.getElementById('catItemsView').style.display = 'none';
+      const grid = document.getElementById('catFullGrid'); grid.classList.toggle('edit-mode', catEditMode);
       grid.innerHTML = cats.map((c, idx) => renderCatCardHTML(c, idx, true)).join('');
     }
   }
   function backToCats() { selectedCatInTab = null; renderCatsTab(); }
-
-  function openAddCatModal() {
-    if (!canEdit()) return;
-    document.getElementById('newCatNameInp').value = '';
-    document.getElementById('catAddModal').classList.add('open');
-  }
+  function openAddCatModal() { if (!canEdit()) return; document.getElementById('newCatNameInp').value = ''; document.getElementById('catAddModal').classList.add('open'); }
   async function confirmAddCategory() {
-    const n = document.getElementById('newCatNameInp').value.trim();
-    if (!n) return;
-    closeModal('catAddModal');
+    const n = document.getElementById('newCatNameInp').value.trim(); if (!n) return; closeModal('catAddModal');
     const cats = [...getCats()];
     if (!cats.some(x => x.toLowerCase() === n.toLowerCase())) {
-      cats.push(n);
-      shopData.cats = cats;
-      saveOfflineSnapshot();
-      renderAllViews();
+      cats.push(n); shopData.cats = cats; saveOfflineSnapshot(); renderAllViews();
       if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ cats }).catch(() => {});
       showToast('নতুন ক্যাটাগরি যোগ হয়েছে!');
     }
   }
   async function moveCatIdx(idx, dir) {
     if (!canEdit()) return;
-    const cats = [...getCats()];
-    const target = idx + dir;
-    if (target < 0 || target >= cats.length) return;
-    [cats[idx], cats[target]] = [cats[target], cats[idx]];
-    shopData.cats = cats;
-    saveOfflineSnapshot();
-    renderAllViews();
+    const cats = [...getCats()]; const target = idx + dir; if (target < 0 || target >= cats.length) return;
+    [cats[idx], cats[target]] = [cats[target], cats[idx]]; shopData.cats = cats; saveOfflineSnapshot(); renderAllViews();
     if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ cats }).catch(() => {});
   }
   function deleteCatIdx(idx) {
-    if (!canEdit()) return;
-    const cats = [...getCats()];
+    if (!canEdit()) return; const cats = [...getCats()];
     askConfirm(curLang === 'bn' ? 'ক্যাটাগরি মুছবেন?' : 'Delete Category?', cats[idx], async () => {
-      cats.splice(idx, 1);
-      shopData.cats = cats;
-      saveOfflineSnapshot();
-      renderAllViews();
+      cats.splice(idx, 1); shopData.cats = cats; saveOfflineSnapshot(); renderAllViews();
       if (db && currentShopId) await db.collection('shops').doc(currentShopId).update({ cats }).catch(() => {});
       showToast('মুছে ফেলা হয়েছে');
     });
@@ -2965,7 +2780,6 @@ Return ONLY JSON:
     activeTab = 'home';
     ['home', 'cats', 'orders', 'profile'].forEach(t => {
       document.getElementById('tab-' + t).style.display = (t === 'home') ? 'block' : 'none';
-      document.getElementById('nav-' + t).classList.toggle('active', t === 'home');
     });
     selectedBrand = brandName; selectedModel = modelName; selectedPartCat = null;
     renderAllViews();
@@ -3013,28 +2827,28 @@ Return ONLY JSON:
     if (homeRecognition) {
       try { homeRecognition.stop(); } catch (e) {}
       homeRecognition = null;
-      btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
+      if (btn) { btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)'; }
       return;
     }
     homeRecognition = new SR();
     homeRecognition.lang = 'bn-BD';
     homeRecognition.continuous = false;
     homeRecognition.interimResults = false;
-    btn.style.background = 'var(--red-soft)'; btn.style.color = 'var(--red)';
+    if (btn) { btn.style.background = 'var(--red-soft)'; btn.style.color = 'var(--red)'; }
     showToast('বলুন... (যেমন: "Redmi Note 10 LCD ২ পিস অ্যাড" বা "১ পিস রিমুভ")');
 
     homeRecognition.onresult = async (e) => {
       const spoken = (e.results[0][0].transcript || '').trim();
-      btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
+      if (btn) { btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)'; }
       homeRecognition = null;
       if (spoken) await handleHomeVoiceText(spoken);
     };
     homeRecognition.onerror = () => {
-      btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
+      if (btn) { btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)'; }
       homeRecognition = null; showToast('ভয়েস বোঝা যায়নি — আবার বলুন');
     };
     homeRecognition.onend = () => {
-      btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)';
+      if (btn) { btn.style.background = 'var(--green-soft)'; btn.style.color = 'var(--green)'; }
       homeRecognition = null;
     };
     homeRecognition.start();
@@ -3063,8 +2877,8 @@ Return ONLY JSON:
       return;
     }
 
-    document.getElementById('searchInput').value = cleanName || raw;
-    renderHomeSearch();
+    const si = document.getElementById('searchInput');
+    if (si) { si.value = cleanName || raw; renderHomeSearch(); }
     showToast(`সার্চ করা হয়েছে: "${cleanName || raw}"`);
   }
 
