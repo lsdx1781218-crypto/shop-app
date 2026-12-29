@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#070d19" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
@@ -16,125 +16,143 @@
   <script src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
   <style>
     :root {
-      --bg: #0b1120; --surface: #111827; --card: #161f30; --card-hover: #1e293b;
-      --text: #f8fafc; --muted: #94a3b8; --border: #243044;
-      --primary: #2563eb; --primary-soft: rgba(37, 99, 235, 0.16);
-      --green: #22c55e; --green-soft: rgba(34, 197, 94, 0.16);
-      --orange: #f97316; --orange-soft: rgba(249, 115, 22, 0.16);
+      --bg: #070d19; --surface: #0f172a; --card: #131d31; --card-alt: #18243c;
+      --text: #f8fafc; --muted: #94a3b8; --border: rgba(148, 163, 184, 0.16);
+      --primary: #3b82f6; --primary-deep: #2563eb; --primary-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e; --green-soft: rgba(34, 197, 94, 0.15);
+      --orange: #f97316; --orange-soft: rgba(249, 115, 22, 0.15);
       --red: #ef4444; --red-soft: rgba(239, 68, 68, 0.16);
-      --input-bg: #0f172a; --nav-bg: rgba(17, 24, 39, 0.96);
+      --input-bg: #0b1222; --nav-bg: rgba(15, 23, 42, 0.94);
     }
     [data-theme="light"] {
-      --bg: #f1f5f9; --surface: #ffffff; --card: #ffffff; --card-hover: #f8fafc;
+      --bg: #f1f5f9; --surface: #ffffff; --card: #ffffff; --card-alt: #f8fafc;
       --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
-      --primary: #2563eb; --primary-soft: #eff6ff;
+      --primary: #2563eb; --primary-deep: #1d4ed8; --primary-soft: #eff6ff;
       --green: #16a34a; --green-soft: #dcfce7;
       --orange: #ea580c; --orange-soft: #ffedd5;
       --red: #dc2626; --red-soft: #fee2e2;
-      --input-bg: #f8fafc; --nav-bg: rgba(255, 255, 255, 0.96);
+      --input-bg: #f8fafc; --nav-bg: rgba(255, 255, 255, 0.95);
     }
     * { box-sizing: border-box; font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 140px; transition: background 0.2s, color 0.2s; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 142px; transition: background 0.2s, color 0.2s; }
     svg.ico { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
+    /* Topbar */
     .topbar {
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-      position: sticky; top: 0; z-index: 25;
+      position: sticky; top: 0; z-index: 25; backdrop-filter: blur(10px);
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .topbar-title { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-actions { display: flex; align-items: center; gap: 7px; }
     .t-btn {
       background: var(--card); border: 1px solid var(--border); color: var(--text);
-      height: 34px; padding: 0 10px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      height: 35px; padding: 0 11px; border-radius: 11px; font-size: 12px; font-weight: 600;
       cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .t-btn.icon-only { width: 34px; padding: 0; }
+    .t-btn.icon-only { width: 35px; padding: 0; }
 
-    .dash-head { padding: 14px 14px 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    /* Dashboard Header & 2x2 Grid */
+    .dash-head { padding: 14px 14px 8px; display: flex; align-items: center; justify-content: space-between; }
     .dash-user { display: flex; align-items: center; gap: 12px; }
     .dash-av {
-      width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #2563eb, #4f46e5);
-      color: #fff; font-size: 19px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, #2563eb, #6366f1);
+      color: #fff; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
     .dash-h-title { font-size: 20px; font-weight: 700; line-height: 1.1; }
     .dash-h-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 14px; }
-    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
     .stat-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); font-weight: 500; }
     .stat-val { font-size: 24px; font-weight: 700; margin-top: 8px; line-height: 1; }
     .stat-val.green { color: var(--green); }
     .stat-val.orange { color: var(--orange); }
 
+    /* Valuation Banner with Glow Decoration */
     .val-card {
-      margin: 10px 14px; border-radius: 16px; padding: 16px; color: #fff;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 65%, #3b82f6 100%);
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+      margin: 10px 14px; border-radius: 18px; padding: 17px 16px; color: #fff; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #4f46e5 100%);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.32);
     }
-    .val-top { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; opacity: 0.9; text-transform: uppercase; }
-    .val-amount { font-size: 28px; font-weight: 700; margin: 6px 0 12px; line-height: 1.1; }
+    .val-card::after {
+      content: ""; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+      background: rgba(255,255,255,0.09); top: -45px; right: -30px; pointer-events: none;
+    }
+    .val-top { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; opacity: 0.9; text-transform: uppercase; }
+    .val-amount { font-size: 29px; font-weight: 700; margin: 6px 0 12px; line-height: 1.1; }
     .val-footer { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.2); padding-top: 10px; }
     .val-sub-lbl { font-size: 11px; opacity: 0.85; }
     .val-sub-num { font-size: 15px; font-weight: 700; margin-top: 1px; }
 
+    /* Search & Scan */
     .search-panel { margin: 10px 14px; display: flex; gap: 8px; }
     .search-box {
       flex: 1; display: flex; align-items: center; gap: 8px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 0 12px;
     }
+    .search-box:focus-within { border-color: var(--primary); }
     .search-box input { border: none; background: transparent; color: var(--text); padding: 10px 0; font-size: 14px; outline: none; width: 100%; }
     .scan-btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 12px;
-      padding: 0 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none; border-radius: 13px;
+      padding: 0 15px; font-size: 13px; font-weight: 600; cursor: pointer;
       display: flex; align-items: center; gap: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.3);
     }
 
     .sec-head { padding: 10px 14px 6px; display: flex; justify-content: space-between; align-items: center; }
     .sec-head h3 { margin: 0; font-size: 15px; font-weight: 700; }
-    .link-btn { background: none; border: none; color: #3b82f6; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+    .link-btn { background: none; border: none; color: #60a5fa; font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+    [data-theme="light"] .link-btn { color: var(--primary); }
 
+    /* Quick Access Cards */
     .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 10px; }
     .qa-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 13px;
-      cursor: pointer; transition: 0.15s; position: relative;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px;
+      cursor: pointer; transition: 0.15s; position: relative; box-shadow: 0 3px 10px rgba(0,0,0,0.06);
     }
     .qa-card:active { border-color: var(--primary); transform: scale(0.98); }
     .qa-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .qa-ico { width: 36px; height: 36px; border-radius: 10px; color: #fff; display: flex; align-items: center; justify-content: center; }
+    .qa-ico { width: 38px; height: 38px; border-radius: 11px; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.18); }
     .qa-top-price { font-size: 11px; color: var(--muted); font-weight: 600; }
     .qa-name { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
     .qa-meta { font-size: 11px; color: var(--muted); line-height: 1.4; }
     .qa-bottom-price { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 8px; }
     .qa-del {
-      position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+      position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%;
       background: var(--red-soft); color: var(--red); border: 1px solid var(--red);
-      font-size: 11px; font-weight: 700; display: none; align-items: center; justify-content: center; cursor: pointer;
+      font-size: 12px; font-weight: 700; display: none; align-items: center; justify-content: center; cursor: pointer;
     }
     .qa-grid.edit-mode .qa-del { display: flex; }
 
+    /* Brand Grid & Lists */
     .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 14px 10px; }
-    .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .brand-badge { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
+    .brand-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-card:active { border-color: var(--primary); }
+    .brand-badge { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; }
     .list { padding: 4px 14px; display: flex; flex-direction: column; gap: 9px; }
-    .nav-crumb { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 8px 14px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+    .nav-crumb { display: flex; align-items: center; gap: 10px; padding: 10px 14px; margin: 8px 14px; background: var(--card); border-radius: 14px; border: 1px solid var(--border); }
     .back-pill {
-      background: var(--primary-soft); color: #60a5fa; border: none; padding: 5px 11px;
-      border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      background: var(--primary-soft); color: #60a5fa; border: none; padding: 6px 12px;
+      border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
     [data-theme="light"] .back-pill { color: var(--primary); }
 
-    .folder-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
+    .folder-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; gap: 10px; }
     .folder-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
-    .folder-ico { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
-    .serial-badge { position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .folder-ico { width: 40px; height: 40px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+    .serial-badge { position: absolute; top: -5px; left: -5px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid var(--card); }
     .folder-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .folder-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pill-ok { font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 9px; white-space: nowrap; }
     .pill-add { font-size: 11px; font-weight: 600; color: #60a5fa; background: var(--primary-soft); padding: 4px 10px; border-radius: 9px; white-space: nowrap; }
 
-    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .item-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .item-info { flex: 1; cursor: pointer; min-width: 0; }
     .item-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; }
@@ -146,14 +164,18 @@
     .buy-price { font-size: 12px; color: var(--muted); margin-left: 6px; }
 
     .stepper { display: flex; align-items: center; background: var(--input-bg); border-radius: 22px; padding: 3px; border: 1px solid var(--border); }
-    .step-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--card); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .step-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--card-alt); color: var(--text); font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .step-val { min-width: 26px; text-align: center; font-size: 14px; font-weight: 700; }
     .step-val.low { color: var(--red); }
 
-    .panel-card { background: var(--card); margin: 10px 14px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); }
-    .panel-card textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 14px; min-height: 60px; resize: none; outline: none; }
+    /* Orders / Voice Table */
+    .panel-card { background: var(--card); margin: 10px 14px; padding: 14px; border-radius: 17px; border: 1px solid var(--border); box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+    .panel-card textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--input-bg); color: var(--text); font-size: 14px; min-height: 64px; resize: none; outline: none; }
+    .panel-card textarea:focus { border-color: var(--primary); }
     .mic-btn { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border: none; padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .mic-btn.listening { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .mic-btn.listening { background: linear-gradient(135deg, #dc2626, #ef4444); animation: pulseMic 1s infinite; }
+    @keyframes pulseMic { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
     table.order-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
     table.order-tbl th { background: var(--surface); color: var(--muted); font-weight: 700; text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 12px; }
     table.order-tbl td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
@@ -161,64 +183,96 @@
     .status-dot.paid { background: var(--green-soft); color: var(--green); }
     .status-dot.due { background: var(--red-soft); color: var(--red); }
 
-    .auth-screen { display: none; position: fixed; inset: 0; z-index: 95; background: var(--bg); align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+    /* Premium Decorated Login Screen */
+    .auth-screen {
+      display: none; position: fixed; inset: 0; z-index: 95;
+      background: radial-gradient(circle at top right, rgba(79,70,229,0.28), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(37,99,235,0.22), transparent 45%),
+                  var(--bg);
+      align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
+    }
     .auth-screen.open { display: flex; }
     .auth-wrap { width: 100%; max-width: 400px; margin: auto; }
-    .auth-banner { background: linear-gradient(135deg, #1d4ed8, #4f46e5); border-radius: 22px 22px 0 0; padding: 22px 20px 28px; text-align: center; color: #fff; }
-    .auth-logo { width: 56px; height: 56px; border-radius: 16px; margin: 0 auto 10px; background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; }
-    .auth-card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 20px; margin-top: -18px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+    .auth-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #6366f1 100%);
+      border-radius: 26px 26px 0 0; padding: 20px 20px 36px; text-align: center; color: #fff;
+      position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(37, 99, 235, 0.35);
+    }
+    .auth-banner::before, .auth-banner::after {
+      content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); pointer-events: none;
+    }
+    .auth-banner::before { width: 120px; height: 120px; top: -40px; left: -30px; }
+    .auth-banner::after { width: 90px; height: 90px; bottom: 10px; right: -25px; }
+    .auth-logo {
+      width: 60px; height: 60px; border-radius: 18px; margin: 0 auto 10px;
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255,255,255,0.38); display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .auth-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 22px 20px; margin-top: -22px; position: relative; z-index: 2;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    }
     .google-btn {
       width: 100%; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1;
-      padding: 11px 14px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      padding: 12px 14px; border-radius: 13px; font-size: 14px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
     }
     .tab-switch { display: flex; gap: 6px; margin-bottom: 14px; background: var(--input-bg); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
     .tab-switch button { flex: 1; padding: 8px 6px; border: none; border-radius: 9px; background: transparent; font-weight: 700; font-size: 12px; cursor: pointer; color: var(--muted); }
     .tab-switch button.active { background: var(--primary); color: #fff; }
-
-    .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 11px; padding: 0 12px; }
+    .inp-box { display: flex; align-items: center; gap: 8px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 0 12px; }
     .inp-box:focus-within { border-color: var(--primary); }
     .inp-box input { border: none; background: transparent; color: var(--text); padding: 11px 0; outline: none; font-size: 14px; width: 100%; }
 
+    /* FAB & Bottom Nav */
     .fab {
       position: fixed; bottom: 76px; right: 16px; z-index: 30;
       background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none;
       padding: 12px 18px; border-radius: 16px; font-size: 14px; font-weight: 600;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); cursor: pointer; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4); cursor: pointer; display: flex; align-items: center; gap: 6px;
     }
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-      background: var(--nav-bg); backdrop-filter: blur(8px);
+      background: var(--nav-bg); backdrop-filter: blur(10px);
       border-top: 1px solid var(--border); display: flex; z-index: 40;
     }
     .nav-item { flex: 1; border: none; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .nav-pill { width: 44px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .nav-pill { width: 44px; height: 28px; border-radius: 14px; display: flex; align-items: center; justify-content: center; transition: 0.15s; }
     .nav-item.active { color: #60a5fa; font-weight: 700; }
     [data-theme="light"] .nav-item.active { color: var(--primary); }
     .nav-item.active .nav-pill { background: var(--primary-soft); }
 
-    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 60; align-items: flex-end; justify-content: center; }
+    /* Custom Dark/Light Modals (Replacing Ugly Browser Popups!) */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(2,6,23,0.72); backdrop-filter: blur(3px); z-index: 60; align-items: flex-end; justify-content: center; }
     .modal-bg.open { display: flex; }
-    .modal-bg.center { align-items: center; padding: 14px; }
-    .modal { background: var(--card); color: var(--text); width: 100%; max-width: 500px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border); }
-    .modal-bg.center .modal { border-radius: 20px; }
+    .modal-bg.center { align-items: center; padding: 16px; }
+    .modal-bg.top-z { z-index: 105; }
+    .modal { background: var(--card); color: var(--text); width: 100%; max-width: 500px; border-radius: 22px 22px 0 0; padding: 18px; max-height: 92vh; overflow-y: auto; border: 1px solid var(--border); box-shadow: 0 18px 45px rgba(0,0,0,0.4); }
+    .modal-bg.center .modal { border-radius: 22px; }
     .modal h2 { margin: 0 0 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
     .close-x { width: 30px; height: 30px; border-radius: 50%; background: var(--input-bg); border: 1px solid var(--border); font-size: 18px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; }
 
+    .confirm-ico { width: 52px; height: 52px; border-radius: 16px; background: var(--red-soft); color: var(--red); display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
     .form-group { margin-bottom: 10px; }
     .form-row { display: flex; gap: 8px; }
     .form-row > * { flex: 1; }
     label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: var(--input-bg); color: var(--text); }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 11px; font-size: 14px; background: var(--input-bg); color: var(--text); }
     .btn { padding: 11px 14px; border-radius: 12px; border: none; font-size: 14px; font-weight: 600; cursor: pointer; }
     .btn:disabled { opacity: 0.6; }
-    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
-    .btn-danger { background: var(--red-soft); color: var(--red); }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; width: 100%; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger-solid { background: #dc2626; color: #fff; }
     .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
 
-    .bulk-row { background: var(--input-bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+    .bulk-row { background: var(--input-bg); border: 1px solid var(--border); border-radius: 13px; padding: 10px; margin-bottom: 8px; }
+    .member-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .member-row:last-child { border-bottom: none; }
     .empty { text-align: center; padding: 34px 20px; color: var(--muted); font-size: 14px; }
-    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; border: 1px solid #334155; padding: 10px 18px; border-radius: 25px; font-size: 13px; z-index: 120; display: none; max-width: 90%; text-align: center; }
+    .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; border: 1px solid #334155; padding: 10px 18px; border-radius: 25px; font-size: 13px; z-index: 120; display: none; max-width: 90%; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
   </style>
 </head>
 <body>
@@ -332,7 +386,7 @@
         <h3 data-i18n="allCats">All Categories</h3>
         <div style="display:flex; gap:6px;">
           <button class="back-pill" id="catEditToggleBtn" onclick="toggleCatEdit()" data-i18n="edit">Edit</button>
-          <button class="back-pill" onclick="addCategoryPrompt()" data-i18n="addNewCat">+ New</button>
+          <button class="back-pill" onclick="openAddCatModal()" data-i18n="addNewCat">+ New</button>
         </div>
       </div>
       <div class="qa-grid" id="catFullGrid"></div>
@@ -368,7 +422,7 @@
         <span style="font-size:13px; font-weight:700; color:#60a5fa;" data-i18n="voiceHintTitle">ভয়েসে বা লিখে তালিকায় যোগ করুন</span>
         <button class="back-pill" onclick="openOrderModal()" data-i18n="manualAdd">+ হাতে লিখুন</button>
       </div>
-      <textarea id="voiceOrderInput" data-i18n-ph="voicePh" placeholder="যেমন: ইমরান ভাই রেডমি নোট ১০ ডিসপ্লে ২ পিস ১৫০০ টাকা নিয়েছে"></textarea>
+      <textarea id="voiceOrderInput" data-i18n-ph="voicePh" placeholder="যেমন: অনিক ভাই পোকো এক্স৩ প্রো ডিসপ্লে ১৫০০ টাকা পরে দিবে"></textarea>
       <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text); margin:8px 0; cursor:pointer;">
         <input type="checkbox" id="deductStockChk" style="width:auto;" />
         <span data-i18n="deductStock">তালিকায় যোগ করলে দোকানের স্টক থেকেও কমাবে</span>
@@ -376,7 +430,7 @@
       <div class="form-row">
         <button type="button" class="mic-btn" id="micBtn" onclick="startVoiceOrder()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-          <span data-i18n="speakBtn">মুখে বলুন</span>
+          <span id="micBtnLabel" data-i18n="speakBtn">মুখে বলুন</span>
         </button>
         <button type="button" class="btn btn-primary" id="addVoiceBtn" onclick="processVoiceOrder()" data-i18n="addListBtn">+ তালিকায় বসান</button>
       </div>
@@ -413,7 +467,7 @@
           <div id="profShopName" style="font-size:20px; font-weight:700;">Bm Telecom</div>
           <div id="profEmail" style="font-size:12px; opacity:0.9;"></div>
         </div>
-        <button class="btn btn-danger" onclick="signOutAccount()" style="padding:7px 12px; font-size:12px;" data-i18n="logout">লগআউট</button>
+        <button class="btn btn-danger" onclick="signOutAccount()" style="padding:7px 12px; font-size:12px; background:rgba(239,68,68,0.25); color:#fff; border-color:rgba(255,255,255,0.25);" data-i18n="logout">লগআউট</button>
       </div>
       <div style="margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.2); display:flex; justify-content:space-between; align-items:center;">
         <span style="font-size:12px;"><span data-i18n="shopCodeLbl">দোকান কোড:</span> <b id="profShopCode"></b></span>
@@ -421,9 +475,20 @@
       </div>
     </div>
 
+    <!-- Direct Gmail User Management -->
     <div class="panel-card">
-      <h3 style="margin:0 0 8px; font-size:15px;" data-i18n="aiSetupTitle">AI স্মার্ট স্ক্যান ও খাতা রিডার (ফ্রি)</h3>
-      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;" data-i18n="aiSetupDesc">ফোন বা হাতে লেখা খাতার তালিকা ছবি তুলে অটো এড করতে আপনার ফ্রি Gemini Key সেভ করুন:</p>
+      <h3 style="margin:0 0 8px; font-size:15px;" data-i18n="addUserTitle">দোকানের ইউজার অ্যাড করুন (জিমেইল দিয়ে)</h3>
+      <div class="form-row form-group">
+        <input type="text" id="inviteNameInp" placeholder="নাম (যেমন: অনিক)" style="flex:1;" />
+        <input type="email" id="inviteEmailInp" placeholder="gmail@gmail.com" style="flex:1.6;" />
+      </div>
+      <button class="btn btn-primary" onclick="addMemberByEmail()" data-i18n="addUserBtn">+ ইউজার অ্যাড করুন</button>
+      <div id="membersList" style="margin-top:10px;"></div>
+    </div>
+
+    <div class="panel-card">
+      <h3 style="margin:0 0 8px; font-size:15px;" data-i18n="aiSetupTitle">AI স্মার্ট স্ক্যান ও ভয়েস রিডার (ফ্রি)</h3>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 10px;" data-i18n="aiSetupDesc">ছবি স্ক্যান ও বাংলা ভয়েস কথা ১০০% নিখুঁত করতে আপনার ফ্রি Gemini Key সেভ করুন:</p>
       <div class="form-row">
         <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." style="flex:3;" />
         <button class="btn btn-primary" onclick="saveGeminiKey()" style="flex:1;" data-i18n="save">সেভ</button>
@@ -454,17 +519,18 @@
     </div>
   </div>
 
-  <!-- GOOGLE & GMAIL LOGIN / SIGNUP SCREEN -->
+  <!-- DECORATED GOOGLE & GMAIL LOGIN SCREEN -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-wrap">
       <div class="auth-banner">
-        <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-          <button class="t-btn" id="authLangBtn" onclick="toggleLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff;">EN</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; position:relative; z-index:2;">
+          <span style="font-size:11px; background:rgba(255,255,255,0.2); padding:3px 10px; border-radius:20px; font-weight:600;">PRO INVENTORY</span>
+          <button class="t-btn" id="authLangBtn" onclick="toggleLang()" style="background:rgba(255,255,255,0.2); border:none; color:#fff; height:30px;">EN</button>
         </div>
         <div class="auth-logo">
-          <svg class="ico" style="width:28px;height:28px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg class="ico" style="width:30px;height:30px;" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
-        <h2 id="authHeroShopTitle" style="margin:0; font-size:22px;">Bm Telecom</h2>
+        <h2 id="authHeroShopTitle" style="margin:0; font-size:23px; font-weight:700;">Bm Telecom</h2>
         <p style="margin:4px 0 0; font-size:12px; opacity:0.9;" data-i18n="authSub">মোবাইল সার্ভিসিং স্টক ও হিসাব ম্যানেজার</p>
       </div>
 
@@ -503,7 +569,7 @@
             <label data-i18n="shopNameLbl">দোকানের নাম (যেমন: Bm Telecom)</label>
             <div class="inp-box">
               <svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              <input type="text" id="suShopName" placeholder="Bm Telecom" oninput="document.getElementById('authHeroShopTitle').textContent = this.value || 'Shop Inventory'" />
+              <input type="text" id="suShopName" placeholder="Bm Telecom" oninput="document.getElementById('authHeroShopTitle').textContent = this.value || 'Bm Telecom'" />
             </div>
           </div>
           <div class="form-group">
@@ -555,7 +621,7 @@
     </button>
   </nav>
 
-  <!-- ADD / EDIT PRODUCT MODAL (NO BARCODE) -->
+  <!-- ADD / EDIT PRODUCT MODAL -->
   <div class="modal-bg" id="formModal">
     <div class="modal">
       <h2><span id="formTitle">Product</span><button class="close-x" onclick="closeModal('formModal')">&times;</button></h2>
@@ -647,8 +713,8 @@
     <div class="modal">
       <h2><span id="ordModalTitle">তালিকা</span><button class="close-x" onclick="closeModal('orderModal')">&times;</button></h2>
       <input type="hidden" id="editOrdId" />
-      <div class="form-group"><label data-i18n="colName">নাম</label><input type="text" id="oCustomer" placeholder="ইমরান ভাই" /></div>
-      <div class="form-group"><label data-i18n="colPart">পার্টস ও মডেল</label><input type="text" id="oItem" placeholder="Redmi Note 10 Display" /></div>
+      <div class="form-group"><label data-i18n="colName">নাম</label><input type="text" id="oCustomer" placeholder="অনিক ভাই" /></div>
+      <div class="form-group"><label data-i18n="colPart">পার্টস ও মডেল</label><input type="text" id="oItem" placeholder="Poco X3 Pro Display" /></div>
       <div class="form-row form-group">
         <div><label data-i18n="colQty">পিস</label><input type="number" id="oQty" value="1" /></div>
         <div><label data-i18n="colPrice">টাকা</label><input type="number" id="oPrice" placeholder="1500" /></div>
@@ -664,24 +730,30 @@
     </div>
   </div>
 
-  <!-- QUICK POPUP -->
-  <div class="modal-bg center" id="quickModal">
-    <div class="modal">
-      <h2><span id="qTitle">Info</span><button class="close-x" onclick="closeModal('quickModal')">&times;</button></h2>
-      <div id="qBody" style="line-height:1.7;"></div>
-      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--input-bg); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin:10px 0;">
-        <span style="font-weight:700; font-size:14px;" data-i18n="inStockLbl">মজুদ আছে:</span>
-        <div class="stepper">
-          <button class="step-btn" id="qMinusBtn">-</button>
-          <span class="step-val" id="qStockVal" style="padding:0 8px;">0</span>
-          <button class="step-btn" id="qPlusBtn">+</button>
-        </div>
+  <!-- CUSTOM DELETE CONFIRM MODAL (Replaces ugly white browser popup!) -->
+  <div class="modal-bg center top-z" id="confirmModal">
+    <div class="modal" style="max-width:340px; text-align:center;">
+      <div class="confirm-ico">
+        <svg class="ico" style="width:26px;height:26px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
       </div>
-      <button class="btn btn-primary" id="qViewAllPhonePartsBtn" style="width:100%; margin-bottom:8px; display:none;"></button>
+      <h3 id="confirmTitle" style="margin:0 0 6px; font-size:17px;">নিশ্চিত করুন</h3>
+      <p id="confirmMsg" style="margin:0 0 18px; font-size:13px; color:var(--muted);"></p>
       <div class="form-row">
-        <button class="btn btn-secondary" id="qEditBtn" data-i18n="edit">Edit</button>
-        <button class="btn btn-primary" id="qSellBtn" data-i18n="sellOneBtn">- 1 Sold</button>
+        <button class="btn btn-secondary" onclick="closeModal('confirmModal')" data-i18n="cancel">বাতিল</button>
+        <button class="btn btn-danger-solid" id="confirmOkBtn" data-i18n="delete">মুছুন</button>
       </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM ADD CATEGORY MODAL -->
+  <div class="modal-bg center top-z" id="catAddModal">
+    <div class="modal" style="max-width:360px;">
+      <h2><span data-i18n="addNewCat">+ নতুন ক্যাটাগরি</span><button class="close-x" onclick="closeModal('catAddModal')">&times;</button></h2>
+      <div class="form-group">
+        <label data-i18n="catLbl">ক্যাটাগরির নাম</label>
+        <input type="text" id="newCatNameInp" placeholder="যেমন: Tempered Glass" />
+      </div>
+      <button class="btn btn-primary" onclick="confirmAddCategory()" data-i18n="save">সেভ করুন</button>
     </div>
   </div>
 
@@ -749,14 +821,15 @@
       allCats: 'সব ক্যাটাগরি', edit: 'এডিট', addNewCat: '+ নতুন', backCats: '← ক্যাটাগরি',
       totalOrders: 'তালিকা', totalAmt: 'মোট টাকা', totalDue: 'বাকি',
       voiceHintTitle: 'ভয়েসে বা লিখে তালিকায় যোগ করুন', manualAdd: '+ হাতে লিখুন',
-      voicePh: 'যেমন: ইমরান ভাই রেডমি নোট ১০ ডিসপ্লে ২ পিস ১৫০০ টাকা নিয়েছে',
+      voicePh: 'যেমন: অনিক ভাই পোকো এক্স৩ প্রো ডিসপ্লে ১৫০০ টাকা পরে দিবে',
       deductStock: 'তালিকায় যোগ করলে দোকানের স্টক থেকেও কমাবে',
       speakBtn: 'মুখে বলুন', addListBtn: '+ তালিকায় বসান', ordSearchPh: 'নাম বা মডেল খুঁজুন...',
       copyBill: 'বিল কপি', colName: 'নাম', colPart: 'পার্টস ও মডেল', colQty: 'পিস', colPrice: 'টাকা',
       loggedAs: 'লগইন করা অ্যাকাউন্ট', logout: 'লগআউট', shopCodeLbl: 'দোকান কোড:', copyCode: 'কোড কপি',
-      aiSetupTitle: 'AI স্মার্ট স্ক্যান ও খাতা রিডার (ফ্রি)',
-      aiSetupDesc: 'ফোন বা হাতে লেখা খাতার তালিকা ছবি তুলে অটো এড করতে আপনার ফ্রি Gemini Key সেভ করুন:',
-      save: 'সেভ করুন', joinShopTitle: 'অন্য দোকানে যুক্ত হন (দোকান কোড দিয়ে)', joinBtn: 'যুক্ত হন',
+      addUserTitle: 'দোকানের ইউজার অ্যাড করুন (জিমেইল দিয়ে)', addUserBtn: '+ ইউজার অ্যাড করুন',
+      aiSetupTitle: 'AI স্মার্ট স্ক্যান ও ভয়েস রিডার (ফ্রি)',
+      aiSetupDesc: 'ছবি স্ক্যান ও বাংলা ভয়েস কথা ১০০% নিখুঁত করতে আপনার ফ্রি Gemini Key সেভ করুন:',
+      save: 'সেভ করুন', cancel: 'বাতিল', joinShopTitle: 'অন্য দোকানে যুক্ত হন (দোকান কোড দিয়ে)', joinBtn: 'যুক্ত হন',
       backupTitle: 'ডাটা ব্যাকআপ ও রিস্টোর', downloadBackup: 'ব্যাকআপ ডাউনলোড (.json)',
       restoreBackup: 'ব্যাকআপ রিস্টোর করুন', installApp: 'ফোনে অ্যাপ ইনস্টল করুন', downloadIcon: 'অ্যাপ আইকন (PNG) ডাউনলোড',
       authSub: 'মোবাইল সার্ভিসিং স্টক ও হিসাব ম্যানেজার', googleBtn: 'Continue with Google (ফোনের জিমেইল)', orDivider: '— অথবা —',
@@ -773,8 +846,7 @@
       scanBackBtn: 'ফোনের ব্যাক-সাইড / পার্টস স্ক্যান', scanNotebookBtn: 'খাতার তালিকা স্ক্যান (একসাথে সব এড)',
       pickPhoneBtn: 'ফোন মডেল লিস্ট থেকে খুঁজুন', bulkTitle: 'তালিকা থেকে প্রাপ্ত আইটেম',
       bulkSub: 'প্রয়োজন হলে এডিট করে নিচের বাটনে চাপ দিন — সব একসাথে সেভ হয়ে যাবে:',
-      bulkSave: 'সবগুলো একসাথে সেভ করুন', pickPhoneTitle: 'ফোন মডেল সিলেক্ট করুন',
-      statusLbl: 'অবস্থা', inStockLbl: 'মজুদ আছে:', sellOneBtn: '- ১ পিস বিক্রি'
+      bulkSave: 'সবগুলো একসাথে সেভ করুন', pickPhoneTitle: 'ফোন মডেল সিলেক্ট করুন', statusLbl: 'অবস্থা'
     },
     en: {
       dashboard: 'Dashboard', totalItems: 'Total Items', categories: 'Categories',
@@ -785,14 +857,15 @@
       allCats: 'All Categories', edit: 'Edit', addNewCat: '+ New', backCats: '← Categories',
       totalOrders: 'Orders', totalAmt: 'Total Amt', totalDue: 'Total Due',
       voiceHintTitle: 'Add by Voice or Text', manualAdd: '+ Add Manual',
-      voicePh: 'Ex: Imran vai Redmi Note 10 Display 2 pcs 1500 taka',
+      voicePh: 'Ex: Anik vai Poco X3 Pro display 1500 taka pore dibe',
       deductStock: 'Also deduct from shop stock',
       speakBtn: 'Speak Voice', addListBtn: '+ Add to List', ordSearchPh: 'Search customer or model...',
       copyBill: 'Copy Bill', colName: 'Name', colPart: 'Part & Model', colQty: 'Pcs', colPrice: 'Price',
       loggedAs: 'Logged In Account', logout: 'Logout', shopCodeLbl: 'Shop Code:', copyCode: 'Copy Code',
-      aiSetupTitle: 'AI Smart Scan & Notebook Reader (Free)',
-      aiSetupDesc: 'Save your free Gemini API Key to scan phone backs & handwritten notebook lists:',
-      save: 'Save', joinShopTitle: 'Join Another Shop (By Code)', joinBtn: 'Join Shop',
+      addUserTitle: 'Add Shop Users (By Gmail)', addUserBtn: '+ Add User',
+      aiSetupTitle: 'AI Smart Scan & Voice Reader (Free)',
+      aiSetupDesc: 'Save your free Gemini API Key for 100% accurate photo & Bengali voice parsing:',
+      save: 'Save', cancel: 'Cancel', joinShopTitle: 'Join Another Shop (By Code)', joinBtn: 'Join Shop',
       backupTitle: 'Backup & Restore', downloadBackup: 'Download Backup (.json)',
       restoreBackup: 'Restore Backup (.json)', installApp: 'Install App on Phone', downloadIcon: 'Download App Icon (PNG)',
       authSub: 'Mobile Servicing Inventory & Accounts', googleBtn: 'Continue with Google', orDivider: '— OR —',
@@ -809,28 +882,23 @@
       scanBackBtn: 'Scan Phone Back / Part', scanNotebookBtn: 'Scan Notebook List (Bulk Add)',
       pickPhoneBtn: 'Browse Phone Models', bulkTitle: 'Extracted List Items',
       bulkSub: 'Review or edit below and tap Save All to add to your shop:',
-      bulkSave: 'Save All Items', pickPhoneTitle: 'Select Phone Model',
-      statusLbl: 'Status', inStockLbl: 'In Stock:', sellOneBtn: '- 1 Sold'
+      bulkSave: 'Save All Items', pickPhoneTitle: 'Select Phone Model', statusLbl: 'Status'
     }
   };
 
-  let db = null;
-  let currentUserAuth = null;
-  let currentShopId = '';
-  let shopData = { name: 'Bm Telecom', cats: DEFAULT_CATS, todayIn: 0, todayOut: 0 };
-  let itemsList = [];
-  let ordersList = [];
+  let db = null, currentUserAuth = null, currentShopId = '';
+  let shopData = { name: 'Bm Telecom', cats: DEFAULT_CATS, members: [], todayIn: 0, todayOut: 0 };
+  let itemsList = [], ordersList = [];
   let unsubShop = null, unsubItems = null, unsubOrders = null;
 
   let curLang = localStorage.getItem('ms_lang') || 'bn';
   let curTheme = localStorage.getItem('ms_theme') || 'dark';
-  let showBuy = false;
-  let activeTab = 'home';
+  let showBuy = false, activeTab = 'home';
   let selectedBrand = null, selectedModel = null, selectedPartCat = null;
   let selectedCatInTab = null, catEditMode = false, formItemType = 'part';
   let renderedBrands = [], renderedModels = [], renderedPartCats = [], renderedPhonePickers = [];
-  let bulkItemsTemp = [];
-  let recognition = null, deferredPrompt = null;
+  let bulkItemsTemp = [], confirmAction = null;
+  let recognition = null, voicePrefix = '', deferredPrompt = null;
 
   const SVG = {
     eye: `<svg class="ico" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
@@ -867,14 +935,26 @@
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg; t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 3500);
+    setTimeout(() => t.style.display = 'none', 3600);
+  }
+
+  // Custom Dark/Light Confirm Card (Zero ugly browser alerts!)
+  function askConfirm(title, msg, onOk) {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMsg').textContent = msg;
+    confirmAction = onOk;
+    document.getElementById('confirmOkBtn').onclick = async () => {
+      closeModal('confirmModal');
+      if (confirmAction) await confirmAction();
+    };
+    document.getElementById('confirmModal').classList.add('open');
   }
 
   function applyTheme() {
     document.documentElement.setAttribute('data-theme', curTheme);
     document.getElementById('themeBtn').innerHTML = curTheme === 'dark' ? SVG.sun : SVG.moon;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = curTheme === 'dark' ? '#0f172a' : '#ffffff';
+    if (meta) meta.content = curTheme === 'dark' ? '#070d19' : '#ffffff';
   }
   function toggleTheme() {
     curTheme = curTheme === 'dark' ? 'light' : 'dark';
@@ -943,7 +1023,7 @@
     return base.length ? base : DEFAULT_CATS;
   }
 
-  // Firebase Auth (Google Popup + Email/Password)
+  // Firebase Auth + Auto Invited Email Check
   function initApp() {
     applyTheme();
     applyLang();
@@ -970,8 +1050,14 @@
           const mapDoc = await db.collection('users_map').doc(user.uid).get();
           if (mapDoc.exists) {
             sid = mapDoc.data().shopId;
-            localStorage.setItem('ms_shop_uid_' + user.uid, sid);
+          } else if (user.email) {
+            const invDoc = await db.collection('invited_emails').doc(user.email.toLowerCase()).get();
+            if (invDoc.exists) {
+              sid = invDoc.data().shopId;
+              await db.collection('users_map').doc(user.uid).set({ shopId: sid, email: user.email });
+            }
           }
+          if (sid) localStorage.setItem('ms_shop_uid_' + user.uid, sid);
         } catch (e) {}
       }
 
@@ -1046,6 +1132,7 @@
 
       await db.collection('shops').doc(sid).set({
         name: shopName, ownerEmail: email, cats: DEFAULT_CATS,
+        members: [{ name: 'Owner', email }],
         todayDate: today, todayIn: 0, todayOut: 0, createdAt: Date.now()
       });
       await db.collection('users_map').doc(cred.user.uid).set({ shopId: sid, email });
@@ -1100,6 +1187,32 @@
     unsubOrders = shopRef.collection('orders').orderBy('createdAt', 'desc').onSnapshot((snap) => {
       ordersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       if (activeTab === 'orders') renderOrdersTable();
+    });
+  }
+
+  // Direct Member Management by Gmail
+  async function addMemberByEmail() {
+    const name = document.getElementById('inviteNameInp').value.trim();
+    const email = document.getElementById('inviteEmailInp').value.trim().toLowerCase();
+    if (!name || !email || !email.includes('@')) { showToast('সঠিক নাম ও জিমেইল লিখুন!'); return; }
+
+    const members = [...(shopData.members || [])];
+    if (!members.some(m => m.email.toLowerCase() === email)) members.push({ name, email });
+    await db.collection('shops').doc(currentShopId).update({ members });
+    await db.collection('invited_emails').doc(email).set({ shopId: currentShopId, name, shopName: shopData.name });
+    document.getElementById('inviteNameInp').value = '';
+    document.getElementById('inviteEmailInp').value = '';
+    showToast(`${name}-কে অ্যাড করা হয়েছে! সে Google দিয়ে ঢুকলেই এই দোকানে আসবে।`);
+  }
+
+  function removeMember(idx) {
+    const members = [...(shopData.members || [])];
+    const m = members[idx];
+    askConfirm(curLang === 'bn' ? 'ইউজার মুছবেন?' : 'Remove User?', `${m.name} (${m.email})`, async () => {
+      members.splice(idx, 1);
+      await db.collection('shops').doc(currentShopId).update({ members });
+      await db.collection('invited_emails').doc(m.email.toLowerCase()).delete().catch(() => {});
+      showToast('ইউজার মুছে ফেলা হয়েছে');
     });
   }
 
@@ -1362,20 +1475,29 @@
     }
   }
   function backToCats() { selectedCatInTab = null; renderCatsTab(); }
-  async function addCategoryPrompt() {
-    const n = prompt(curLang === 'bn' ? 'নতুন ক্যাটাগরির নাম:' : 'New Category Name:');
-    if (!n || !n.trim()) return;
+
+  function openAddCatModal() {
+    document.getElementById('newCatNameInp').value = '';
+    document.getElementById('catAddModal').classList.add('open');
+  }
+  async function confirmAddCategory() {
+    const n = document.getElementById('newCatNameInp').value.trim();
+    if (!n) return;
+    closeModal('catAddModal');
     const cats = [...getCats()];
-    if (!cats.some(x => x.toLowerCase() === n.trim().toLowerCase())) {
-      cats.push(n.trim());
+    if (!cats.some(x => x.toLowerCase() === n.toLowerCase())) {
+      cats.push(n);
       await db.collection('shops').doc(currentShopId).update({ cats });
+      showToast('নতুন ক্যাটাগরি যোগ হয়েছে!');
     }
   }
-  async function deleteCatIdx(idx) {
+  function deleteCatIdx(idx) {
     const cats = [...getCats()];
-    if (!confirm(`Delete "${cats[idx]}"?`)) return;
-    cats.splice(idx, 1);
-    await db.collection('shops').doc(currentShopId).update({ cats });
+    askConfirm(curLang === 'bn' ? 'ক্যাটাগরি মুছবেন?' : 'Delete Category?', cats[idx], async () => {
+      cats.splice(idx, 1);
+      await db.collection('shops').doc(currentShopId).update({ cats });
+      showToast('মুছে ফেলা হয়েছে');
+    });
   }
 
   async function trackTodayMovement(delta) {
@@ -1454,14 +1576,19 @@
     showToast('Saved!');
   }
 
-  async function deleteItem() {
+  function deleteItem() {
     const id = document.getElementById('editId').value;
-    if (!id || !confirm('Delete item?')) return;
-    closeModal('formModal');
-    await db.collection('shops').doc(currentShopId).collection('items').doc(id).delete();
+    const it = itemsList.find(x => x.id === id);
+    if (!id) return;
+    askConfirm(curLang === 'bn' ? 'পার্টসটি মুছে ফেলবেন?' : 'Delete this item?', it ? getItemTitle(it) : '', async () => {
+      closeModal('formModal');
+      await db.collection('shops').doc(currentShopId).collection('items').doc(id).delete();
+      showToast('মুছে ফেলা হয়েছে!');
+    });
   }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
+  // Photo & Handwritten Notebook List Scanner
   function openPhotoScanModal() {
     document.getElementById('scanLoaderMsg').style.display = 'none';
     document.getElementById('photoScanModal').classList.add('open');
@@ -1524,7 +1651,7 @@
           const prompt = `Read this notebook page or handwritten/printed inventory list for a mobile repair shop.
 IMPORTANT: The image might be rotated or UPSIDE DOWN — read it accurately in any orientation!
 Note: Models like "Redmi 14C", "Note 10", "Note 11", "Note 12" are Xiaomi; "Poco C65", "Poco C75" are Poco; "Hot 9 Play", "Hot 11s", "Hot 12", "Hot 12i", "Hot 20", "Hot 30", "Hot 40 Pro" are Infinix.
-Look at the heading/subject (e.g. Back Shell / Display / LCD / Battery). If colors and quantities are listed (e.g. "White-2 / Black-2 / Blue-10" = total 14 pcs, or "প্রতি কালার ২ পিস"), put the color details in "quality" and total piece count in "qty".
+Look at the heading/subject (e.g. Back Shell / Display / LCD / Battery). If colors and quantities are listed (e.g. "White-2 / Black-2 / Blue-10" = total 14 pcs, or "প্রতি কালার ২ পিস"), put color details in "quality" and total piece count in "qty".
 Return ONLY JSON:
 { "items": [ { "brand": "Xiaomi", "model": "Note 10 (4G)", "category": "Back Shell", "quality": "White-2, Black-2, Blue-10", "qty": 14, "sell_price": 0 } ] }`;
           const ai = await callGeminiJSON(prompt, canvas, geminiKey);
@@ -1648,7 +1775,7 @@ Return ONLY JSON:
     const map = new Map();
     itemsList.filter(it => !isSingleItem(it) && it.brand && it.model).forEach(it => {
       const key = `${it.brand.trim().toLowerCase()}__${it.model.trim().toLowerCase()}`;
-      if (!map.has(key)) map.set(key, { brand: it.brand.trim(), model: it.model.trim(), items: [] });
+      if (!map.has(k)) map.set(key, { brand: it.brand.trim(), model: it.model.trim(), items: [] });
       map.get(key).items.push(it);
     });
     return Array.from(map.values()).sort((a, b) => (a.brand + a.model).localeCompare(b.brand + b.model));
@@ -1684,12 +1811,28 @@ Return ONLY JSON:
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  // ========= CONTINUOUS BENGALI VOICE + SMART DUE/PAID PARSER =========
   function bnToEnDigits(str) { return String(str || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)); }
   function normalizePhoneText(str) {
     let s = bnToEnDigits(str).toLowerCase();
-    [['স্যামসাং','samsung'],['রেডমি','redmi'],['শাওমি','xiaomi'],['পোকো','poco'],['ভিভো','vivo'],['অপ্পো','oppo'],['রিয়েলমি','realme'],['ইনফিনিক্স','infinix'],['ডিসপ্লে','display'],['এলসিডি','lcd'],['ব্যাটারি','battery'],['মাদারবোর্ড','motherboard'],['ব্যাকশেল','back shell'],['কেবল','cable'],['নোট','note'],['প্রো','pro'],['এ','a'],['এক্স','x'],['ওয়াই','y']].forEach(([k,v]) => { s = s.replace(new RegExp(k,'g'), ' '+v+' '); });
+    // Fix common Google Bangla speech-to-text merges (e.g. "ভাইপো এক্স থ্রি প্রো" -> "ভাই পোকো x3 pro")
+    const fixes = [
+      ['ভাইপো', 'ভাই পোকো'], ['অনেক ভাই', 'অনিক ভাই'], ['ডিসপ্লেটি', 'ডিসপ্লে'],
+      ['স্যামসাং', 'samsung'], ['সামসাং', 'samsung'], ['রেডমি', 'redmi'], ['রেড মি', 'redmi'],
+      ['শাওমি', 'xiaomi'], ['পোকো', 'poco'], ['পকো', 'poco'], ['ভিভো', 'vivo'],
+      ['অপ্পো', 'oppo'], ['রিয়েলমি', 'realme'], ['রিয়েলমি', 'realme'], ['ইনফিনিক্স', 'infinix'],
+      ['টেকনো', 'tecno'], ['আইফোন', 'iphone'],
+      ['এলসিডি', 'lcd'], ['ডিসপ্লে', 'display'], ['ব্যাটারি', 'battery'], ['বেটারি', 'battery'],
+      ['মাদারবোর্ড', 'motherboard'], ['মাদার বোর্ড', 'motherboard'], ['ব্যাকশেল', 'back shell'],
+      ['লজিক বোর্ড', 'logic board'], ['রিবন', 'ribbon'], ['কেবল', 'cable'],
+      ['নোট', 'note'], ['প্রো', 'pro'], ['ম্যাক্স', 'max'], ['প্লাস', 'plus'],
+      ['ফোরটিন', '14'], ['থার্টিন', '13'], ['টুয়েলভ', '12'], ['ইলেভেন', '11'], ['টেন', '10'],
+      ['থ্রি', '3'], ['ত্রি', '3'], ['এক্স', 'x'], ['ওয়াই', 'y'], ['এ', 'a']
+    ];
+    fixes.forEach(([k, v]) => { s = s.replace(new RegExp(k, 'g'), ' ' + v + ' '); });
     return s.replace(/\s+/g, ' ').trim();
   }
+
   function findInventoryMatch(query) {
     const qt = normalizePhoneText(query).replace(/[^a-z0-9]/g, ' ').split(/\s+/).filter(t => t.length >= 2);
     let best = null, bestScore = 0;
@@ -1706,40 +1849,103 @@ Return ONLY JSON:
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { showToast('কিবোর্ডের মাইক বাটন ব্যবহার করুন!'); return; }
     const btn = document.getElementById('micBtn');
-    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; btn.classList.remove('listening'); return; }
+    const lbl = document.getElementById('micBtnLabel');
+
+    if (recognition) {
+      try { recognition.stop(); } catch (e) {}
+      recognition = null;
+      btn.classList.remove('listening');
+      lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice';
+      showToast('শোনা শেষ — "+ তালিকায় বসান" চাপুন!');
+      return;
+    }
+
+    voicePrefix = document.getElementById('voiceOrderInput').value.trim();
     recognition = new SR();
     recognition.lang = 'bn-BD';
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
     btn.classList.add('listening');
+    lbl.textContent = curLang === 'bn' ? 'থামুন (শুনছি...)' : 'Stop (Listening...)';
+
     recognition.onresult = (e) => {
-      document.getElementById('voiceOrderInput').value = e.results[0][0].transcript;
-      btn.classList.remove('listening'); recognition = null; processVoiceOrder();
+      let transcript = '';
+      for (let i = 0; i < e.results.length; i++) {
+        transcript += e.results[i][0].transcript + ' ';
+      }
+      document.getElementById('voiceOrderInput').value = (voicePrefix ? voicePrefix + ' ' : '') + transcript.trim();
     };
-    recognition.onerror = () => { btn.classList.remove('listening'); recognition = null; showToast('আবার চেষ্টা করুন বা কিবোর্ডে লিখুন'); };
-    recognition.onend = () => { btn.classList.remove('listening'); recognition = null; };
+    recognition.onerror = () => {
+      btn.classList.remove('listening');
+      lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice';
+      recognition = null;
+      showToast('আবার চেষ্টা করুন বা কিবোর্ডে লিখুন');
+    };
+    recognition.onend = () => {
+      btn.classList.remove('listening');
+      lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice';
+      recognition = null;
+    };
     recognition.start();
   }
 
   async function processVoiceOrder() {
+    if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; }
     const raw = document.getElementById('voiceOrderInput').value.trim();
-    if (!raw) return;
+    if (!raw) { showToast('আগে মুখে বলুন অথবা লিখুন!'); return; }
+
     const btn = document.getElementById('addVoiceBtn'); btn.disabled = true;
     const gk = (localStorage.getItem('ms_gemini_key') || '').trim();
     let parsed = null;
+
     if (gk) {
       try {
-        parsed = await callGeminiJSON(`Parse Bengali/Banglish mobile shop order into JSON: "${raw}". Fields: {"customer":"name","item":"model + part","qty":1,"price":0,"paid":false}`, null, gk);
+        const prompt = `Parse this Bengali/Banglish mobile shop voice order into JSON: "${raw}".
+Rules:
+1) Fix speech typos (e.g. "ভাইপো" means "ভাই পোকো (Poco)", "অনেক ভাই" -> "অনিক").
+2) Extract "customer" (just clean person name like "অনিক" or "ইমরান").
+3) Extract "item" in clean English (e.g. "Poco X3 Pro LCD Display", "Redmi 14 Pro Display").
+4) Extract "qty" (number, default 1) and "price" (number in BDT, 0 if not spoken).
+5) "paid": false if says "বাকি / পরে দিবে / পরে দেবে / বাকি আছে", true if says "নগদ / ক্যাশ / দিয়ে দিয়েছে / পরিশোধ". Default false.
+Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false}`;
+        parsed = await callGeminiJSON(prompt, null, gk);
       } catch (e) {}
     }
+
     if (!parsed) {
-      let t = bnToEnDigits(raw).replace(/একটা|একটি/g, '1').replace(/দুইটা|দুইটি/g, '2');
+      let t = bnToEnDigits(raw)
+        .replace(/ভাইপো/g, 'ভাই পোকো')
+        .replace(/একটা|একটি/g, '1').replace(/দুইটা|দুইটি/g, '2').replace(/তিনটা|তিনটি/g, '3');
+
+      const isDuePhrase = /(পরে\s*দে|পরে\s*দি|বাকি|বাকিতে|due)/i.test(t);
+      const isPaidPhrase = !isDuePhrase && /(নগদ|ক্যাশ|দিয়ে\s*দিয়েছে|দিয়ে\s*দিয়েছে|পরিশোধ|পেইড|paid|cash)/i.test(t);
+
       let price = 0, qty = 1, customer = 'কাস্টমার';
-      const pm = t.match(/(\d+)\s*(টাকা|taka|tk|৳)/i); if (pm) { price = Number(pm[1]); t = t.replace(pm[0], ' '); }
-      const qm = t.match(/(\d+)\s*(পিস|টা|pcs|pc)/i); if (qm) { qty = Number(qm[1]) || 1; t = t.replace(qm[0], ' '); }
+      const pm = t.match(/(\d+)\s*(টাকা|তাকা|taka|tk|৳)/i);
+      if (pm) { price = Number(pm[1]); t = t.replace(pm[0], ' '); }
+      const qm = t.match(/(\d+)\s*(পিস|টা|টি|pcs|pc)/i);
+      if (qm) { qty = Number(qm[1]) || 1; t = t.replace(qm[0], ' '); }
+
       const cm = t.match(/^(.+?)\s*(ভাই|সাহেব|মামা|চাচা)/);
-      if (cm) { customer = (cm[1] + ' ' + cm[2]).trim(); t = t.slice(cm[0].length).trim(); }
-      const itemStr = normalizePhoneText(t.replace(/দিয়ে|নিয়েছে|নিয়েছে|নিবে/g, ' ')) || 'Parts';
-      parsed = { customer, item: itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()), qty, price, paid: false };
+      const partKw = /(ডিসপ্লে|এলসিডি|ব্যাটারি|বেটারি|মাদারবোর্ড|ব্যাকশেল|কেবল|স্যামসাং|রেডমি|শাওমি|পোকো|ভিভো|অপ্পো|রিয়েলমি|display|lcd|battery|motherboard|cable|samsung|redmi|xiaomi|poco|vivo|oppo|realme)/i;
+      if (cm) {
+        customer = cm[1].trim();
+        t = t.slice(cm[0].length).trim();
+      } else {
+        const idx = t.search(partKw);
+        if (idx > 1) { customer = t.slice(0, idx).trim(); t = t.slice(idx).trim(); }
+      }
+
+      t = t.replace(/পরে\s*দেবে|পরে\s*দিবে|বাকিতে|বাকি|নগদ|ক্যাশ|টাকা|দিয়ে|দিয়ে|নিয়েছে|নিয়েছে|হয়েছে|হয়েছে|নিবে/g, ' ');
+      const itemStr = normalizePhoneText(t) || 'Parts';
+      parsed = {
+        customer: customer || 'কাস্টমার',
+        item: itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()),
+        qty, price, paid: isPaidPhrase
+      };
     }
+
     const matched = findInventoryMatch(parsed.item || '');
     if (matched && !parsed.price) parsed.price = (Number(matched.sell) || 0) * (Number(parsed.qty) || 1);
 
@@ -1751,7 +1957,7 @@ Return ONLY JSON:
     if (document.getElementById('deductStockChk').checked && matched) await changeStock(matched.id, -(Number(parsed.qty) || 1));
     document.getElementById('voiceOrderInput').value = '';
     btn.disabled = false;
-    showToast('তালিকায় যুক্ত হয়েছে!');
+    showToast(`তালিকায় যুক্ত: ${parsed.customer} (${parsed.paid ? 'নগদ' : 'বাকি'})`);
   }
 
   function renderOrdersTable() {
@@ -1787,15 +1993,21 @@ Return ONLY JSON:
       customer, item, qty, price, paid: document.getElementById('oPaid').value === 'paid', createdAt: Date.now()
     });
   }
-  async function deleteOrder() {
+  function deleteOrder() {
     const id = document.getElementById('editOrdId').value;
-    if (id && confirm('Delete?')) { closeModal('orderModal'); await db.collection('shops').doc(currentShopId).collection('orders').doc(id).delete(); }
+    const o = ordersList.find(x => x.id === id);
+    if (!id) return;
+    askConfirm(curLang === 'bn' ? 'তালিকা মুছে ফেলবেন?' : 'Delete Entry?', o ? `${o.customer} - ${o.item}` : '', async () => {
+      closeModal('orderModal');
+      await db.collection('shops').doc(currentShopId).collection('orders').doc(id).delete();
+      showToast('মুছে ফেলা হয়েছে');
+    });
   }
   function copyFilteredBill() {
     const q = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
     const list = ordersList.filter(o => !q || `${o.customer} ${o.item}`.toLowerCase().includes(q));
     if (!list.length) return;
-    let txt = `${shopData.name} — Bill:\n` + list.map((o, i) => `${i+1}. ${o.customer} - ${o.item} (${o.qty}) = ৳${o.price}`).join('\n');
+    let txt = `${shopData.name} — Bill:\n` + list.map((o, i) => `${i+1}. ${o.customer} - ${o.item} (${o.qty}) = ৳${o.price} [${o.paid ? 'Paid' : 'Due'}]`).join('\n');
     if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('Bill Copied!'); }
   }
 
@@ -1803,9 +2015,17 @@ Return ONLY JSON:
     document.getElementById('profShopName').textContent = shopData.name || '';
     document.getElementById('profEmail').textContent = currentUserAuth ? (currentUserAuth.email || '') : '';
     document.getElementById('profShopCode').textContent = currentShopId;
+
+    const members = shopData.members || [];
+    document.getElementById('membersList').innerHTML = members.map((m, idx) => `
+      <div class="member-row">
+        <div><b>${esc(m.name)}</b><br><span style="font-size:11px; color:var(--muted);">${esc(m.email)}</span></div>
+        ${members.length > 1 ? `<button class="btn btn-danger" style="padding:5px 10px; font-size:11px;" onclick="removeMember(${idx})">✕</button>` : ''}
+      </div>`).join('');
+
     const gk = localStorage.getItem('ms_gemini_key') || '';
     document.getElementById('geminiKeyInput').value = gk;
-    document.getElementById('aiStatusText').textContent = gk ? '✅ AI Scanner Active' : '⚪ Not configured yet';
+    document.getElementById('aiStatusText').textContent = gk ? '✅ AI Scanner & Voice Active' : '⚪ Not configured yet';
   }
   function saveGeminiKey() {
     const k = document.getElementById('geminiKeyInput').value.trim();
