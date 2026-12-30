@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="100" fill="#4f46e5"/>
-  <rect x="156" y="76" width="200" height="360" rx="28" fill="#ffffff"/>
-  <rect x="180" y="116" width="152" height="250" rx="10" fill="#c7d2fe"/>
-  <circle cx="256" cy="400" r="16" fill="#4f46e5"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050b18"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#g)"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#38bdf8" stroke-width="8" stroke-opacity="0.45"/>
+  <text x="256" y="295" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="210" fill="#ffffff" letter-spacing="-6">BM</text>
+  <text x="256" y="385" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="48" fill="#38bdf8" letter-spacing="6">TELECOM</text>
 </svg>
