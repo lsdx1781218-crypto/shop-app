@@ -218,12 +218,27 @@
     [data-design="t10"] .nav-item.active { color: #ffffff !important; }
     [data-design="t10"] .nav-item.active .nav-pill { background: rgba(255,255,255,0.24) !important; color: #ffffff !important; }
 
-    /* Red Voice Validation Alert Banner */
-    .voice-err-box {
-      display: none; background: rgba(220, 38, 38, 0.16); border: 1.5px solid #ef4444;
-      color: #ef4444; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700;
-      margin-bottom: 8px; line-height: 1.4;
-    }
+    /* Live Camera & Green Laser Scan Animation */
+    .live-cam-wrap { display: none; position: fixed; inset: 0; z-index: 110; background: #000; flex-direction: column; justify-content: space-between; }
+    .live-cam-wrap.open { display: flex; }
+    .live-cam-top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: linear-gradient(180deg, rgba(0,0,0,0.75), transparent); z-index: 2; color: #fff; }
+    .live-cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .live-cam-frame { position: relative; z-index: 2; width: 78%; max-width: 310px; aspect-ratio: 3/4; margin: auto; border: 2px solid rgba(255,255,255,0.45); border-radius: 18px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.32); pointer-events: none; }
+    .live-cam-bot { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-around; padding: 18px 20px 30px; background: linear-gradient(0deg, rgba(0,0,0,0.88), transparent); }
+    .cam-shutter { width: 68px; height: 68px; border-radius: 50%; background: #fff; border: 4px solid rgba(255,255,255,0.35); cursor: pointer; box-shadow: 0 4px 18px rgba(0,0,0,0.45); }
+    .cam-shutter:active { transform: scale(0.92); }
+    .cam-side-btn { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.4); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); font-size: 9px; font-weight: 700; }
+
+    .scan-anim-overlay { display: none; position: fixed; inset: 0; z-index: 115; background: rgba(2, 6, 23, 0.96); flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+    .scan-anim-overlay.open { display: flex; }
+    .scan-preview-box { position: relative; width: 100%; max-width: 360px; max-height: 62vh; border-radius: 18px; overflow: hidden; border: 2px solid #22c55e; box-shadow: 0 0 28px rgba(34, 197, 94, 0.35); background: #000; }
+    .scan-preview-box img { width: 100%; max-height: 62vh; object-fit: contain; display: block; opacity: 0.9; }
+    .green-scan-laser { position: absolute; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, #22c55e, #86efac, #22c55e, transparent); box-shadow: 0 0 18px 6px rgba(34, 197, 94, 0.75); animation: greenLaserSweep 1.5s ease-in-out infinite alternate; }
+    @keyframes greenLaserSweep { 0% { top: 4%; } 100% { top: 94%; } }
+
+    .inp-missing { border: 1.5px solid #f97316 !important; background: rgba(249, 115, 22, 0.12) !important; }
+    .missing-tag { font-size: 10px; font-weight: 700; color: #f97316; }
+    .voice-err-box { display: none; background: rgba(220, 38, 38, 0.16); border: 1.5px solid #ef4444; color: #ef4444; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
     .voice-err-box.show { display: block; }
 
     .read-only-mode .admin-only { display: none !important; }
@@ -415,8 +430,46 @@
   </style>
 </head>
 <body>
-  <!-- Hidden Direct Camera/Gallery Input for Instant Scan (No extra popup!) -->
-  <input type="file" id="directScanInput" accept="image/*" style="display:none;" onchange="handleSmartDirectScan(event)" />
+  <!-- Hidden Gallery File Picker -->
+  <input type="file" id="galleryScanInput" accept="image/*" style="display:none;" onchange="handleGalleryScanFile(event)" />
+
+  <!-- LIVE CAMERA SCANNER OVERLAY (With Bottom-Left Gallery Button!) -->
+  <div class="live-cam-wrap" id="liveScanOverlay">
+    <video class="live-cam-video" id="liveCamVideo" autoplay playsinline muted></video>
+    <div class="live-cam-top">
+      <button class="cam-side-btn" style="width:38px;height:38px;" onclick="closeLiveScanner()">✕</button>
+      <span style="font-size:13px; font-weight:700;">📷 স্মার্ট স্ক্যানার</span>
+      <span style="width:38px;"></span>
+    </div>
+    <div class="live-cam-frame" id="liveCamFrame">
+      <div id="liveCamErrBox" style="display:none; position:absolute; inset:0; background:rgba(0,0,0,0.86); padding:16px; border-radius:16px; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#fff; pointer-events:auto;">
+        <div style="font-size:13px; font-weight:700; color:#f97316; margin-bottom:8px;">ক্যামেরা চালু করা যায়নি / পারমিশন নেই</div>
+        <button class="btn btn-primary" style="width:auto; padding:8px 14px; font-size:12px; margin-bottom:8px;" onclick="startLiveCameraStream()">🔄 আবার চেষ্টা (Allow)</button>
+        <div style="font-size:11px; color:#cbd5e1;">অথবা নিচের বামপাশের গ্যালারি থেকে ছবি নিন</div>
+      </div>
+    </div>
+    <div class="live-cam-bot">
+      <button class="cam-side-btn" onclick="openGalleryFromScanner()" title="গ্যালারি">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>গ্যালারি</span>
+      </button>
+      <button class="cam-shutter" onclick="captureLiveScan()" title="ছবি তুলুন"></button>
+      <button class="cam-side-btn" onclick="flipLiveCamera()" title="ক্যামেরা ঘোরান">
+        <svg class="ico" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <span>ফ্লিপ</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GREEN LASER SCANNING ANIMATION OVERLAY -->
+  <div class="scan-anim-overlay" id="scanPreviewOverlay">
+    <div class="scan-preview-box">
+      <img id="scanPreviewImg" src="" alt="Scanning..." />
+      <div class="green-scan-laser"></div>
+    </div>
+    <div id="scanAnimStatus" style="color:#4ade80; font-size:15px; font-weight:700; margin-top:16px; text-align:center;">⏳ সবুজ স্ক্যানার ছবিটি পড়ছে...</div>
+    <div style="color:#94a3b8; font-size:11px; margin-top:4px; text-align:center;">ব্র্যান্ড, মডেল, কালার ও পরিমাণ আলাদা করা হচ্ছে</div>
+  </div>
 
   <!-- Background Poster & Watermark Logo Layer -->
   <div id="appBgLayer"></div>
@@ -471,7 +524,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: PAIKARI (4-BOX SEPARATE SALES / PAID / DUE + AUTO STOCK-OUT + RED VOICE ERROR) -->
+  <!-- TAB 3: PAIKARI -->
   <div id="tab-orders" style="display:none;">
     <div id="paikariMainView">
       <div class="stat-grid" style="grid-template-columns: repeat(4, 1fr); gap:5px; padding-top: 10px;">
@@ -541,7 +594,6 @@
       </div>
     </div>
 
-    <!-- Single Customer Full Due & Payment Ledger View -->
     <div id="paikariCustDetailView" style="display:none;">
       <div class="nav-crumb">
         <button class="back-pill" onclick="closeCustomerLedger()" data-i18n="backPaikari">← পাইকারি</button>
@@ -668,14 +720,8 @@
           </div>
 
           <div id="authJoinBox">
-            <div class="form-group">
-              <label>দোকান কোড (এডমিনের কাছ থেকে নেওয়া কোড)</label>
-              <div class="inp-box"><svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="text" id="joinShopCodeInp" placeholder="যেমন: bmtelecom_102" /></div>
-            </div>
-            <div class="form-group">
-              <label>আপনার যেকোনো জিমেইল (Gmail)</label>
-              <div class="inp-box"><svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" id="joinGmailInp" placeholder="yourname@gmail.com" /></div>
-            </div>
+            <div class="form-group"><label>দোকান কোড (এডমিনের কাছ থেকে নেওয়া কোড)</label><div class="inp-box"><svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input type="text" id="joinShopCodeInp" placeholder="যেমন: bmtelecom_102" /></div></div>
+            <div class="form-group"><label>আপনার যেকোনো জিমেইল (Gmail)</label><div class="inp-box"><svg class="ico" style="color:var(--muted);" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><input type="email" id="joinGmailInp" placeholder="yourname@gmail.com" /></div></div>
             <button class="btn btn-primary" id="joinUserBtn" onclick="doManualUserJoin()">দোকানে প্রবেশ করুন</button>
           </div>
 
@@ -827,12 +873,31 @@
     </div>
   </div>
 
+  <!-- BULK SCAN MODAL WITH STRICT VALIDATION BANNER -->
   <div class="modal-bg" id="bulkModal">
-    <div class="modal" style="min-height: 75vh;">
-      <h2><span data-i18n="bulkTitle">স্ক্যান থেকে প্রাপ্ত আইটেম</span><button class="close-x" onclick="closeModal('bulkModal')">&times;</button></h2>
-      <p style="font-size:12px; color:var(--muted); margin-top:0;" data-i18n="bulkSub">প্রয়োজন হলে এডিট করে নিচের বাটনে চাপ দিন — সব একসাথে সেভ হয়ে যাবে:</p>
-      <div id="bulkListBody" style="max-height:55vh; overflow-y:auto;"></div>
+    <div class="modal" style="min-height: 82vh;">
+      <h2><span data-i18n="bulkTitle">স্ক্যান থেকে প্রাপ্ত তালিকা</span><button class="close-x" onclick="closeModal('bulkModal')">&times;</button></h2>
+      <p style="font-size:11px; color:var(--muted); margin:0 0 8px;">ব্র্যান্ড, মডেল ও বিক্রয় দাম না থাকলে সেভ হবে না — কমলা বক্সগুলো পূরণ করুন:</p>
+      <div id="bulkErrBanner" class="voice-err-box"></div>
+      <div class="bulk-row" style="border-color:var(--primary); background:var(--primary-soft);">
+        <div style="font-size:11px; font-weight:700; color:var(--primary); margin-bottom:5px;">⚡ চাইলে সবগুলোর একসাথে দাম সেট করুন:</div>
+        <div class="form-row">
+          <input type="number" id="bulkAllBuy" placeholder="সবার কেনা (৳)" style="padding:6px 8px; font-size:12px;" />
+          <input type="number" id="bulkAllSell" placeholder="সবার বিক্রয় (৳)" style="padding:6px 8px; font-size:12px;" />
+          <button type="button" class="btn btn-primary" style="flex:0.9; padding:6px 8px; font-size:11px;" onclick="applyBulkAllPrices()">বসান</button>
+        </div>
+      </div>
+      <div id="bulkListBody" style="max-height:46vh; overflow-y:auto;"></div>
       <button class="btn btn-primary" id="bulkSaveBtn" onclick="saveBulkItems()" style="margin-top:10px;" data-i18n="bulkSave">সবগুলো একসাথে সেভ করুন</button>
+    </div>
+  </div>
+
+  <div class="modal-bg center top-z" id="scanSuccessModal">
+    <div class="modal" style="max-width:340px; text-align:center;">
+      <div style="width:54px; height:54px; border-radius:50%; background:var(--green-soft); color:var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 10px; font-size:26px; font-weight:800;">✓</div>
+      <h3 style="margin:0 0 6px; font-size:17px; color:var(--green);">সফলভাবে অ্যাড হয়েছে!</h3>
+      <p id="scanSuccessMsg" style="margin:0 0 16px; font-size:13px; color:var(--muted);"></p>
+      <button class="btn btn-primary" onclick="closeModal('scanSuccessModal'); switchTab('home');">হোম-এ দেখুন</button>
     </div>
   </div>
 
@@ -847,8 +912,7 @@
   <div class="modal-bg center" id="orderModal">
     <div class="modal">
       <h2><span id="ordModalTitle">পাইকারি হিসাব</span><button class="close-x" onclick="closeModal('orderModal')">&times;</button></h2>
-      <input type="hidden" id="editOrdId" />
-      <input type="hidden" id="editOrdType" value="order" />
+      <input type="hidden" id="editOrdId" /><input type="hidden" id="editOrdType" value="order" />
       <div class="form-group"><label data-i18n="colName">কাস্টমারের নাম</label><input type="text" id="oCustomer" placeholder="অনিক ভাই" /></div>
       <div class="form-group"><label data-i18n="colPart">পার্টস ও মডেল / বিবরণ</label><input type="text" id="oItem" placeholder="Poco X3 Pro Display / নগদ পরিশোধ" /></div>
       <div class="form-row form-group">
@@ -857,11 +921,7 @@
       </div>
       <div class="form-group">
         <label data-i18n="statusLbl">ধরন / অবস্থা</label>
-        <select id="oPaid">
-          <option value="due">বাকি (Due)</option>
-          <option value="paid">পরিশোধ / নগদ (Paid)</option>
-          <option value="payment">আলাদা বকেয়া জমা (Installment)</option>
-        </select>
+        <select id="oPaid"><option value="due">বাকি (Due)</option><option value="paid">পরিশোধ / নগদ (Paid)</option><option value="payment">আলাদা বকেয়া জমা (Installment)</option></select>
       </div>
       <div class="form-row" style="margin-top:12px;">
         <button class="btn btn-danger" id="delOrdBtn" onclick="deleteOrder()" style="display:none; flex:1;" data-i18n="delete">মুছুন</button>
@@ -991,8 +1051,7 @@
       photoAutoFill: 'ক্যামেরা বা গ্যালারির ছবি থেকে অটো ফরম পূরণ', phonePartTab: 'ফোনের পার্টস (মডেল সহ)', singleTab: 'সিঙ্গেল প্রোডাক্ট',
       catLbl: 'ক্যাটাগরি', brandLbl: 'ব্র্যান্ড *', modelLbl: 'মডেল *', colorQualLbl: 'কালার / কোয়ালিটি',
       itemNameLbl: 'প্রোডাক্টের নাম *', boxLbl: 'বক্স / তাক নং', buyLbl: 'কেনা দাম (৳)', sellLbl: 'বিক্রয় দাম (৳)', qtyLbl: 'স্টক (পিস)',
-      delete: 'মুছুন', bulkTitle: 'স্ক্যান থেকে প্রাপ্ত আইটেম',
-      bulkSub: 'প্রয়োজন হলে এডিট করে নিচের বাটনে চাপ দিন — সব একসাথে সেভ হয়ে যাবে:',
+      delete: 'মুছুন', bulkTitle: 'স্ক্যান থেকে প্রাপ্ত তালিকা',
       bulkSave: 'সবগুলো একসাথে সেভ করুন', pickPhoneTitle: 'ফোন মডেল সিলেক্ট করুন', statusLbl: 'ধরন / অবস্থা'
     },
     en: {
@@ -1026,7 +1085,6 @@
       catLbl: 'Category', brandLbl: 'Brand *', modelLbl: 'Model *', colorQualLbl: 'Colors / Quality',
       itemNameLbl: 'Product Name *', boxLbl: 'Box / Drawer', buyLbl: 'Buy Price (৳)', sellLbl: 'Sell Price (৳)', qtyLbl: 'Stock (Pcs)',
       delete: 'Delete', bulkTitle: 'Scanned Items',
-      bulkSub: 'Review or edit below and tap Save All to add to your shop:',
       bulkSave: 'Save All Items', pickPhoneTitle: 'Select Phone Model', statusLbl: 'Type / Status'
     }
   };
@@ -1048,11 +1106,7 @@
   let renderedBrands = [], renderedModels = [], renderedPartCats = [], renderedPhonePickers = [];
   let bulkItemsTemp = [], confirmAction = null, forgotVerifiedShopId = '';
   let recognition = null, homeRecognition = null, quickAddRecognition = null, deferredPrompt = null;
-
-  function triggerDirectScan() {
-    const inp = document.getElementById('directScanInput');
-    if (inp) { inp.value = ''; inp.click(); }
-  }
+  let liveCamStream = null, liveCamFacing = 'environment';
 
   function clearVoiceErr() {
     const box = document.getElementById('voiceErrorBox');
@@ -1415,7 +1469,6 @@
       </nav>`;
   }
 
-  // ========= AUTH, USER JOIN & OFFLINE BOOT =========
   function initApp() {
     updateNetworkStatus(); applyDesignStudio(); applyLang();
     const hasOfflineCache = loadOfflineSnapshot();
@@ -1582,7 +1635,6 @@
     return Array.from(map.values()).sort((a, b) => b.dueAmount - a.dueAmount);
   }
 
-  // ========= 10 HOMEPAGE LAYOUTS (ALL WITH DIRECT SCAN + EDIT ON EVERY BRAND!) =========
   function renderHomeView() {
     const cats = getCats(), ico = getAppIcons(curDesign), dict = I18N[curLang] || I18N.bn;
     const totalQty = itemsList.reduce((s, x) => s + (Number(x.stock) || 0), 0);
@@ -1895,8 +1947,80 @@
   }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  // ========= DIRECT CAMERA / GALLERY SMART SCANNER =========
-  function resizeImageCanvas(file, maxDim = 1280) {
+  // ========= LIVE CAMERA + GALLERY + GREEN LASER + STRICT VALIDATION SCANNER =========
+  function triggerDirectScan() {
+    document.getElementById('liveScanOverlay').classList.add('open');
+    startLiveCameraStream();
+  }
+
+  async function startLiveCameraStream() {
+    const errBox = document.getElementById('liveCamErrBox');
+    const vid = document.getElementById('liveCamVideo');
+    errBox.style.display = 'none';
+    if (liveCamStream) { liveCamStream.getTracks().forEach(t => t.stop()); liveCamStream = null; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      errBox.style.display = 'flex'; return;
+    }
+    try {
+      liveCamStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: liveCamFacing }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+        audio: false
+      });
+      vid.srcObject = liveCamStream;
+      await vid.play();
+    } catch (e) {
+      errBox.style.display = 'flex';
+    }
+  }
+
+  function closeLiveScanner() {
+    if (liveCamStream) { liveCamStream.getTracks().forEach(t => t.stop()); liveCamStream = null; }
+    document.getElementById('liveScanOverlay').classList.remove('open');
+  }
+
+  function flipLiveCamera() {
+    liveCamFacing = liveCamFacing === 'environment' ? 'user' : 'environment';
+    startLiveCameraStream();
+  }
+
+  function openGalleryFromScanner() {
+    const inp = document.getElementById('galleryScanInput');
+    if (inp) { inp.value = ''; inp.click(); }
+  }
+
+  async function captureLiveScan() {
+    const vid = document.getElementById('liveCamVideo');
+    if (!vid.videoWidth) { showToast('ক্যামেরা প্রস্তুত নয় — গ্যালারি থেকে ছবি দিন'); return; }
+    const c = document.createElement('canvas');
+    let w = vid.videoWidth, h = vid.videoHeight;
+    if (w > 1400 || h > 1400) {
+      if (w > h) { h = Math.round(h * 1400 / w); w = 1400; }
+      else { w = Math.round(w * 1400 / h); h = 1400; }
+    }
+    c.width = w; c.height = h;
+    c.getContext('2d').drawImage(vid, 0, 0, w, h);
+    closeLiveScanner();
+    await runGreenLaserScan(c, 'direct');
+  }
+
+  async function handleGalleryScanFile(event) {
+    const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+    closeLiveScanner();
+    try {
+      const c = await resizeImageCanvas(file, 1400);
+      await runGreenLaserScan(c, 'direct');
+    } catch (e) { showToast('ছবি লোড করা যায়নি'); }
+  }
+
+  async function handleSmartDirectScan(event, mode = 'form') {
+    const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+    try {
+      const c = await resizeImageCanvas(file, 1400);
+      await runGreenLaserScan(c, mode);
+    } catch (e) { showToast('ছবি পড়া যায়নি'); }
+  }
+
+  function resizeImageCanvas(file, maxDim = 1400) {
     return new Promise((resolve, reject) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
@@ -1912,7 +2036,7 @@
 
   async function callGeminiJSON(prompt, canvas = null, apiKey) {
     const parts = [{ text: prompt }];
-    if (canvas) parts.push({ inline_data: { mime_type: "image/jpeg", data: canvas.toDataURL('image/jpeg', 0.85).split(',')[1] } });
+    if (canvas) parts.push({ inline_data: { mime_type: "image/jpeg", data: canvas.toDataURL('image/jpeg', 0.88).split(',')[1] } });
     const body = JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } });
     for (const m of GEMINI_MODELS) {
       try {
@@ -1933,151 +2057,212 @@
     const pm = s.match(/(\d{2,5})\s*(টাকা|taka|tk|৳|\/-)/i);
     if (pm) { price = Number(pm[1]); s = s.replace(pm[0], ' '); }
     else { const endNum = s.match(/\b(\d{3,5})\s*$/); if (endNum) { price = Number(endNum[1]); s = s.slice(0, endNum.index); } }
-    const qm = s.match(/(\d+)\s*(পিস|টা|টি|pcs|pc|x)/i);
+    const qm = s.match(/(\d+)\s*(পিস|পিজ|টা|টি|pcs|pc|x)/i);
     if (qm) { qty = Number(qm[1]) || 1; s = s.replace(qm[0], ' '); }
 
     const norm = normalizePhoneText(s);
     const brands = ['Xiaomi', 'Redmi', 'Poco', 'Samsung', 'Infinix', 'Vivo', 'Oppo', 'Realme', 'Tecno', 'iPhone', 'OnePlus'];
-    let brand = 'Mobile';
+    let brand = '';
     for (const b of brands) { if (norm.includes(b.toLowerCase())) { brand = b === 'Redmi' ? 'Xiaomi' : b; break; } }
+    if (!brand && /\bnote\s*\d+/i.test(norm)) brand = 'Xiaomi';
+    if (!brand && /\bhot\s*\d+/i.test(norm)) brand = 'Infinix';
 
-    let cat = 'LCD';
-    if (/battery/.test(norm)) cat = 'Battery';
-    else if (/back shell/.test(norm)) cat = 'Back Shell';
+    let cat = 'Back Shell';
+    if (/lcd|display/.test(norm)) cat = 'LCD';
+    else if (/battery/.test(norm)) cat = 'Battery';
     else if (/motherboard/.test(norm)) cat = 'Motherboard';
     else if (/logic board/.test(norm)) cat = 'Logic Board';
     else if (/ribbon/.test(norm)) cat = 'Main Ribbon';
 
     const model = norm.replace(/\b(display|lcd|battery|back shell|motherboard|logic board|ribbon|camera|speaker|poco|xiaomi|samsung|infinix|vivo|oppo|realme|tecno|iphone)\b/gi, ' ').replace(/\s+/g, ' ').trim();
-    return { type: 'part', brand, model: (model || s).replace(/\b[a-z]/g, c => c.toUpperCase()), category: cat, quality: '', qty, sell_price: price };
+    return { type: 'part', brand, model: (model || s).replace(/\b[a-z]/g, c => c.toUpperCase()), category: cat, quality: '', qty, buy_price: 0, sell_price: price };
   }
 
-  async function handleSmartDirectScan(event, mode = 'direct') {
-    const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+  async function runGreenLaserScan(canvas, mode = 'direct') {
+    const overlay = document.getElementById('scanPreviewOverlay');
+    const previewImg = document.getElementById('scanPreviewImg');
+    const statusTxt = document.getElementById('scanAnimStatus');
+    previewImg.src = canvas.toDataURL('image/jpeg', 0.85);
+    statusTxt.textContent = '⏳ সবুজ স্ক্যানার ছবিটি পড়ছে...';
+    overlay.classList.add('open');
+
     const geminiKey = (localStorage.getItem('ms_gemini_key') || '').trim();
-    showToast('⏳ ছবি পড়া হচ্ছে, একটু অপেক্ষা করুন...');
-
     try {
-      const canvas = await resizeImageCanvas(file, 1400);
-
       if (geminiKey && navigator.onLine) {
+        statusTxt.textContent = '🤖 AI হাতের লেখা ও মডেল আলাদা করছে...';
         const catsStr = getCats().join(', ');
-        const prompt = `Analyze this image for a mobile repair shop ("Bm Telecom").
-The image may be: (A) A single phone back/front/box/part, OR (B) A handwritten/printed notebook inventory list (may be rotated/upside-down, Bengali or English).
-Available categories: ${catsStr}.
-Extract ALL items cleanly into JSON:
-{ "items": [ { "type": "part"|"single", "brand": "Xiaomi/Poco/Samsung/Vivo/Oppo/Realme/Infinix/Tecno/iPhone", "model": "e.g. Redmi Note 10, X3 Pro", "category": "best match from list", "quality": "colors or quality note", "name": "if single accessory", "qty": 1, "sell_price": 0 } ] }`;
+        const prompt = `Read this mobile repair shop photo/notebook carefully (Bangla + English, even if handwritten or rotated).
+CRITICAL RULES FOR NOTEBOOK PAGES:
+1) Check the page heading (e.g. "ফ্রেম সহ ব্যাক সেল" / "Back Shell" -> category="Back Shell"; "ডিসপ্লে/LCD" -> "LCD"). Available categories: ${catsStr}.
+2) If a curly bracket "(" groups 2 models (e.g. "Note-11(5G) / Note-11S (প্রতি কালার = ৫ পিস)" or "Poco-C65 / Poco-C75 (প্রতি কালার = ২ পিস)"), create SEPARATE items for EACH model!
+3) Brand auto-mapping: "Redmi 14C", "Redmi 15", "Note 10/11/12" -> brand="Xiaomi"; "Poco C65/C75/X3" -> brand="Poco"; "Hot 9 Play/11s/12/20/30/40" -> brand="Infinix".
+4) If colors & counts are listed (e.g. "White-2 / Black-2 / Blue-10"), put "White-2, Black-2, Blue-10" in "quality" and sum them into "qty" (14). If it says "প্রতি কালার X পিস", put "প্রতি কালার X পিস" in "quality" and X in "qty".
+5) If price is NOT written, set "sell_price": 0 and "buy_price": 0.
+6) If any model or brand name is unreadable, set it to "".
+Return ONLY JSON:
+{ "items": [ { "type": "part"|"single", "brand": "Xiaomi", "model": "Redmi 14C", "category": "Back Shell", "quality": "প্রতি কালার ২ পিস", "name": "", "qty": 2, "buy_price": 0, "sell_price": 0 } ] }`;
         const ai = await callGeminiJSON(prompt, canvas, geminiKey);
         const aiItems = (ai && Array.isArray(ai.items)) ? ai.items.filter(x => x.model || x.name || x.brand) : [];
 
         if (aiItems.length) {
-          if (mode === 'form' || (aiItems.length === 1 && canEdit())) {
+          overlay.classList.remove('open');
+          if (mode === 'form') {
             const it = aiItems[0];
-            if (mode === 'form') {
-              if (it.type === 'single' && it.name) { setItemType('single'); document.getElementById('fSingleName').value = it.name; }
-              else { setItemType('part'); document.getElementById('fBrand').value = it.brand || ''; document.getElementById('fModel').value = it.model || ''; }
-              if (it.category && getCats().includes(it.category)) document.getElementById('fCategory').value = it.category;
-              if (it.quality) document.getElementById('fQuality').value = it.quality;
-              if (it.qty > 0) document.getElementById('fStock').value = it.qty;
-              if (it.sell_price > 0) document.getElementById('fSell').value = it.sell_price;
-              showToast('ফরম অটো-ফিল হয়েছে!'); return;
-            }
-            const existing = findInventoryMatch(`${it.brand || ''} ${it.model || ''} ${it.name || ''} ${it.category || ''}`);
-            if (existing && !it.sell_price) { openForm(existing.id); showToast('স্টকে পাওয়া গেছে!'); return; }
-            openForm(null, { type: it.type === 'single' ? 'single' : 'part', brand: it.brand || '', model: it.model || '', name: it.name || '', category: it.category || 'LCD', quality: it.quality || '', qty: it.qty || 1, sell_price: it.sell_price || '' });
-            showToast('স্ক্যান সম্পন্ন! দাম/স্টক দেখে সেভ করুন।');
-            return;
+            if (it.type === 'single' && it.name) { setItemType('single'); document.getElementById('fSingleName').value = it.name; }
+            else { setItemType('part'); document.getElementById('fBrand').value = it.brand || ''; document.getElementById('fModel').value = it.model || ''; }
+            if (it.category && getCats().includes(it.category)) document.getElementById('fCategory').value = it.category;
+            if (it.quality) document.getElementById('fQuality').value = it.quality;
+            if (it.qty > 0) document.getElementById('fStock').value = it.qty;
+            if (it.sell_price > 0) document.getElementById('fSell').value = it.sell_price;
+            showToast('ফরম অটো-ফিল হয়েছে!'); return;
           }
           if (!canEdit()) {
-            const first = aiItems[0];
-            if (first.brand && first.model) { openPhonePartsView(first.brand, first.model); return; }
+            const f = aiItems[0];
+            if (f.brand && f.model) { openPhonePartsView(f.brand, f.model); return; }
           }
           openBulkModal(aiItems);
           return;
         }
       }
 
-      // Offline / No-Gemini Fallback with Smart Line Parser
-      if (typeof Tesseract === 'undefined') { showToast('ছবি পড়তে প্রোফাইলে ফ্রি Gemini Key সেভ করুন!'); return; }
+      statusTxt.textContent = '⏳ অফলাইন স্ক্যান চলছে...';
+      if (typeof Tesseract === 'undefined') {
+        overlay.classList.remove('open');
+        showToast('হাতের লেখা স্ক্যান করতে প্রোফাইলে ফ্রি Gemini Key দিন!'); return;
+      }
       const worker = await Tesseract.createWorker('eng'), ret = await worker.recognize(canvas); await worker.terminate();
+      overlay.classList.remove('open');
       const rawText = (ret.data.text || '').trim();
+      const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length >= 3);
+
+      if (lines.length >= 1 && canEdit()) {
+        openBulkModal(lines.map(parseSmartTextLine));
+        if (!geminiKey) showToast('বাংলা হাতের লেখা ১০০% পড়তে প্রোফাইলে ফ্রি Gemini Key দিন!');
+        return;
+      }
       const clean = rawText.toLowerCase().replace(/[^a-z0-9]/g, '');
       const mapped = PHONE_CODE_MAP.find(e => e.keys.some(k => clean.includes(k)));
-      if (mapped) {
-        if (canEdit() && mode === 'direct') openForm(null, { type: 'part', brand: mapped.brand, model: mapped.model, category: 'LCD' });
-        else openPhonePartsView(mapped.brand, mapped.model);
-        return;
-      }
-
-      const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length >= 3);
-      if (lines.length >= 2 && canEdit()) {
-        openBulkModal(lines.map(parseSmartTextLine));
-        return;
-      } else if (lines.length === 1 && canEdit()) {
-        const p = parseSmartTextLine(lines[0]);
-        if (mode === 'form') {
-          setItemType('part'); document.getElementById('fBrand').value = p.brand; document.getElementById('fModel').value = p.model;
-          if (p.sell_price > 0) document.getElementById('fSell').value = p.sell_price;
-        } else {
-          openForm(null, { type: 'part', brand: p.brand, model: p.model, category: p.category, qty: p.qty, sell_price: p.sell_price });
-        }
-        return;
-      }
-
-      if (!geminiKey) showToast('হাতের লেখা ও ছবি ১০০% নিখুঁত পড়তে প্রোফাইলে ফ্রি Gemini Key দিন!');
-      openPhonePickerModal();
+      if (mapped) { openPhonePartsView(mapped.brand, mapped.model); return; }
+      showToast('লেখা বোঝা যায়নি — স্পষ্ট ছবি তুলুন অথবা প্রোফাইলে Gemini Key দিন!');
     } catch (e) {
-      showToast('ছবি স্পষ্টভাবে পড়া যায়নি — আবার চেষ্টা করুন!');
+      overlay.classList.remove('open');
+      showToast('স্ক্যান ব্যর্থ হয়েছে — আবার স্পষ্ট ছবি তুলুন!');
     }
   }
 
   function openBulkModal(items) {
     if (!canEdit()) return;
-    bulkItemsTemp = items.map(it => ({ brand: it.brand || 'Xiaomi', model: it.model || it.name || '', category: getCats().includes(it.category) ? it.category : 'LCD', quality: it.quality || '', qty: Number(it.qty) || 1, sell_price: Number(it.sell_price) || 0, keep: true }));
-    renderBulkModal(); document.getElementById('bulkModal').classList.add('open');
+    bulkItemsTemp = items.map(it => ({
+      brand: (it.brand || '').trim(),
+      model: (it.model || it.name || '').trim(),
+      category: getCats().includes(it.category) ? it.category : 'Back Shell',
+      quality: (it.quality || '').trim(),
+      qty: Number(it.qty) || 1,
+      buy_price: Number(it.buy_price) || 0,
+      sell_price: Number(it.sell_price) || 0,
+      keep: true
+    }));
+    document.getElementById('bulkAllBuy').value = '';
+    document.getElementById('bulkAllSell').value = '';
+    const eb = document.getElementById('bulkErrBanner');
+    if (eb) { eb.classList.remove('show'); eb.textContent = ''; }
+    renderBulkModal();
+    document.getElementById('bulkModal').classList.add('open');
+  }
+
+  function applyBulkAllPrices() {
+    const b = Number(document.getElementById('bulkAllBuy').value);
+    const s = Number(document.getElementById('bulkAllSell').value);
+    bulkItemsTemp.forEach(it => {
+      if (b > 0) it.buy_price = b;
+      if (s > 0) it.sell_price = s;
+    });
+    const eb = document.getElementById('bulkErrBanner');
+    if (eb) { eb.classList.remove('show'); eb.textContent = ''; }
+    renderBulkModal();
+    showToast('সবগুলোতে দাম বসানো হয়েছে!');
   }
 
   function renderBulkModal() {
     const cats = getCats();
-    document.getElementById('bulkListBody').innerHTML = bulkItemsTemp.map((it, i) => `
-      <div class="bulk-row" style="opacity:${it.keep ? 1 : 0.4};">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);"><input type="checkbox" ${it.keep ? 'checked' : ''} onchange="bulkItemsTemp[${i}].keep=this.checked; renderBulkModal();" style="width:auto;" /><b>#${i + 1}</b></label>
-          <select onchange="bulkItemsTemp[${i}].category=this.value" style="width:auto; padding:4px 8px; font-size:12px;">${cats.map(c => `<option value="${esc(c)}" ${c === it.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
-        </div>
-        <div class="form-row" style="margin-bottom:6px;">
-          <input type="text" value="${esc(it.brand)}" onchange="bulkItemsTemp[${i}].brand=this.value" placeholder="Brand" style="padding:6px 8px; font-size:13px;" />
-          <input type="text" value="${esc(it.model)}" onchange="bulkItemsTemp[${i}].model=this.value" placeholder="Model" style="padding:6px 8px; font-size:13px;" />
-        </div>
-        <div class="form-row">
-          <input type="text" value="${esc(it.quality)}" onchange="bulkItemsTemp[${i}].quality=this.value" placeholder="Colors / Note" style="flex:2; padding:6px 8px; font-size:12px;" />
-          <input type="number" value="${it.qty}" onchange="bulkItemsTemp[${i}].qty=Number(this.value)" placeholder="Qty" style="flex:1; padding:6px 8px; font-size:13px;" />
-          <input type="number" value="${it.sell_price}" onchange="bulkItemsTemp[${i}].sell_price=Number(this.value)" placeholder="৳" style="flex:1; padding:6px 8px; font-size:13px;" />
-        </div>
-      </div>`).join('');
+    document.getElementById('bulkListBody').innerHTML = bulkItemsTemp.map((it, i) => {
+      const missBrand = !it.brand.trim(), missModel = !it.model.trim(), missPrice = !it.sell_price || Number(it.sell_price) <= 0;
+      const hasMiss = it.keep && (missBrand || missModel || missPrice);
+      return `
+        <div class="bulk-row" id="bulkRow_${i}" style="opacity:${it.keep ? 1 : 0.4}; ${hasMiss ? 'border-color:#f97316;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <label style="display:flex; align-items:center; gap:6px; margin:0; color:var(--text);">
+              <input type="checkbox" ${it.keep ? 'checked' : ''} onchange="bulkItemsTemp[${i}].keep=this.checked; renderBulkModal();" style="width:auto;" />
+              <b>#${i + 1}</b>
+              ${hasMiss ? `<span class="missing-tag">⚠️ ${missBrand?'ব্র্যান্ড ':''}${missModel?'মডেল ':''}${missPrice?'দাম ':''}দিন</span>` : (it.keep ? '<span style="font-size:10px;color:var(--green);">✓ রেডি</span>' : '<span style="font-size:10px;color:var(--muted);">বাদ দেওয়া</span>')}
+            </label>
+            <select onchange="bulkItemsTemp[${i}].category=this.value" style="width:auto; padding:4px 8px; font-size:12px;">
+              ${cats.map(c => `<option value="${esc(c)}" ${c === it.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-row" style="margin-bottom:6px;">
+            <input type="text" class="${(it.keep && missBrand)?'inp-missing':''}" value="${esc(it.brand)}" oninput="bulkItemsTemp[${i}].brand=this.value" onchange="renderBulkModal()" placeholder="Brand (Xiaomi/Poco)" style="padding:6px 8px; font-size:12px;" />
+            <input type="text" class="${(it.keep && missModel)?'inp-missing':''}" value="${esc(it.model)}" oninput="bulkItemsTemp[${i}].model=this.value" onchange="renderBulkModal()" placeholder="Model (Note 10)" style="padding:6px 8px; font-size:12px;" />
+          </div>
+          <div class="form-row">
+            <input type="text" value="${esc(it.quality)}" oninput="bulkItemsTemp[${i}].quality=this.value" placeholder="কালার / নোট" style="flex:1.6; padding:6px 8px; font-size:11px;" />
+            <input type="number" value="${it.qty}" oninput="bulkItemsTemp[${i}].qty=Number(this.value)" placeholder="পিস" style="flex:0.7; padding:6px 8px; font-size:12px;" />
+            <input type="number" value="${it.buy_price || ''}" oninput="bulkItemsTemp[${i}].buy_price=Number(this.value)" placeholder="কেনা" style="flex:0.8; padding:6px 8px; font-size:12px;" />
+            <input type="number" class="${(it.keep && missPrice)?'inp-missing':''}" value="${it.sell_price || ''}" oninput="bulkItemsTemp[${i}].sell_price=Number(this.value)" onchange="renderBulkModal()" placeholder="বিক্রয় ৳ *" style="flex:0.9; padding:6px 8px; font-size:12px;" />
+          </div>
+        </div>`;
+    }).join('');
   }
 
   async function saveBulkItems() {
     if (!canEdit()) return;
-    const toSave = bulkItemsTemp.filter(x => x.keep && x.model.trim());
-    if (!toSave.length) { closeModal('bulkModal'); return; }
-    const btn = document.getElementById('bulkSaveBtn'); btn.disabled = true; btn.textContent = '...';
+    const errBanner = document.getElementById('bulkErrBanner');
+    if (errBanner) { errBanner.classList.remove('show'); errBanner.textContent = ''; }
+
+    const toSave = bulkItemsTemp.filter(x => x.keep);
+    if (!toSave.length) {
+      if (errBanner) { errBanner.textContent = '⚠️ সেভ করতে কমপক্ষে ১টি আইটেমে টিক দিন!'; errBanner.classList.add('show'); }
+      return;
+    }
+
+    const missingItems = [];
+    bulkItemsTemp.forEach((it, idx) => {
+      if (!it.keep) return;
+      if (!it.brand.trim() || !it.model.trim() || !it.sell_price || Number(it.sell_price) <= 0) missingItems.push(idx);
+    });
+
+    if (missingItems.length) {
+      renderBulkModal();
+      const previewNums = missingItems.slice(0, 5).map(i => `#${i + 1}`).join(', ') + (missingItems.length > 5 ? ` সহ মোট ${missingItems.length}টি` : '');
+      const msg = `⚠️ সেভ করার আগে কমলা রঙের তথ্যগুলো পূরণ করুন! (${previewNums} নং আইটেমে ব্র্যান্ড, মডেল বা বিক্রয় দাম দেওয়া হয়নি — অথবা বাদ দিতে টিক তুলে দিন)`;
+      if (errBanner) { errBanner.textContent = msg; errBanner.classList.add('show'); }
+      showToast('আগে ফাঁকা মডেল ও দাম দিন!');
+      const firstMissingEl = document.getElementById('bulkRow_' + missingItems[0]);
+      if (firstMissingEl) firstMissingEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    const btn = document.getElementById('bulkSaveBtn');
+    btn.disabled = true; btn.textContent = '⏳ স্টকে সেভ হচ্ছে, অপেক্ষা করুন...';
     try {
       const batch = db ? db.batch() : null, col = (db && currentShopId) ? db.collection('shops').doc(currentShopId).collection('items') : null;
       let addedStock = 0;
       toSave.forEach((it, idx) => {
         const docId = String(Date.now() + idx);
-        const docObj = { type: 'part', category: it.category, brand: it.brand.trim(), model: it.model.trim(), quality: it.quality.trim(), box: '', buy: 0, sell: Number(it.sell_price) || 0, stock: Number(it.qty) || 1, updatedAt: Date.now() };
+        const docObj = { type: 'part', category: it.category, brand: it.brand.trim(), model: it.model.trim(), quality: it.quality.trim(), box: '', buy: Number(it.buy_price) || 0, sell: Number(it.sell_price) || 0, stock: Number(it.qty) || 1, updatedAt: Date.now() };
         addedStock += docObj.stock; itemsList.unshift({ id: docId, ...docObj });
         if (batch && col) batch.set(col.doc(docId), docObj);
       });
       saveOfflineSnapshot(); renderAllViews();
       if (batch) await batch.commit().catch(() => {});
-      trackTodayMovement(addedStock); closeModal('bulkModal');
-      showToast(`${toSave.length}টি আইটেম একসাথে সেভ হয়েছে!`);
+      await trackTodayMovement(addedStock);
+      closeModal('bulkModal');
+      document.getElementById('scanSuccessMsg').textContent = `মোট ${toSave.length}টি আইটেম (${addedStock} পিস) ব্র্যান্ড ও ক্যাটাগরি অনুযায়ী হোম-এ সফলভাবে অ্যাড হয়েছে!`;
+      document.getElementById('scanSuccessModal').classList.add('open');
     } finally { btn.disabled = false; applyLang(); }
   }
 
+  // ========= PHONE PICKER =========
   function getUniquePhoneModels() {
     const map = new Map();
     itemsList.filter(it => !isSingleItem(it) && it.brand && it.model).forEach(it => {
@@ -2180,7 +2365,7 @@ Extract ALL items cleanly into JSON:
     return true;
   }
 
-  // ========= HOME VOICE PRODUCT CREATE (Validates Before Saving!) =========
+  // ========= HOME VOICE PRODUCT ADD & STOCK COMMANDS =========
   function startHomeVoiceProductCreate() {
     if (!canEdit()) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2221,14 +2406,8 @@ Extract ALL items cleanly into JSON:
     for (const b of brands) { if (norm.includes(b.toLowerCase())) { detectedBrand = b === 'Redmi' ? 'Xiaomi' : b; break; } }
 
     const hasPartWord = /(display|lcd|battery|back shell|motherboard|logic board|ribbon|camera|speaker|charger|cable)/i.test(norm);
-    if (!detectedBrand && !hasPartWord) {
-      showToast('⚠️ প্রোডাক্ট বা মডেলের নাম বোঝা যায়নি! স্পষ্ট করে আবার বলুন।');
-      return;
-    }
-    if (!price) {
-      showToast('⚠️ দাম বোঝা যায়নি! দয়া করে দামসহ বলুন (যেমন: ১৫০০ টাকা)।');
-      return;
-    }
+    if (!detectedBrand && !hasPartWord) { showToast('⚠️ প্রোডাক্ট বা মডেলের নাম বোঝা যায়নি! স্পষ্ট করে বলুন।'); return; }
+    if (!price) { showToast('⚠️ দাম বোঝা যায়নি! দামসহ বলুন (যেমন: ১৫০০ টাকা)।'); return; }
 
     let cat = 'LCD';
     if (/battery/.test(norm)) cat = 'Battery'; else if (/back shell/.test(norm)) cat = 'Back Shell';
@@ -2281,7 +2460,7 @@ Extract ALL items cleanly into JSON:
     const si = document.getElementById('searchInput'); if (si) { si.value = cleanName || raw; renderHomeSearch(); }
   }
 
-  // ========= PAIKARI VOICE: AUTO-SUBMIT WHEN DONE + RED VALIDATION ERROR + AUTO STOCK-OUT =========
+  // ========= PAIKARI VOICE: AUTO-SUBMIT + RED VALIDATION ERROR + AUTO STOCK-OUT =========
   function startVoiceOrder() {
     if (!canEdit()) return;
     clearVoiceErr();
@@ -2292,7 +2471,7 @@ Extract ALL items cleanly into JSON:
 
     recognition = new SR();
     recognition.lang = 'bn-BD';
-    recognition.continuous = false; // Automatically finishes when user stops speaking!
+    recognition.continuous = false;
     recognition.interimResults = false;
 
     btn.classList.add('listening'); lbl.textContent = curLang === 'bn' ? 'শুনছি...' : 'Listening...';
@@ -2301,7 +2480,7 @@ Extract ALL items cleanly into JSON:
       document.getElementById('voiceOrderInput').value = transcript;
       btn.classList.remove('listening'); lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice';
       recognition = null;
-      if (transcript) await processVoiceOrder(); // Auto-process immediately on voice end!
+      if (transcript) await processVoiceOrder();
     };
     recognition.onerror = () => {
       btn.classList.remove('listening'); lbl.textContent = curLang === 'bn' ? 'মুখে বলুন' : 'Speak Voice'; recognition = null;
@@ -2325,7 +2504,6 @@ Extract ALL items cleanly into JSON:
       .replace(/ভাইপো/g, 'ভাই পোকো')
       .replace(/\bবাই\b|বাই\s+/g, 'ভাই ');
 
-    // Remove by Voice
     if (/(রিমুভ|বাদ\s*দাও|মুছে\s*দাও|ডিলিট|remove|delete)/i.test(tNorm)) {
       const qWords = normalizePhoneText(tNorm.replace(/(রিমুভ|বাদ\s*দাও|মুছে\s*দাও|ডিলিট|remove|delete|ভাই|সাহেব)/gi, ' ')).split(/\s+/).filter(w => w.length >= 2);
       const target = ordersList.find(o => qWords.some(w => `${o.customer} ${o.item}`.toLowerCase().includes(w)));
@@ -2381,7 +2559,6 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
       parsed = { customer, item: isPurePayment ? 'বাকি পরিশোধ / জমা' : (itemStr ? itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()) : ''), qty, price, paid: isPaidPhrase, type: isPurePayment ? 'payment' : 'order' };
     }
 
-    // STRICT VALIDATION: Refuse incomplete/garbled voice & show RED error telling what was missing!
     const missing = [];
     if (!parsed.customer || parsed.customer.trim().length < 2) missing.push('কাস্টমারের নাম');
     if (parsed.type !== 'payment' && (!parsed.item || parsed.item.trim().length < 2)) missing.push('পার্টস/মডেলের নাম');
@@ -2402,15 +2579,13 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     ordersList.unshift({ id: newId, ...newEntry });
     saveOfflineSnapshot(); renderOrdersTable();
     if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(newId).set(newEntry).catch(() => {});
-
-    // AUTO STOCK-OUT (Always deducts from shop inventory without checkbox!)
     if (newEntry.type !== 'payment') await autoDeductInventory(newEntry.item, newEntry.qty);
 
     document.getElementById('voiceOrderInput').value = ''; btn.disabled = false;
     showToast(`যুক্ত ও স্টক আউট: ${newEntry.customer} (৳${newEntry.price})`);
   }
 
-  // ========= PAIKARI LEDGER (SEPARATE SALES / PAID / DUE) =========
+  // ========= PAIKARI 4-BOX LEDGER =========
   function setPaikariViewMode(mode) {
     paikariViewMode = mode;
     document.getElementById('paikariModeCustBtn').classList.toggle('active', mode === 'customers');
@@ -2429,14 +2604,10 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const ledgers = getCustomerLedgers();
     const filteredLedgers = ledgers.filter(c => !rawQ || c.name.toLowerCase().includes(rawQ) || c.entries.some(e => `${e.item}`.toLowerCase().includes(rawQ) || `${e.item}`.toLowerCase().includes(normQ)));
 
-    const totalSales = ledgers.reduce((s, c) => s + c.totalBill, 0);
-    const totalPaid = ledgers.reduce((s, c) => s + c.totalPaid, 0);
-    const totalDue = ledgers.reduce((s, c) => s + c.dueAmount, 0);
-
     document.getElementById('ordTotalCount').textContent = ledgers.length;
-    document.getElementById('ordTotalAmount').textContent = '৳' + totalSales;
-    document.getElementById('ordTotalPaid').textContent = '৳' + totalPaid;
-    document.getElementById('ordTotalDue').textContent = '৳' + totalDue;
+    document.getElementById('ordTotalAmount').textContent = '৳' + ledgers.reduce((s, c) => s + c.totalBill, 0);
+    document.getElementById('ordTotalPaid').textContent = '৳' + ledgers.reduce((s, c) => s + c.totalPaid, 0);
+    document.getElementById('ordTotalDue').textContent = '৳' + ledgers.reduce((s, c) => s + c.dueAmount, 0);
 
     const custWrap = document.getElementById('paikariCustContainer');
     if (!filteredLedgers.length) custWrap.innerHTML = `<div class="empty">কোনো পাইকারি হিসাব নেই।</div>`;
@@ -2506,7 +2677,6 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (!price && statusVal !== 'payment') { const m = findInventoryMatch(item); if (m) price = (Number(m.sell) || 0) * qty; }
     closeModal('orderModal');
 
-    // Keep 'order' type intact when marking an order Paid, so Total Sales never becomes 0!
     const existingEntry = editId ? ordersList.find(x => x.id === editId) : null;
     const entryType = (statusVal === 'payment') ? 'payment' : 'order';
     const obj = { customer, item, qty, price, paid: statusVal === 'paid' || statusVal === 'payment', type: entryType, createdAt: existingEntry ? (existingEntry.createdAt || Date.now()) : Date.now() };
@@ -2515,8 +2685,6 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (idx >= 0) ordersList[idx] = { id, ...obj }; else ordersList.unshift({ id, ...obj });
     saveOfflineSnapshot(); renderOrdersTable();
     if (db && currentShopId) await db.collection('shops').doc(currentShopId).collection('orders').doc(id).set(obj).catch(() => {});
-
-    // Auto stock-out for new wholesale orders!
     if (isNew && entryType === 'order') await autoDeductInventory(item, qty);
     showToast('হিসাব সেভ হয়েছে!');
   }
