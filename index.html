@@ -958,7 +958,7 @@
     appId: "1:771046006616:web:56ece739bbed638ce3cf2d"
   };
 
-  const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
+  const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest'];
 
   const DEFAULT_CATS = [
     'LCD', 'Battery', 'Button Ribbon', 'Logic Board', 'Main Ribbon',
@@ -1993,9 +1993,9 @@
     if (!vid.videoWidth) { showToast('ক্যামেরা প্রস্তুত নয় — গ্যালারি থেকে ছবি দিন'); return; }
     const c = document.createElement('canvas');
     let w = vid.videoWidth, h = vid.videoHeight;
-    if (w > 1400 || h > 1400) {
-      if (w > h) { h = Math.round(h * 1400 / w); w = 1400; }
-      else { w = Math.round(w * 1400 / h); h = 1400; }
+    if (w > 1024 || h > 1024) {
+      if (w > h) { h = Math.round(h * 1024 / w); w = 1024; }
+      else { w = Math.round(w * 1024 / h); h = 1024; }
     }
     c.width = w; c.height = h;
     c.getContext('2d').drawImage(vid, 0, 0, w, h);
@@ -2007,7 +2007,7 @@
     const file = event.target.files[0]; event.target.value = ''; if (!file) return;
     closeLiveScanner();
     try {
-      const c = await resizeImageCanvas(file, 1400);
+      const c = await resizeImageCanvas(file, 1024);
       await runGreenLaserScan(c, 'direct');
     } catch (e) { showToast('ছবি লোড করা যায়নি'); }
   }
@@ -2015,12 +2015,12 @@
   async function handleSmartDirectScan(event, mode = 'form') {
     const file = event.target.files[0]; event.target.value = ''; if (!file) return;
     try {
-      const c = await resizeImageCanvas(file, 1400);
+      const c = await resizeImageCanvas(file, 1024);
       await runGreenLaserScan(c, mode);
     } catch (e) { showToast('ছবি পড়া যায়নি'); }
   }
 
-  function resizeImageCanvas(file, maxDim = 1400) {
+  function resizeImageCanvas(file, maxDim = 1024) {
     return new Promise((resolve, reject) => {
       const img = new Image(), url = URL.createObjectURL(file);
       img.onload = () => {
@@ -2036,17 +2036,28 @@
 
   async function callGeminiJSON(prompt, canvas = null, apiKey) {
     const parts = [{ text: prompt }];
-    if (canvas) parts.push({ inline_data: { mime_type: "image/jpeg", data: canvas.toDataURL('image/jpeg', 0.88).split(',')[1] } });
-    const body = JSON.stringify({ contents: [{ parts }], generationConfig: { responseMimeType: "application/json" } });
+    if (canvas) parts.push({ inline_data: { mime_type: "image/jpeg", data: canvas.toDataURL('image/jpeg', 0.76).split(',')[1] } });
     for (const m of GEMINI_MODELS) {
+      const genCfg = { responseMimeType: "application/json" };
+      if (m.includes('3.5')) genCfg.thinkingConfig = { thinkingLevel: "MINIMAL" };
+      else if (m.includes('2.5')) genCfg.thinkingConfig = { thinkingBudget: 0 };
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 16000);
       try {
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify({ contents: [{ parts }], generationConfig: genCfg }),
+          signal: ctrl.signal
         });
+        clearTimeout(timer);
         if (!res.ok) continue;
         const j = await res.json();
-        return JSON.parse((j?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim());
-      } catch (e) {}
+        const txt = j?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!txt) continue;
+        return JSON.parse(txt.replace(/```json|```/g, '').trim());
+      } catch (e) { clearTimeout(timer); }
     }
     throw new Error('AI Error');
   }
