@@ -2705,6 +2705,12 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (!canEdit()) return;
     const o = id ? ordersList.find(x => x.id === id) : null;
     const isExistingPay = o ? isPurePaymentEntry(o) : false;
+    const paidSel = document.getElementById('oPaid');
+    if (o && !isExistingPay) {
+      paidSel.innerHTML = `<option value="due">📦 পার্টস বিক্রি — বাকি (Due)</option><option value="paid">✅ পার্টস বিক্রি — নগদ পরিশোধ (Paid)</option>`;
+    } else {
+      paidSel.innerHTML = `<option value="due">📦 পার্টস বিক্রি — বাকি (Due)</option><option value="paid">✅ পার্টস বিক্রি — নগদ পরিশোধ (Paid)</option><option value="payment">💰 আলাদা বকেয়া জমা (আগের বাকি থেকে কমবে)</option>`;
+    }
     document.getElementById('editOrdId').value = o ? o.id : '';
     document.getElementById('editOrdType').value = o ? (isExistingPay ? 'payment' : 'order') : (prefill?.mode === 'payment' ? 'payment' : 'order');
     document.getElementById('oCustomer').value = o ? o.customer : (prefill?.customer || '');
@@ -2712,7 +2718,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     document.getElementById('oPayNote').value = isExistingPay ? ((o.item === 'বাকি পরিশোধ / জমা') ? '' : (o.item || '').replace(/\s*\(আলাদা জমা\)$/i, '')) : '';
     document.getElementById('oQty').value = o ? (o.qty || 1) : 1;
     document.getElementById('oPrice').value = o ? o.price : '';
-    document.getElementById('oPaid').value = o ? (isExistingPay ? 'payment' : ((o.paid || o.type === 'payment') ? 'paid' : 'due')) : (prefill?.mode || 'due');
+    paidSel.value = o ? (isExistingPay ? 'payment' : ((o.paid || o.type === 'payment') ? 'paid' : 'due')) : (prefill?.mode || 'due');
     document.getElementById('delOrdBtn').style.display = o ? 'block' : 'none';
     toggleOrderModalFields();
     document.getElementById('orderModal').classList.add('open');
