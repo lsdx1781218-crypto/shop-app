@@ -611,7 +611,7 @@
           </div>
         </div>
         <div class="form-row admin-only" style="margin-top:10px;">
-          <button class="btn" style="background:rgba(255,255,255,0.22); color:#fff; font-size:12px;" onclick="openQuickPaymentModal()">+ টাকা জমা (পরিশোধ)</button>
+          <button class="btn" style="background:rgba(255,255,255,0.22); color:#fff; font-size:12px;" onclick="openQuickPaymentModal()">+ টাকা জমা</button>
           <button class="btn" style="background:rgba(0,0,0,0.3); color:#fff; font-size:12px;" onclick="openOrderModalForCustomer()">+ নতুন বাকি</button>
         </div>
       </div>
@@ -913,23 +913,24 @@
     <div class="modal">
       <h2><span id="ordModalTitle">পাইকারি হিসাব</span><button class="close-x" onclick="closeModal('orderModal')">&times;</button></h2>
       <input type="hidden" id="editOrdId" /><input type="hidden" id="editOrdType" value="order" />
+      <div class="tab-switch" id="ordModeSwitch" style="display:none;">
+        <button type="button" id="ordTabOrderBtn" class="active" onclick="setOrderModalMode('order')">📦 পার্টস হিসাব</button>
+        <button type="button" id="ordTabPayBtn" onclick="setOrderModalMode('payment')">💰 শুধু টাকা জমা</button>
+      </div>
       <div class="form-group"><label data-i18n="colName">কাস্টমারের নাম</label><input type="text" id="oCustomer" placeholder="অনিক ভাই" /></div>
-      <div class="form-group" id="oPayBox" style="display:none; background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:12px; padding:10px;">
-        <div style="font-size:11px; font-weight:700; color:var(--green); margin-bottom:6px;">💰 শুধু বকেয়া টাকা জমা — কাস্টমারের আগের মোট বাকি থেকে মাইনাস হবে</div>
-        <label>জমার বিবরণ / নোট (ইচ্ছাধীন — খালি রাখলেও সেভ হবে)</label>
-        <input type="text" id="oPayNote" placeholder="যেমন: নগদ / বিকাশ (না লিখলেও চলবে)" />
+      <div id="oPayOnlyBanner" style="display:none; background:var(--green-soft); border:1px solid rgba(34,197,94,0.35); border-radius:10px; padding:8px 10px; font-size:11px; font-weight:700; color:var(--green); margin-bottom:9px;">
+        💰 কোনো প্রোডাক্ট ছাড়া শুধু টাকা জমা — মোট বাকি থেকে মাইনাস হবে
       </div>
       <div class="form-group" id="oItemGroup"><label data-i18n="colPart">পার্টস ও মডেল</label><input type="text" id="oItem" placeholder="যেমন: Poco X3 Pro Display" /></div>
       <div class="form-row form-group">
         <div id="oQtyWrap"><label data-i18n="colQty">পিস</label><input type="number" id="oQty" value="1" /></div>
         <div><label id="oPriceLbl" data-i18n="colPrice">টাকা</label><input type="number" id="oPrice" placeholder="1500" /></div>
       </div>
-      <div class="form-group">
+      <div class="form-group" id="oStatusGroup">
         <label data-i18n="statusLbl">ধরন / অবস্থা</label>
-        <select id="oPaid" onchange="toggleOrderModalFields()">
-          <option value="due">📦 পার্টস বিক্রি — বাকি (Due)</option>
-          <option value="paid">✅ পার্টস বিক্রি — নগদ পরিশোধ (Paid)</option>
-          <option value="payment">💰 আলাদা বকেয়া জমা (আগের বাকি থেকে কমবে)</option>
+        <select id="oPaid">
+          <option value="due">বাকি</option>
+          <option value="paid">পরিশোধ</option>
         </select>
       </div>
       <div class="form-row" style="margin-top:12px;">
@@ -2557,7 +2558,7 @@ Return ONLY JSON:
 Fix speech-to-text typos: e.g. "রেডি" -> "Redmi", "বোকা/পোকা" -> "Poco", "বাই" -> "ভাই", "পনেরশো" -> 1500.
 RULES:
 - If a product/part/model IS mentioned (e.g. "Y20 Lcd", "A51 display") AND customer paid for it ("পরিশোধ/নগদ/paid"), set "type": "order", "paid": true!
-- ONLY set "type": "payment" when NO product/part is mentioned and the customer is just paying off old due (e.g. "আসাদ ভাই ৯০০ টাকা পরিশোধ/জমা"). In that case set "item": "বাকি পরিশোধ / জমা", "paid": true.
+- ONLY set "type": "payment" when NO product/part is mentioned and the customer is just paying off old due (e.g. "আসাদ ভাই ৯০০ টাকা পরিশোধ/জমা"). In that case set "item": "প্রোডাক্ট ছাড়া শুধু টাকা জমা", "paid": true.
 - If customer name is NOT clear, set "customer": "". If part/model is NOT clear (for order), set "item": "". If price is NOT spoken, set "price": 0.
 Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type":"order"}`;
         parsed = await callGeminiJSON(prompt, null, gk);
@@ -2589,7 +2590,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
       t = t.replace(/পরে\s*দেবে|পরে\s*দিবে|বাকিতে|বাকি|নগদ|ক্যাশ|টাকা|দিয়ে|দিয়ে|নিয়েছে|নিয়েছে|রেখে|হয়েছে|হয়েছে|নিবে|পরিশোধ|জমা|করেছে|অ্যাড|এড/g, ' ');
       const itemStr = normalizePhoneText(t);
       const isPurePayment = isPayPhrase && !itemStr;
-      parsed = { customer, item: isPurePayment ? 'বাকি পরিশোধ / জমা' : (itemStr ? itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()) : ''), qty, price, paid: isPaidPhrase, type: isPurePayment ? 'payment' : 'order' };
+      parsed = { customer, item: isPurePayment ? 'প্রোডাক্ট ছাড়া শুধু টাকা জমা' : (itemStr ? itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()) : ''), qty, price, paid: isPaidPhrase, type: isPurePayment ? 'payment' : 'order' };
     }
 
     if (parsed.type === 'payment' && parsed.item && !isPaymentOnlyText(parsed.item)) {
@@ -2680,23 +2681,48 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     document.getElementById('custLedgerTotalBill').textContent = '৳' + ledger.totalBill;
     document.getElementById('custLedgerTotalPaid').textContent = '৳' + ledger.totalPaid;
     const editable = canEdit();
-    document.getElementById('custLedgerList').innerHTML = ledger.entries.length
-      ? ledger.entries.map(o => {
-          const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString('bn-BD') : '', isPay = isPurePaymentEntry(o), isPaidEntry = !!(o.paid || o.type === 'payment');
-          const tag = isPay ? `<span class="status-dot paid">আলাদা জমা</span>` : `<span class="status-dot ${isPaidEntry ? 'paid' : 'due'}">${isPaidEntry ? 'পরিশোধ' : 'বাকি'}</span>`;
-          return `<div class="item-card" onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><div style="min-width:0;"><div class="item-title">${esc(o.item)}</div><div class="badges">${tag} <span class="badge muted">${o.qty || 1} পিস</span> ${dt ? `<span class="badge muted">${dt}</span>` : ''}</div></div><div style="font-size:15px; font-weight:800; color:${(isPay || isPaidEntry) ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</div></div>`;
-        }).join('')
-      : `<div class="empty">কোনো হিসাব নেই।</div>`;
+    const purePays = ledger.entries.filter(o => isPurePaymentEntry(o));
+    const productOrders = ledger.entries.filter(o => !isPurePaymentEntry(o));
+    const purePayTotal = purePays.reduce((s, p) => s + (Number(p.price) || 0), 0);
+
+    let html = '';
+    if (purePays.length) {
+      html += `
+        <div style="background:var(--green-soft); border:1.5px solid rgba(34,197,94,0.45); border-radius:14px; padding:10px 12px; margin-bottom:2px;">
+          <div style="font-size:12px; font-weight:800; color:var(--green); margin-bottom:6px;">
+            💰 ${esc(ledger.name)} কোনো প্রোডাক্ট ছাড়া মোট ৳${purePayTotal} শুধু জমা দিয়েছে
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            ${purePays.map(p => {
+              const dt = p.createdAt ? new Date(p.createdAt).toLocaleDateString('bn-BD') : '';
+              return `<button type="button" onclick="${editable ? `openOrderModal('${esc(p.id)}')` : ''}" style="background:var(--card); border:1px solid rgba(34,197,94,0.4); color:var(--green); border-radius:8px; padding:4px 9px; font-size:11px; font-weight:700; cursor:pointer;">+৳${p.price}${dt ? ' (' + dt + ')' : ''}</button>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+    if (productOrders.length) {
+      html += productOrders.map(o => {
+        const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString('bn-BD') : '', isPaidEntry = !!(o.paid || o.type === 'payment');
+        const tag = `<span class="status-dot ${isPaidEntry ? 'paid' : 'due'}">${isPaidEntry ? 'পরিশোধ' : 'বাকি'}</span>`;
+        return `<div class="item-card" onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><div style="min-width:0;"><div class="item-title">${esc(o.item)}</div><div class="badges">${tag} <span class="badge muted">${o.qty || 1} পিস</span> ${dt ? `<span class="badge muted">${dt}</span>` : ''}</div></div><div style="font-size:15px; font-weight:800; color:${isPaidEntry ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</div></div>`;
+      }).join('');
+    }
+    document.getElementById('custLedgerList').innerHTML = html || `<div class="empty">কোনো হিসাব নেই।</div>`;
   }
 
-  function openQuickPaymentModal() { openOrderModal(null, { customer: activeLedgerCustomer, item: '', mode: 'payment' }); }
-  function openOrderModalForCustomer() { openOrderModal(null, { customer: activeLedgerCustomer, mode: 'due' }); }
+  function openQuickPaymentModal() { openOrderModal(null, { customer: activeLedgerCustomer, mode: 'payment', lockMode: true }); }
+  function openOrderModalForCustomer() { openOrderModal(null, { customer: activeLedgerCustomer, mode: 'due', lockMode: true }); }
 
-  function toggleOrderModalFields() {
-    const isPay = document.getElementById('oPaid').value === 'payment';
-    document.getElementById('oPayBox').style.display = isPay ? 'block' : 'none';
+  function setOrderModalMode(mode) {
+    const isPay = (mode === 'payment');
+    document.getElementById('editOrdType').value = isPay ? 'payment' : 'order';
+    document.getElementById('ordTabOrderBtn').classList.toggle('active', !isPay);
+    document.getElementById('ordTabPayBtn').classList.toggle('active', isPay);
+    document.getElementById('oPayOnlyBanner').style.display = isPay ? 'block' : 'none';
     document.getElementById('oItemGroup').style.display = isPay ? 'none' : 'block';
     document.getElementById('oQtyWrap').style.display = isPay ? 'none' : 'block';
+    document.getElementById('oStatusGroup').style.display = isPay ? 'none' : 'block';
+    document.getElementById('ordModalTitle').textContent = isPay ? '💰 টাকা জমা' : '📦 পাইকারি হিসাব';
     const priceLbl = document.getElementById('oPriceLbl');
     if (priceLbl) priceLbl.textContent = isPay ? 'জমার টাকা (৳)' : (I18N[curLang]?.colPrice || 'টাকা');
   }
@@ -2705,49 +2731,41 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (!canEdit()) return;
     const o = id ? ordersList.find(x => x.id === id) : null;
     const isExistingPay = o ? isPurePaymentEntry(o) : false;
-    const paidSel = document.getElementById('oPaid');
-    if (o && !isExistingPay) {
-      paidSel.innerHTML = `<option value="due">📦 পার্টস বিক্রি — বাকি (Due)</option><option value="paid">✅ পার্টস বিক্রি — নগদ পরিশোধ (Paid)</option>`;
-    } else {
-      paidSel.innerHTML = `<option value="due">📦 পার্টস বিক্রি — বাকি (Due)</option><option value="paid">✅ পার্টস বিক্রি — নগদ পরিশোধ (Paid)</option><option value="payment">💰 আলাদা বকেয়া জমা (আগের বাকি থেকে কমবে)</option>`;
-    }
+    const mode = o ? (isExistingPay ? 'payment' : 'order') : (prefill?.mode === 'payment' ? 'payment' : 'order');
+    const showSwitch = !o && !prefill?.lockMode;
+
+    document.getElementById('ordModeSwitch').style.display = showSwitch ? 'flex' : 'none';
     document.getElementById('editOrdId').value = o ? o.id : '';
-    document.getElementById('editOrdType').value = o ? (isExistingPay ? 'payment' : 'order') : (prefill?.mode === 'payment' ? 'payment' : 'order');
     document.getElementById('oCustomer').value = o ? o.customer : (prefill?.customer || '');
-    document.getElementById('oItem').value = (o && !isExistingPay) ? (o.item || '') : ((!o && prefill?.mode !== 'payment') ? (prefill?.item || '') : '');
-    document.getElementById('oPayNote').value = isExistingPay ? ((o.item === 'বাকি পরিশোধ / জমা') ? '' : (o.item || '').replace(/\s*\(আলাদা জমা\)$/i, '')) : '';
+    document.getElementById('oItem').value = (o && !isExistingPay) ? (o.item || '') : ((!o && mode !== 'payment') ? (prefill?.item || '') : '');
     document.getElementById('oQty').value = o ? (o.qty || 1) : 1;
     document.getElementById('oPrice').value = o ? o.price : '';
-    paidSel.value = o ? (isExistingPay ? 'payment' : ((o.paid || o.type === 'payment') ? 'paid' : 'due')) : (prefill?.mode || 'due');
+    document.getElementById('oPaid').value = o ? ((o.paid || o.type === 'payment') ? 'paid' : 'due') : (prefill?.mode === 'paid' ? 'paid' : 'due');
     document.getElementById('delOrdBtn').style.display = o ? 'block' : 'none';
-    toggleOrderModalFields();
+    setOrderModalMode(mode);
     document.getElementById('orderModal').classList.add('open');
   }
 
   async function saveManualOrder() {
     if (!canEdit()) return;
-    const customer = document.getElementById('oCustomer').value.trim(), statusVal = document.getElementById('oPaid').value;
-    const isPayMode = (statusVal === 'payment');
-    let item = '';
-    if (isPayMode) {
-      const note = (document.getElementById('oPayNote').value || '').trim();
-      item = note ? (isPaymentOnlyText(note) ? note : `${note} (আলাদা জমা)`) : 'বাকি পরিশোধ / জমা';
-    } else {
-      item = document.getElementById('oItem').value.trim();
-    }
+    const customer = document.getElementById('oCustomer').value.trim();
+    const isPayMode = document.getElementById('editOrdType').value === 'payment';
+    const editId = document.getElementById('editOrdId').value, isNew = !editId;
+    const existingEntry = editId ? ordersList.find(x => x.id === editId) : null;
+    const item = isPayMode ? (existingEntry?.item || 'প্রোডাক্ট ছাড়া শুধু টাকা জমা') : document.getElementById('oItem').value.trim();
+
     if (!customer) { showToast('কাস্টমারের নাম লিখুন!'); return; }
     if (!isPayMode && !item) { showToast('পার্টস ও মডেলের নাম লিখুন!'); return; }
 
-    const editId = document.getElementById('editOrdId').value, isNew = !editId;
     const id = editId || String(Date.now()), qty = isPayMode ? 1 : (Number(document.getElementById('oQty').value) || 1);
+    const statusVal = document.getElementById('oPaid').value;
     let price = Number(document.getElementById('oPrice').value) || 0;
     if (isPayMode && price <= 0) { showToast('জমার টাকার পরিমাণ লিখুন!'); return; }
     if (!price && !isPayMode) { const m = findInventoryMatch(item); if (m) price = (Number(m.sell) || 0) * qty; }
     closeModal('orderModal');
 
-    const existingEntry = editId ? ordersList.find(x => x.id === editId) : null;
     const entryType = isPayMode ? 'payment' : 'order';
-    const obj = { customer, item, qty, price, paid: statusVal === 'paid' || isPayMode, type: entryType, createdAt: existingEntry ? (existingEntry.createdAt || Date.now()) : Date.now() };
+    const obj = { customer, item, qty, price, paid: isPayMode || statusVal === 'paid', type: entryType, createdAt: existingEntry ? (existingEntry.createdAt || Date.now()) : Date.now() };
 
     const idx = ordersList.findIndex(x => x.id === id);
     if (idx >= 0) ordersList[idx] = { id, ...obj }; else ordersList.unshift({ id, ...obj });
