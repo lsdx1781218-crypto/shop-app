@@ -1621,14 +1621,24 @@
     if (activeTab === 'orders') renderOrdersTable(); if (activeTab === 'profile') renderProfileTab();
   }
 
+  function isPaymentOnlyText(txt) {
+    const s = (txt || '').trim();
+    if (!s) return true;
+    return /(বাকি\s*পরিশোধ|বাকি\s*জমা|বকেয়া|আলাদা\s*জমা|নগদ\s*জমা|আংশিক\s*জমা|টাকা\s*জমা|জমা\s*দিয়ে|জমা\s*দিছে|installment|payment)/i.test(s)
+      || /^(পরিশোধ|জমা|নগদ|ক্যাশ|paid|cash)$/i.test(s);
+  }
+  function isPurePaymentEntry(o) {
+    return !!(o && o.type === 'payment' && isPaymentOnlyText(o.item));
+  }
+
   function getCustomerLedgers() {
     const map = new Map();
     ordersList.forEach(o => {
       const rawName = (o.customer || 'কাস্টমার').trim(), key = rawName.toLowerCase();
       if (!map.has(key)) map.set(key, { name: rawName, totalBill: 0, totalPaid: 0, dueAmount: 0, entries: [] });
       const c = map.get(key), amt = Number(o.price) || 0;
-      if (o.type === 'payment') { c.totalPaid += amt; }
-      else { c.totalBill += amt; if (o.paid) c.totalPaid += amt; }
+      if (isPurePaymentEntry(o)) { c.totalPaid += amt; }
+      else { c.totalBill += amt; if (o.paid || o.type === 'payment') c.totalPaid += amt; }
       c.dueAmount = Math.max(0, c.totalBill - c.totalPaid);
       c.entries.push(o);
     });
@@ -2536,7 +2546,10 @@ Return ONLY JSON:
       try {
         const prompt = `Parse this Bengali/Banglish mobile repair shop wholesale order into JSON: "${raw}".
 Fix speech-to-text typos: e.g. "রেডি" -> "Redmi", "বোকা/পোকা" -> "Poco", "বাই" -> "ভাই", "পনেরশো" -> 1500.
-If customer name is NOT clear, set "customer": "". If part/model is NOT clear, set "item": "". If price is NOT spoken, set "price": 0.
+RULES:
+- If a product/part/model IS mentioned (e.g. "Y20 Lcd", "A51 display") AND customer paid for it ("পরিশোধ/নগদ/paid"), set "type": "order", "paid": true!
+- ONLY set "type": "payment" when NO product/part is mentioned and the customer is just paying off old due (e.g. "আসাদ ভাই ৯০০ টাকা পরিশোধ/জমা"). In that case set "item": "বাকি পরিশোধ / জমা", "paid": true.
+- If customer name is NOT clear, set "customer": "". If part/model is NOT clear (for order), set "item": "". If price is NOT spoken, set "price": 0.
 Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type":"order"}`;
         parsed = await callGeminiJSON(prompt, null, gk);
       } catch (e) {}
@@ -2568,6 +2581,11 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
       const itemStr = normalizePhoneText(t);
       const isPurePayment = isPayPhrase && !itemStr;
       parsed = { customer, item: isPurePayment ? 'বাকি পরিশোধ / জমা' : (itemStr ? itemStr.replace(/\b[a-z]/g, c => c.toUpperCase()) : ''), qty, price, paid: isPaidPhrase, type: isPurePayment ? 'payment' : 'order' };
+    }
+
+    if (parsed.type === 'payment' && parsed.item && !isPaymentOnlyText(parsed.item)) {
+      parsed.type = 'order';
+      parsed.paid = true;
     }
 
     const missing = [];
@@ -2634,8 +2652,9 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const editable = canEdit();
     document.getElementById('ordersTableBody').innerHTML = list.length
       ? list.map(o => {
-          const badge = o.type === 'payment' ? `<span class="status-dot paid">জমা</span>` : `<span class="status-dot ${o.paid ? 'paid' : 'due'}">${o.paid ? 'পরিশোধ' : 'বাকি'}</span>`;
-          return `<tr onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><td><b>${esc(o.customer)}</b><br>${badge}</td><td>${esc(o.item)}</td><td style="text-align:center;">${o.qty || 1}</td><td style="text-align:right; font-weight:700; color:${(o.paid || o.type === 'payment') ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</td></tr>`;
+          const isPay = isPurePaymentEntry(o), isPaidEntry = !!(o.paid || o.type === 'payment');
+          const badge = isPay ? `<span class="status-dot paid">জমা</span>` : `<span class="status-dot ${isPaidEntry ? 'paid' : 'due'}">${isPaidEntry ? 'পরিশোধ' : 'বাকি'}</span>`;
+          return `<tr onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><td><b>${esc(o.customer)}</b><br>${badge}</td><td>${esc(o.item)}</td><td style="text-align:center;">${o.qty || 1}</td><td style="text-align:right; font-weight:700; color:${(isPay || isPaidEntry) ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</td></tr>`;
         }).join('')
       : `<tr><td colspan="4" style="text-align:center; padding:26px; color:var(--muted);">কোনো এন্ট্রি নেই।</td></tr>`;
   }
@@ -2654,9 +2673,9 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const editable = canEdit();
     document.getElementById('custLedgerList').innerHTML = ledger.entries.length
       ? ledger.entries.map(o => {
-          const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString('bn-BD') : '', isPay = o.type === 'payment';
-          const tag = isPay ? `<span class="status-dot paid">আলাদা জমা</span>` : `<span class="status-dot ${o.paid ? 'paid' : 'due'}">${o.paid ? 'পরিশোধ' : 'বাকি'}</span>`;
-          return `<div class="item-card" onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><div style="min-width:0;"><div class="item-title">${esc(o.item)}</div><div class="badges">${tag} <span class="badge muted">${o.qty || 1} পিস</span> ${dt ? `<span class="badge muted">${dt}</span>` : ''}</div></div><div style="font-size:15px; font-weight:800; color:${(isPay || o.paid) ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</div></div>`;
+          const dt = o.createdAt ? new Date(o.createdAt).toLocaleDateString('bn-BD') : '', isPay = isPurePaymentEntry(o), isPaidEntry = !!(o.paid || o.type === 'payment');
+          const tag = isPay ? `<span class="status-dot paid">আলাদা জমা</span>` : `<span class="status-dot ${isPaidEntry ? 'paid' : 'due'}">${isPaidEntry ? 'পরিশোধ' : 'বাকি'}</span>`;
+          return `<div class="item-card" onclick="${editable ? `openOrderModal('${esc(o.id)}')` : ''}"><div style="min-width:0;"><div class="item-title">${esc(o.item)}</div><div class="badges">${tag} <span class="badge muted">${o.qty || 1} পিস</span> ${dt ? `<span class="badge muted">${dt}</span>` : ''}</div></div><div style="font-size:15px; font-weight:800; color:${(isPay || isPaidEntry) ? 'var(--green)' : 'var(--orange)'};">৳${o.price}</div></div>`;
         }).join('')
       : `<div class="empty">কোনো হিসাব নেই।</div>`;
   }
@@ -2668,12 +2687,12 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     if (!canEdit()) return;
     const o = id ? ordersList.find(x => x.id === id) : null;
     document.getElementById('editOrdId').value = o ? o.id : '';
-    document.getElementById('editOrdType').value = o ? (o.type || 'order') : (prefill?.mode === 'payment' ? 'payment' : 'order');
+    document.getElementById('editOrdType').value = o ? (isPurePaymentEntry(o) ? 'payment' : 'order') : (prefill?.mode === 'payment' ? 'payment' : 'order');
     document.getElementById('oCustomer').value = o ? o.customer : (prefill?.customer || '');
     document.getElementById('oItem').value = o ? o.item : (prefill?.item || '');
     document.getElementById('oQty').value = o ? (o.qty || 1) : 1;
     document.getElementById('oPrice').value = o ? o.price : '';
-    document.getElementById('oPaid').value = o ? (o.type === 'payment' ? 'payment' : (o.paid ? 'paid' : 'due')) : (prefill?.mode || 'due');
+    document.getElementById('oPaid').value = o ? (isPurePaymentEntry(o) ? 'payment' : ((o.paid || o.type === 'payment') ? 'paid' : 'due')) : (prefill?.mode || 'due');
     document.getElementById('delOrdBtn').style.display = o ? 'block' : 'none';
     document.getElementById('orderModal').classList.add('open');
   }
@@ -2689,7 +2708,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     closeModal('orderModal');
 
     const existingEntry = editId ? ordersList.find(x => x.id === editId) : null;
-    const entryType = (statusVal === 'payment') ? 'payment' : 'order';
+    const entryType = (statusVal === 'payment' && isPaymentOnlyText(item)) ? 'payment' : 'order';
     const obj = { customer, item, qty, price, paid: statusVal === 'paid' || statusVal === 'payment', type: entryType, createdAt: existingEntry ? (existingEntry.createdAt || Date.now()) : Date.now() };
 
     const idx = ordersList.findIndex(x => x.id === id);
@@ -2716,7 +2735,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const q = (document.getElementById('orderSearchInput').value || '').trim().toLowerCase();
     const list = ordersList.filter(o => !q || `${o.customer} ${o.item}`.toLowerCase().includes(q));
     if (!list.length) return;
-    let txt = `${shopData.name || 'Bm Telecom'} — পাইকারি বিল:\n` + list.map((o, i) => `${i + 1}. ${o.customer} - ${o.item} (${o.qty || 1}) = ৳${o.price} [${o.type === 'payment' ? 'জমা' : (o.paid ? 'পরিশোধ' : 'বাকি')}]`).join('\n');
+    let txt = `${shopData.name || 'Bm Telecom'} — পাইকারি বিল:\n` + list.map((o, i) => `${i + 1}. ${o.customer} - ${o.item} (${o.qty || 1}) = ৳${o.price} [${isPurePaymentEntry(o) ? 'জমা' : ((o.paid || o.type === 'payment') ? 'পরিশোধ' : 'বাকি')}]`).join('\n');
     if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('বিল কপি হয়েছে!'); }
   }
 
@@ -2725,7 +2744,7 @@ Return ONLY JSON: {"customer":"","item":"","qty":1,"price":0,"paid":false,"type"
     const l = getCustomerLedgers().find(c => c.name.toLowerCase() === activeLedgerCustomer.toLowerCase());
     if (!l) return;
     let txt = `${shopData.name || 'Bm Telecom'}\nকাস্টমার: ${l.name}\nমোট মাল: ৳${l.totalBill} | মোট জমা: ৳${l.totalPaid}\nবর্তমান বাকি: ৳${l.dueAmount}\n\nবিস্তারিত:\n` +
-      l.entries.map((o, i) => `${i + 1}. ${o.item} (${o.qty || 1}) - ৳${o.price} [${o.type === 'payment' ? 'জমা' : (o.paid ? 'পরিশোধ' : 'বাকি')}]`).join('\n');
+      l.entries.map((o, i) => `${i + 1}. ${o.item} (${o.qty || 1}) - ৳${o.price} [${isPurePaymentEntry(o) ? 'জমা' : ((o.paid || o.type === 'payment') ? 'পরিশোধ' : 'বাকি')}]`).join('\n');
     if (navigator.clipboard) { navigator.clipboard.writeText(txt); showToast('কাস্টমারের বিল কপি হয়েছে!'); }
   }
 
